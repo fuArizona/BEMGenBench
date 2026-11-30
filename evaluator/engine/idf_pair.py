@@ -190,6 +190,7 @@ class Pairing:
         self.split = {}       # reference uid -> candidate uid: a surface that one file has whole and the other in coplanar pieces (stage_split): the non-vertex fields are compared with the other side's counterpart
         self.shared = {}      # reference uid -> candidate uid: a SHARED candidate object that equals a reference object completely (stage_shared)
         self._sched = {}
+        self._sched_idx = {}      # side -> idf_sched.make_index of that file (the Schedule:Day / Week objects that a Schedule:Year names)
         self.base = {"r": None, "c": None}      # the folder of the reference / candidate IDF: a Schedule:File names its CSV relative to it (idf_sched, 2026-10-28)
 
     # ------------------------------------------------------------------ helpers
@@ -212,10 +213,15 @@ class Pairing:
         """The names that a reference value maps to (the partners of the object it names), or None when it names no paired object."""
         return self.name_map.get(str(value).strip().lower())
 
+    def sched_index(self, side):
+        if side not in self._sched_idx:
+            self._sched_idx[side] = idf_sched.make_index(self.ref if side == "r" else self.cand)
+        return self._sched_idx[side]
+
     def profile(self, side, o):
         k = (side, o["uid"])
         if k not in self._sched:
-            self._sched[k] = idf_sched.profile(o, self.base.get(side))
+            self._sched[k] = idf_sched.profile(o, self.base.get(side), self.sched_index(side))
         return self._sched[k]
 
     def eq(self, key, rv, cv, o):
@@ -558,7 +564,7 @@ class Pairing:
                     self.name_map.setdefault(r["name"].lower(), set()).add(self.cand[full[0]]["name"].lower())
         # schedules of the reference that are the same hourly values as a candidate schedule that is already paired (the reference writes the same schedule twice, in two classes or under two names; the
         # candidate has it once): the same schedule, whatever the type limits say (the type limits field is still compared on its own)
-        pairs_c = [c for c in self.cand if c["uid"] in self.pc and c["cls"].lower() in ("schedule:compact", "schedule:constant") and self.profile("c", c) is not None]
+        pairs_c = [c for c in self.cand if c["uid"] in self.pc and c["cls"].lower() in ("schedule:compact", "schedule:constant", "schedule:year") and self.profile("c", c) is not None]
         for r in self.ref:
             if r["uid"] in self.pr or r["uid"] in self.shared or r["cls"].lower() not in ("schedule:compact", "schedule:constant") or self.profile("r", r) is None:
                 continue
@@ -575,7 +581,7 @@ class Pairing:
         differently: they are paired (one to one; identical candidates only as many times as the reference has identical schedules)."""
         n0 = len(self.pr)
         fr, fc = self.free("r"), self.free("c")
-        classes = ("schedule:compact", "schedule:constant", "schedule:file")      # schedule:file (2026-10-28): only when its CSV could be read (idf_sched.profile)
+        classes = ("schedule:compact", "schedule:constant", "schedule:file", "schedule:year")      # schedule:year (2026-11-30): with its Schedule:Week / Day parts; schedule:file (2026-10-28): only when its CSV could be read (idf_sched.profile)
         rs = [o for c in classes for o in fr.get(c, []) if self.profile("r", o) is not None]
         cs = [o for c in classes for o in fc.get(c, []) if self.profile("c", o) is not None]
         for r in rs:
@@ -584,7 +590,7 @@ class Pairing:
             lst = [c for c in cs if c["uid"] not in self.pc and c["cls"].lower() != r["cls"].lower() and idf_sched.profiles_equal(self.profile("r", r), self.profile("c", c), self.tol)]
             if len(lst) >= 1:
                 twins = [x for x in rs if x["uid"] not in self.pr and x["cls"].lower() == r["cls"].lower() and idf_sched.profiles_equal(self.profile("r", x), self.profile("c", lst[0]), self.tol)]
-                if len(twins) <= len(lst):
+                if len(twins) <= len(lst) or lst[0]["cls"].lower() == "schedule:year":      # a Schedule:Year (2026-11-30): the first of identical reference schedules is paired, stage_shared gives it to the others
                     self.link(r, lst[0], "schedule")
         return len(self.pr) - n0
 

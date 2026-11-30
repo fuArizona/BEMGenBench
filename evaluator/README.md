@@ -35,6 +35,7 @@ Python 3.9 or later; no package to install.
 - `tests/test_equivalences.py`: constructions, windows and air written another way (the layered-glazing tests need EnergyPlus and any EPW file; they are skipped without);
 - `tests/test_schedule_8760.py`: the 8,760-hour comparison (needs EnergyPlus and any EPW file: give it on the command line or in `BEMGEN_TEST_EPW`);
 - `tests/test_calendar.py`: tests of the actual year and of the calendar comparison;
+- `tests/test_sched_year.py`: `Schedule:Day:Hourly` / `Day:Interval` / `Week:Daily` / `Year` read as hourly values (unit tests and a test on `examples/mini_room`) and the format check (`engine/idf_format_check.py`: cut file, missing semicolon, no Zone, line over 500 characters, no Space Name);
 - `tests/test_engine.py`: tests of the engine with small synthetic IDFs; `tests/test_evaluate.py`: tests of `evaluate.py` (comments of the candidate ignored, vertices not compared, geometry totals).
 - `examples/`: an example of a decisions file for the engine (not used by `evaluate.py`).
 

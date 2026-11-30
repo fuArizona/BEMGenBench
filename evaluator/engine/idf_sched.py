@@ -226,7 +226,101 @@ def _file_profile(v, base_dir):
     return _FILE_CACHE[key]
 
 
-def profile(obj, base_dir=None):
+DAY_CLASSES = ("schedule:day:hourly", "schedule:day:interval")
+INDEXED = DAY_CLASSES + ("schedule:week:daily",)
+
+
+def make_index(objs):
+    """{(class lower, name lower): object} of the Schedule:Day:Hourly, Schedule:Day:Interval and Schedule:Week:Daily objects of one file: the parts that a Schedule:Year names (profile() needs it)."""
+    return {(o["cls"].lower(), o["name"].strip().lower()): o for o in objs if o["cls"].lower() in INDEXED and o.get("name")}
+
+
+def _day_hours(o):
+    """The 24 hourly values of a Schedule:Day:Hourly or Schedule:Day:Interval object, or None when it cannot be read (a value missing, an interval list that does not end at 24:00)."""
+    v = o["values"]
+    c = o["cls"].lower()
+    if c == "schedule:day:hourly":
+        vals = [x for x in v[2:26]]
+        if len(vals) < 24 or any(x == "" for x in vals):
+            return None
+        try:
+            return tuple(round(float(x), 9) for x in vals)
+        except ValueError:
+            return None
+    if c == "schedule:day:interval":
+        untils, rest = [], v[3:]                    # fields: name, type limits, interpolate to timestep, then (time, value) pairs
+        for j in range(0, len(rest), 2):
+            t, val = rest[j], (rest[j + 1] if j + 1 < len(rest) else "")
+            if t == "" and val == "":
+                break
+            m = re.match(r"\s*(\d+)\s*:\s*(\d+)", t)
+            if not m:
+                return None
+            try:
+                untils.append((int(m.group(1)) * 60 + int(m.group(2)), float(val)))
+            except ValueError:
+                return None
+        if not untils or untils[-1][0] != 1440 or any(b[0] <= a[0] for a, b in zip(untils, untils[1:])):
+            return None
+        return _hours(untils)
+    return None
+
+
+def _week_days(o, index):
+    """{day type: 24 hourly values} of a Schedule:Week:Daily (its 12 day-type fields name Schedule:Day:Hourly / Interval objects of the same file), or None when a day cannot be read."""
+    days = {}
+    for d, name in zip(DAYS, o["values"][1:13]):
+        if name == "":
+            days[d] = None
+            continue
+        day = next((index[(c, name.strip().lower())] for c in DAY_CLASSES if (c, name.strip().lower()) in index), None)
+        h = _day_hours(day) if day is not None else None
+        if h is None:
+            return None
+        days[d] = h
+    return days
+
+
+def _year(o, index):
+    """The profile of a Schedule:Year: groups of five fields (Schedule:Week name, start month, start day, end month, end day) after the name and the type limits. The periods must follow each other
+    from 1/1 to 12/31 (EnergyPlus requires it); anything else cannot be read (None). Adjacent periods with equal values are merged, as for a Schedule:Compact."""
+    f = [x for x in o["values"][2:]]
+    groups = [f[i:i + 5] for i in range(0, len(f), 5) if any(x != "" for x in f[i:i + 5])]
+    if not groups or any(len(g) < 5 or "" in g for g in groups):
+        return None
+    periods = []
+    for wk, sm, sd, em, ed in groups:
+        try:
+            a, b = (int(float(sm)), int(float(sd))), (int(float(em)), int(float(ed)))
+        except ValueError:
+            return None
+        w = index.get(("schedule:week:daily", wk.strip().lower()))
+        days = _week_days(w, index) if w is not None else None
+        if days is None:
+            return None
+        periods.append((a, b, days))
+    periods.sort(key=lambda p: p[0])
+    prev_end = None
+    for a, b, _ in periods:
+        if prev_end is None:
+            if a != (1, 1):
+                return None
+        elif datetime.date(2001, *prev_end) + datetime.timedelta(days=1) != datetime.date(2001, *a):
+            return None
+        prev_end = b
+    if prev_end != (12, 31):
+        return None
+    merged = []
+    for a, b, days in periods:
+        if merged and merged[-1]["days"] == days:
+            merged[-1]["end"] = b
+        else:
+            merged.append(dict(end=b, days=dict(days)))
+    return merged
+
+
+def profile(obj, base_dir=None, index=None):
+    """The canonical profile of a schedule object, or None when its class has no meaning here or it cannot be read. `index` (make_index of the same file) is needed for a Schedule:Year."""
     c = obj["cls"].lower()
     v = obj["values"]
     if c == "schedule:file":
@@ -239,6 +333,11 @@ def profile(obj, base_dir=None):
         except (IndexError, ValueError):
             return None
         return [dict(end=(12, 31), days={d: (val,) * 24 for d in DAYS})]
+    if c == "schedule:year" and index is not None:
+        try:
+            return _year(obj, index)
+        except (ValueError, TypeError):
+            return None
     return None
 
 

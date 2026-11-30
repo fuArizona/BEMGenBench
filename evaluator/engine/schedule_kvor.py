@@ -24,7 +24,7 @@ import idf_pair
 import idf_sched
 import kvor_doc
 
-SCHED = ("schedule:compact", "schedule:constant")
+SCHED = ("schedule:compact", "schedule:constant", "schedule:year")      # schedule:year (2026-11-30): a candidate Schedule:Year with its Week / Day parts has a profile (idf_sched)
 
 
 def _documentary(o):
@@ -83,7 +83,7 @@ def schedule_kvor(P, res_doc, hourly=None, calendar_differs=False, tolerance=0.0
         if pn is None or pn not in cs:
             unpaired += 1
             continue
-        s, h, d = _score(idf_sched.profile(rs[n]), idf_sched.profile(cs[pn]))
+        s, h, d = _score(idf_sched.profile(rs[n], None, P.sched_index("r")), idf_sched.profile(cs[pn], None, P.sched_index("c")))
         a1 += s
         a2h += h
         a2d += d
