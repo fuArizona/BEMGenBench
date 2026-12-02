@@ -19,7 +19,7 @@
     0.4,                          !- Field 6  Source: xlsx M: Occ_WD hours 7-8 to 16-17 = 0.4.
     Until: 24:00,                 !- Field 7
     0.3,                          !- Field 8  Source: xlsx M: Occ_WD hours 17-18 to 23-24 = 0.3.
-    ,                             !- data[8]
+    For: AllOtherDays,            !- Field 9  Derived from xlsx Occ_WE (weekend); Kept: AllOtherDays also covers holidays and design days.
     Until: 07:00,                 !- Field 10
     0.5,                          !- Field 11  Source: xlsx N: Occ_WE hours 0-1 to 6-7 = 0.5.
     Until: 17:00,                 !- Field 12
@@ -38,7 +38,7 @@
     0.5,                          !- Field 6  Source: xlsx O: App_WD hours 7-8 to 16-17 = 0.5.
     Until: 24:00,                 !- Field 7
     0.4,                          !- Field 8  Source: xlsx O: App_WD hours 17-18 to 23-24 = 0.4.
-    ,                             !- data[8]
+    For: AllOtherDays,            !- Field 9  Derived from xlsx App_WE (weekend); Kept: AllOtherDays also covers holidays and design days.
     Until: 07:00,                 !- Field 10
     0.6,                          !- Field 11  Source: xlsx P: App_WE hours 0-1 to 6-7 = 0.6.
     Until: 17:00,                 !- Field 12
@@ -57,7 +57,7 @@
     0.6,                          !- Field 6  Source: xlsx Q: Light_WD hours 7-8 to 16-17 = 0.6.
     Until: 24:00,                 !- Field 7
     0.5,                          !- Field 8  Source: xlsx Q: Light_WD hours 17-18 to 23-24 = 0.5.
-    ,                             !- data[8]
+    For: AllOtherDays,            !- Field 9  Derived from xlsx Light_WE (weekend); Kept: AllOtherDays also covers holidays and design days.
     Until: 07:00,                 !- Field 10
     0.7,                          !- Field 11  Source: xlsx R: Light_WE hours 0-1 to 6-7 = 0.7.
     Until: 17:00,                 !- Field 12

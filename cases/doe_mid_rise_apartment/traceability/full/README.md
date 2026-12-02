@@ -11,4 +11,4 @@ This folder holds the **full IDF** of the Mid-rise Apartment case: the DOE/PNNL 
 | `Appendix_IDF_full.txt` | the same with the whole IDF text |
 | `Result_changes_vs_original.md` | the differences between the original prototype IDF and the full IDF, object by object (a comparison of the files; no simulation was run) |
 
-The appendices, the map workbook and `Result_changes_vs_original.md` name this file as `reference_full.idf` and give the repository paths of the documents (`data/DOE/inputs/`). The full IDF was copied as it is (the names in it, such as the curve names `ASHRAE901_AppJ_...`, are names of EnergyPlus objects, not file names); it was not changed for the repository.
+The appendices, the map workbook and `Result_changes_vs_original.md` name this file as `reference_full.idf` and give the repository paths of the documents (`cases/doe_mid_rise_apartment/input/`). The full IDF was copied as it is (the names in it, such as the curve names `ASHRAE901_AppJ_...`, are names of EnergyPlus objects, not file names); it was not changed for the repository.

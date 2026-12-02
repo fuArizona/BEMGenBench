@@ -31,6 +31,7 @@ import key_info  # noqa: E402
 import kvor_doc  # noqa: E402
 import schedule_kvor  # noqa: E402
 import schedule_8760  # noqa: E402
+import schedule_year  # noqa: E402
 import idf_equiv  # noqa: E402
 import class_keys  # noqa: E402
 
@@ -88,6 +89,8 @@ def main(argv=None):
     ap.add_argument("--energyplus")
     ap.add_argument("--schedules-8760", action="store_true", help="expand the schedules that the comparison of the meaning finds different to 8,760 hours with EnergyPlus and compare the hours (annotation, not in the score)")
     ap.add_argument("--weather", help="the weather file for --schedules-8760")
+    ap.add_argument("--run-year", type=int, help="the year the documents give (case.yaml run_year). With --schedules-8760 the schedules are then expanded to hourly values in Python (schedule_year.py: 8,760 hours, 8,784 in a leap year; no EnergyPlus, no weather file), "
+                    "and the only calendar rule is this year: a candidate that simulates another calendar has its schedules that are the same by day type expanded too. Holidays, custom days and daylight saving are not compared")
     ap.add_argument("--schedule-hour-tolerance", type=float, default=0.01, help="with --schedules-8760 and a different calendar of the two files: a schedule that is the same by day type stays the same while at most this share of the hours of the year differs (default 0.01)")
     ap.add_argument("--u-only", help="json file of the constructions that the documents give only as a U-value (idf_equiv.py): the equivalence compares the thermal resistance alone")
     ap.add_argument("--class-keys", help="json file of the items where the documents give only a category (class_keys.py)")
@@ -109,6 +112,10 @@ def main(argv=None):
     os.makedirs(a.out, exist_ok=True)
     name = a.name or "%s_vs_%s" % (os.path.splitext(os.path.basename(a.candidate))[0], os.path.splitext(os.path.basename(a.reference))[0])
     notes, version_update = [], None
+    if vr is None and vc is not None:
+        vr = vc      # a base without a Version object (documented_only.idf is not a model) is read with the version of the candidate
+    elif vc is None and vr is not None:
+        vc = vr      # a candidate without a Version object is read with the version of the base (it cannot run, but what it holds is scored; the run is checked apart)
     if vr != vc:
         tgt, who = idf_update.choose_target(idf_update.tuple_of(vr), idf_update.tuple_of(vc))
         if tgt is None:
@@ -174,9 +181,15 @@ def main(argv=None):
     idf_sched.FILES_READ.clear()
     pairing = idf_pair.pair(fr, fc, a.tolerance, base_dirs=dict(r=os.path.dirname(os.path.abspath(a.reference)), c=os.path.dirname(os.path.abspath(a.candidate))), doc_only=True)
     res_doc = kvor_doc.kvor_doc(fr, fc, pairing, a.universe, ignore, a.hvac_by_type == "on")
-    hourly = schedule_8760.Hourly(root, a.weather, base_dirs=dict(r=os.path.dirname(os.path.abspath(a.reference)), c=os.path.dirname(os.path.abspath(a.candidate)))) if a.schedules_8760 else None
     cal = calendar_check.calendar_check(fr, fc)          # same run period, year / start weekday, holidays and daylight saving rule? (annotation, not in the score)
-    sch = schedule_kvor.schedule_kvor(pairing, res_doc, hourly, calendar_differs=calendar_check.calls_for_8760(cal), tolerance=a.schedule_hour_tolerance)  # the schedules counted as schedules; with a different calendar the pairs that are the same by day type are expanded too
+    if a.schedules_8760 and a.run_year:
+        cand_cal = calendar_check.effective(fc)
+        cal_differs = schedule_year.candidate_calendar_differs(cand_cal, a.run_year)
+        hourly = schedule_year.YearHourly(a.run_year, cand_cal["actual_year"] if cal_differs else None)
+    else:
+        cal_differs = calendar_check.calls_for_8760(cal)
+        hourly = schedule_8760.Hourly(root, a.weather, base_dirs=dict(r=os.path.dirname(os.path.abspath(a.reference)), c=os.path.dirname(os.path.abspath(a.candidate)))) if a.schedules_8760 else None
+    sch = schedule_kvor.schedule_kvor(pairing, res_doc, hourly, calendar_differs=cal_differs, tolerance=a.schedule_hour_tolerance)  # the schedules counted as schedules; with a different calendar the pairs that are the same by day type are expanded too
     ck_items = class_keys.load(a.class_keys) if a.class_keys else []
     ck_reqs = class_keys.requests(pairing, ck_items) if ck_items else []
     eqv = idf_equiv.equivalences(pairing, res_doc, root, a.weather, judgements=a.judgements, ignore_ids={q["id"] for q in ck_reqs},

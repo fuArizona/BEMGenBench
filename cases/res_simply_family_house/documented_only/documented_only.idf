@@ -2089,11 +2089,11 @@
   Schedule:Compact,
     Occupancy Schedule,           !- Name  Kept: name of the schedule
     ,                             !- schedule type limits name
-    ,                             !- data[0]
-    ,                             !- data[1]
+    Through: 12/31,               !- Field 1  Kept: whole year
+    For: Saturday Sunday,         !- Field 2  Kept: day types of the following values
     Until: 24:00,                 !- Field 3  Source: info.txt, end of the interval
     ,                             !- data[3]
-    ,                             !- data[4]
+    For: AllOtherDays,            !- Field 5  Kept: day types of the following values
     Until: 07:00,                 !- Field 6  Source: info.txt, end of the interval
     ,                             !- data[6]
     Until: 08:00,                 !- Field 8  Source: info.txt, end of the interval
@@ -2109,8 +2109,8 @@
   Schedule:Compact,
     Lighting Schedule,            !- Name  Kept: name of the schedule
     ,                             !- schedule type limits name
-    ,                             !- data[0]
-    ,                             !- data[1]
+    Through: 12/31,               !- Field 1  Kept: whole year
+    For: AllDays,                 !- Field 2  Kept: day types of the following values
     Until: 06:00,                 !- Field 3  Source: info.txt, end of the interval
     ,                             !- data[3]
     Until: 09:00,                 !- Field 5  Source: info.txt, end of the interval
@@ -2124,8 +2124,8 @@
   Schedule:Compact,
     Appliance Schedule,           !- Name  Kept: name of the schedule
     ,                             !- schedule type limits name
-    ,                             !- data[0]
-    ,                             !- data[1]
+    Through: 12/31,               !- Field 1  Kept: whole year
+    For: AllDays,                 !- Field 2  Kept: day types of the following values
     Until: 06:00,                 !- Field 3  Source: info.txt, end of the interval
     ,                             !- data[3]
     Until: 09:00,                 !- Field 5  Source: info.txt, end of the interval
@@ -2139,9 +2139,9 @@
   Schedule:Compact,
     HVAC Fan Auto,                !- Name  Kept: name of the schedule
     ,                             !- schedule type limits name
-    ,                             !- data[0]
-    ,                             !- data[1]
-    ,                             !- data[2]
+    Through: 12/31,               !- Field 1  Kept: period of the schedule
+    For: AllDays,                 !- Field 2  Kept: day types of the schedule
+    Until: 24:00,                 !- Field 3  Kept: end of the day
     0;                            !- Field 4  Source: info.txt, the fan runs in auto mode and cycles with the compressor (0 = cycling fan)
 
   Material,

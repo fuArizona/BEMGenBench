@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Test of the three examples: the evaluator must still give the numbers in their expected/expected_numbers.json.
-  examples/mini_room           a teaching example with its own case folder (reference, three candidates)
-  examples/lupton_walkthrough  a walk-through of the real case cases/res_lupton_house (nothing of the case is copied; the example holds one candidate
+"""Test of the two examples and of one test fixture: the evaluator must still give the numbers in their expected/expected_numbers.json.
+  evaluator/tests/fixtures/mini_room  a test fixture (not an example any more): a room of 25 keys with its own case folder (reference, three candidates); the other tests use it too
+  examples/lupton_walkthrough  a walk-through of the real case cases/res_lupton_house (nothing of the case is copied; the example holds two candidates
                                and the numbers)
   examples/quick_service_walkthrough  a walk-through of the real DOE case cases/doe_quick_service_restaurant (same: one candidate and the numbers)
 No EnergyPlus run and no weather file are needed (--no-run --no-schedules-8760).
@@ -20,22 +20,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 
 
-def example(name, case_dir, case_id, candidates):
+def example(name, case_dir, case_id, candidates, expected_dir=None):
     """candidates: {name: path relative to the root of the repository}"""
     return dict(name=name, case=os.path.join(ROOT, case_dir), case_id=case_id, candidates=candidates,
-                expected=os.path.join(ROOT, "examples", name, "expected", "expected_numbers.json"))
+                expected=os.path.join(ROOT, expected_dir or os.path.join("examples", name), "expected", "expected_numbers.json"))
 
 
 EXAMPLES = [
-    example("mini_room", "examples/mini_room", "mini_room", {
-        "reference": "examples/mini_room/reference/reference.idf",
-        "good": "examples/mini_room/candidates/good.idf",
-        "flawed": "examples/mini_room/candidates/flawed.idf",
-        "noversion_flawed": "examples/mini_room/candidates/noversion_flawed.idf"}),
+    example("mini_room", "evaluator/tests/fixtures/mini_room", "mini_room", {
+        "reference": "evaluator/tests/fixtures/mini_room/reference/reference.idf",
+        "good": "evaluator/tests/fixtures/mini_room/candidates/good.idf",
+        "flawed": "evaluator/tests/fixtures/mini_room/candidates/flawed.idf",
+        "noversion_flawed": "evaluator/tests/fixtures/mini_room/candidates/noversion_flawed.idf"}, expected_dir="evaluator/tests/fixtures/mini_room"),
     example("lupton_walkthrough", "cases/res_lupton_house", "res_lupton_house", {
         "reference": "cases/res_lupton_house/reference/reference.idf",
         "documented_only": "cases/res_lupton_house/documented_only/documented_only.idf",
-        "truncated": "examples/lupton_walkthrough/candidates/truncated.idf"}),
+        "truncated": "examples/lupton_walkthrough/candidates/truncated.idf",
+        "flawed": "examples/lupton_walkthrough/candidates/flawed.idf"}),
     example("quick_service_walkthrough", "cases/doe_quick_service_restaurant", "doe_quick_service_restaurant", {
         "reference": "cases/doe_quick_service_restaurant/reference/reference.idf",
         "documented_only": "cases/doe_quick_service_restaurant/documented_only/documented_only.idf",
@@ -54,17 +55,11 @@ def run(ex, name, out):
 
 def numbers(res):
     """the numbers the README of the example quotes"""
-    nv = res.get("no_version")
-    d = dict(mode=res.get("mode", "main"),
-             field_kvor=[res["score"]["same"], res["score"]["keys"]],
-             object_kvor=[res["object_score"]["same"], res["object_score"]["objects"]],
-             runs_in_energyplus=res["runs_in_energyplus"]["runs"])
-    if nv:
-        d["different_fields"] = sorted(x["key"] for x in nv["different_fields"])
-    else:
-        d["score_adjusted"] = [res["score_adjusted"]["same"], res["score_adjusted"]["keys"]]
-        d["different_keys"] = sorted(x["key"] for x in res["differences"]["listed"])
-    return d
+    return dict(field_kvor=[res["score"]["same"], res["score"]["keys"]],
+                object_kvor=[res["object_score"]["same"], res["object_score"]["objects"]],
+                runs_in_energyplus=res["runs_in_energyplus"]["runs"],
+                score_adjusted=[res["score_adjusted"]["same"], res["score_adjusted"]["keys"]],
+                different_keys=sorted(x["key"] for x in res["differences"]["listed"]))
 
 
 def main():

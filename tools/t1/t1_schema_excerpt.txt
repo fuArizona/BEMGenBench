@@ -1,0 +1,634 @@
+EnergyPlus 23.1.0 input syntax: classes that are often needed, with their fields in the order of the IDF.
+An object is written as   ClassName, field1, field2, ... , lastfield;   (commas between fields, a semicolon after the last one).
+Fields are positional: an empty field is written as nothing between two commas. Fields after the last one you need can be left out.
+'!' starts a comment. Legend: * = required field; {unit}; [a|b|c] = the allowed words; (default) = the value when the field is left empty.
+A class that repeats a group of fields at the end is marked 'repeats': write as many groups as needed.
+
+! Specifies the EnergyPlus version of the IDF file.
+Version,
+  1. Version Identifier (23.1)
+
+! Note that the following 3 fields are related to the Sizing:Zone, Sizing:System, and Sizing:Plant objects.
+SimulationControl,
+  1. Do Zone Sizing Calculation [No|Yes] (No)
+  2. Do System Sizing Calculation [No|Yes] (No)
+  3. Do Plant Sizing Calculation [No|Yes] (No)
+  4. Run Simulation for Sizing Periods [No|Yes] (Yes)
+  5. Run Simulation for Weather File Run Periods [No|Yes] (Yes)
+  6. Do HVAC Sizing Simulation for Sizing Periods [No|Yes] (No)
+  7. Maximum Number of HVAC Sizing Simulation Passes (1)
+
+! Specifies the "basic" timestep for the simulation.
+Timestep,
+  1. Number of Timesteps per Hour (6)
+
+! Describes parameters that are used during the simulation of the building.
+Building,
+  1. Name*
+  2. North Axis {deg} (0)
+  3. Terrain [City|Country|Ocean|Suburbs|Urban] (Suburbs)
+  4. Loads Convergence Tolerance Value {W} (0.04)
+  5. Temperature Convergence Tolerance Value {deltaC} (0.4)
+  6. Solar Distribution [FullExterior|FullExteriorWithReflections|FullInteriorAndExterior|FullInteriorAndExteriorWithReflections|MinimalShadowing] (FullExterior)
+  7. Maximum Number of Warmup Days (25)
+  8. Minimum Number of Warmup Days (1)
+
+! Specifies the geometric rules used to describe the input of surface vertices and daylighting reference points.
+GlobalGeometryRules,
+  1. Starting Vertex Position* [LowerLeftCorner|LowerRightCorner|UpperLeftCorner|UpperRightCorner]
+  2. Vertex Entry Direction* [Clockwise|Counterclockwise]
+  3. Coordinate System* [Relative|World]
+  4. Daylighting Reference Point Coordinate System [Relative|World] (Relative)
+  5. Rectangular Surface Coordinate System [Relative|World] (Relative)
+
+! Specifies the building's location.
+Site:Location,
+  1. Name*
+  2. Latitude {deg} (0)
+  3. Longitude {deg} (0)
+  4. Time Zone {hr} (0)
+  5. Elevation {m} (0)
+
+! Specify a range of dates and other parameters for a simulation.
+RunPeriod,
+  1. Name*
+  2. Begin Month*
+  3. Begin Day of Month*
+  4. Begin Year
+  5. End Month*
+  6. End Day of Month*
+  7. End Year
+  8. Day of Week for Start Day [Friday|Monday|Saturday|Sunday|Thursday|Tuesday|Wednesday]
+  9. Use Weather File Holidays and Special Days [No|Yes] (Yes)
+  10. Use Weather File Daylight Saving Period [No|Yes] (Yes)
+  11. Apply Weekend Holiday Rule [No|Yes] (No)
+  12. Use Weather File Rain Indicators [No|Yes] (Yes)
+  13. Use Weather File Snow Indicators [No|Yes] (Yes)
+  14. Treat Weather as Actual [No|Yes] (No)
+  15. First Hour Interpolation Starting Values [Hour1|Hour24] (Hour24)
+
+! The design day object creates the parameters for the program to create the 24 hour weather profile that can be used for sizing as well as running to test the other simulation parameters.
+SizingPeriod:DesignDay,
+  1. Name*
+  2. Month*
+  3. Day of Month*
+  4. Day Type* [CustomDay1|CustomDay2|Friday|Holiday|Monday|Saturday|SummerDesignDay|Sunday|Thursday|Tuesday|Wednesday|WinterDesignDay]
+  5. Maximum Dry-Bulb Temperature {C}
+  6. Daily Dry-Bulb Temperature Range {deltaC} (0)
+  7. Dry-Bulb Temperature Range Modifier Type [DefaultMultipliers|DifferenceSchedule|MultiplierSchedule|TemperatureProfileSchedule] (DefaultMultipliers)
+  8. Dry-Bulb Temperature Range Modifier Day Schedule Name
+  9. Humidity Condition Type [DewPoint|Enthalpy|HumidityRatio|RelativeHumiditySchedule|WetBulb|WetBulbProfileDefaultMultipliers|WetBulbProfileDifferenceSchedule|WetBulbProfileMultiplierSchedule] (WetBulb)
+  10. Wetbulb or DewPoint at Maximum Dry-Bulb {C}
+  11. Humidity Condition Day Schedule Name
+  12. Humidity Ratio at Maximum Dry-Bulb {kgWater/kgDryAir}
+  13. Enthalpy at Maximum Dry-Bulb {J/kg}
+  14. Daily Wet-Bulb Temperature Range {deltaC}
+  15. Barometric Pressure {Pa}
+  16. Wind Speed* {m/s}
+  17. Wind Direction* {deg}
+  18. Rain Indicator [No|Yes] (No)
+  19. Snow Indicator [No|Yes] (No)
+  20. Daylight Saving Time Indicator [No|Yes] (No)
+  21. Solar Model Indicator [ASHRAEClearSky|ASHRAETau|ASHRAETau2017|Schedule|ZhangHuang] (ASHRAEClearSky)
+  22. Beam Solar Day Schedule Name
+  23. Diffuse Solar Day Schedule Name
+  24. ASHRAE Clear Sky Optical Depth for Beam Irradiance (taub) {dimensionless} (0)
+  25. ASHRAE Clear Sky Optical Depth for Diffuse Irradiance (taud) {dimensionless} (0)
+  26. Sky Clearness (0)
+  27. Maximum Number Warmup Days
+  28. Begin Environment Reset Mode [FullResetAtBeginEnvironment|SuppressAllBeginEnvironmentResets] (FullResetAtBeginEnvironment)
+
+! Use a weather file period for design sizing calculations.
+SizingPeriod:WeatherFileConditionType,
+  1. Name*
+  2. Period Selection* [AutumnTypical|DrySeason|NoDrySeason|NoDrySeasonMax|NoDrySeasonMin|NoWetSeason|NoWetSeasonMax|NoWetSeasonMin|SpringTypical|SummerExtreme|SummerTypical|TropicalCold|TropicalHot|WetSeason|WinterExtreme|WinterTypical]
+  3. Day of Week for Start Day [CustomDay1|CustomDay2|Friday|Monday|Saturday|SummerDesignDay|Sunday|Thursday|Tuesday|Wednesday|WinterDesignDay] (Monday)
+  4. Use Weather File Daylight Saving Period [No|Yes] (Yes)
+  5. Use Weather File Rain and Snow Indicators [No|Yes] (Yes)
+
+! ScheduleTypeLimits specifies the data types and limits for the values contained in schedules.
+ScheduleTypeLimits,
+  1. Name*
+  2. Lower Limit Value
+  3. Upper Limit Value
+  4. Numeric Type [Continuous|Discrete]
+  5. Unit Type [ActivityLevel|Angle|Availability|Capacity|Control|ConvectionCoefficient|DeltaTemperature|Dimensionless|Mode|Percent|Power|PrecipitationRate|Temperature|Velocity] (Dimensionless)
+
+! Irregular object. Does not follow the usual definition for fields. Fields A3... are: Through: Date For: Applicable days (ref: Schedule:Week:Compact) Interpolate: Average/Linear/No (ref: Schedule:Day:Interval) -- optional, if not used will be "No" Until: <Time> (ref: Schedule:Day:Interval) <numeric value> words "Through","For","Interpolate","Until" must be included.
+Schedule:Compact,
+  1. Name*
+  2. Schedule Type Limits Name
+  then this group repeats, as many times as needed:
+  3. Field
+
+! Constant hourly value for entire year.
+Schedule:Constant,
+  1. Name*
+  2. Schedule Type Limits Name
+  3. Hourly Value (0)
+
+! Regular materials described with full set of thermal properties.
+Material,
+  1. Name*
+  2. Roughness* [MediumRough|MediumSmooth|Rough|Smooth|VeryRough|VerySmooth]
+  3. Thickness* {m}
+  4. Conductivity* {W/m-K}
+  5. Density* {kg/m3}
+  6. Specific Heat* {J/kg-K}
+  7. Thermal Absorptance (0.9)
+  8. Solar Absorptance (0.7)
+  9. Visible Absorptance (0.7)
+
+! Regular materials properties described whose principal description is R (Thermal Resistance).
+Material:NoMass,
+  1. Name*
+  2. Roughness* [MediumRough|MediumSmooth|Rough|Smooth|VeryRough|VerySmooth]
+  3. Thermal Resistance* {m2-K/W}
+  4. Thermal Absorptance (0.9)
+  5. Solar Absorptance (0.7)
+  6. Visible Absorptance (0.7)
+
+! Alternate method of describing windows This window material object is used to define an entire glazing system using simple performance parameters.
+WindowMaterial:SimpleGlazingSystem,
+  1. Name*
+  2. U-Factor* {W/m2-K}
+  3. Solar Heat Gain Coefficient*
+  4. Visible Transmittance
+
+! Start with outside layer and work your way to the inside layer Up to 10 layers total, 8 for windows Enter the material name for each layer.
+Construction,
+  1. Name*
+  2. Outside Layer*
+  3. Layer 2
+  4. Layer 3
+  5. Layer 4
+  6. Layer 5
+  7. Layer 6
+  8. Layer 7
+  9. Layer 8
+  10. Layer 9
+  11. Layer 10
+
+! Defines a thermal zone of the building.
+Zone,
+  1. Name*
+  2. Direction of Relative North {deg} (0)
+  3. X Origin {m} (0)
+  4. Y Origin {m} (0)
+  5. Z Origin {m} (0)
+  6. Type (1)
+  7. Multiplier (1)
+  8. Ceiling Height [Autocalculate] {m} (Autocalculate)
+  9. Volume [Autocalculate] {m3} (Autocalculate)
+  10. Floor Area [Autocalculate] {m2} (Autocalculate)
+  11. Zone Inside Convection Algorithm [ASTMC1340|AdaptiveConvectionAlgorithm|CeilingDiffuser|Simple|TARP|TrombeWall]
+  12. Zone Outside Convection Algorithm [AdaptiveConvectionAlgorithm|DOE-2|MoWiTT|SimpleCombined|TARP]
+  13. Part of Total Floor Area [No|Yes] (Yes)
+
+! Allows for detailed entry of building heat transfer surfaces.
+BuildingSurface:Detailed,
+  1. Name*
+  2. Surface Type* [Ceiling|Floor|Roof|Wall]
+  3. Construction Name*
+  4. Zone Name*
+  5. Space Name
+  6. Outside Boundary Condition* [Adiabatic|Foundation|Ground|GroundFCfactorMethod|GroundSlabPreprocessorCore|OtherSideCoefficients|OtherSideConditionsModel|Outdoors|Surface|Zone|...]
+  7. Outside Boundary Condition Object
+  8. Sun Exposure [NoSun|SunExposed] (SunExposed)
+  9. Wind Exposure [NoWind|WindExposed] (WindExposed)
+  10. View Factor to Ground [Autocalculate] (Autocalculate)
+  11. Number of Vertices [Autocalculate] (Autocalculate)
+  then this group repeats, as many times as needed:
+  12. Vertex X-coordinate {m}
+  13. Vertex Y-coordinate {m}
+  14. Vertex Z-coordinate {m}
+
+! Allows for detailed entry of subsurfaces (windows, doors, glass doors, tubular daylighting devices).
+FenestrationSurface:Detailed,
+  1. Name*
+  2. Surface Type* [Door|GlassDoor|TubularDaylightDiffuser|TubularDaylightDome|Window]
+  3. Construction Name*
+  4. Building Surface Name*
+  5. Outside Boundary Condition Object
+  6. View Factor to Ground [Autocalculate] (Autocalculate)
+  7. Frame and Divider Name
+  8. Multiplier (1)
+  9. Number of Vertices [Autocalculate] (Autocalculate)
+  10. Vertex 1 X-coordinate* {m}
+  11. Vertex 1 Y-coordinate* {m}
+  12. Vertex 1 Z-coordinate* {m}
+  13. Vertex 2 X-coordinate* {m}
+  14. Vertex 2 Y-coordinate* {m}
+  15. Vertex 2 Z-coordinate* {m}
+  16. Vertex 3 X-coordinate* {m}
+  17. Vertex 3 Y-coordinate* {m}
+  18. Vertex 3 Z-coordinate* {m}
+  19. Vertex 4 X-coordinate {m}
+  20. Vertex 4 Y-coordinate {m}
+  21. Vertex 4 Z-coordinate {m}
+
+! Used to describe internal zone surface area that does not need to be part of geometric representation.
+InternalMass,
+  1. Name*
+  2. Construction Name*
+  3. Zone or ZoneList Name*
+  4. Space or SpaceList Name
+  5. Surface Area* {m2}
+
+! Sets internal gains and contaminant rates for occupants in the zone.
+People,
+  1. Name*
+  2. Zone or ZoneList or Space or SpaceList Name*
+  3. Number of People Schedule Name*
+  4. Number of People Calculation Method [Area/Person|People|People/Area] (People)
+  5. Number of People
+  6. People per Floor Area {person/m2}
+  7. Floor Area per Person {m2/person}
+  8. Fraction Radiant (0.3)
+  9. Sensible Heat Fraction [Autocalculate] (Autocalculate)
+  10. Activity Level Schedule Name*
+  11. Carbon Dioxide Generation Rate {m3/s-W} (3.82e-08)
+  12. Enable ASHRAE 55 Comfort Warnings [No|Yes] (No)
+  13. Mean Radiant Temperature Calculation Type [AngleFactor|SurfaceWeighted|ZoneAveraged] (ZoneAveraged)
+  14. Surface Name/Angle Factor List Name
+  15. Work Efficiency Schedule Name
+  16. Clothing Insulation Calculation Method [CalculationMethodSchedule|ClothingInsulationSchedule|DynamicClothingModelASHRAE55] (ClothingInsulationSchedule)
+  17. Clothing Insulation Calculation Method Schedule Name
+  18. Clothing Insulation Schedule Name
+  19. Air Velocity Schedule Name
+  20. Thermal Comfort Model 1 Type [AdaptiveASH55|AdaptiveCEN15251|AnkleDraftASH55|CoolingEffectASH55|Fanger|KSU|Pierce]
+  21. Thermal Comfort Model 2 Type [AdaptiveASH55|AdaptiveCEN15251|AnkleDraftASH55|CoolingEffectASH55|Fanger|KSU|Pierce]
+  22. Thermal Comfort Model 3 Type [AdaptiveASH55|AdaptiveCEN15251|AnkleDraftASH55|CoolingEffectASH55|Fanger|KSU|Pierce]
+  23. Thermal Comfort Model 4 Type [AdaptiveASH55|AdaptiveCEN15251|AnkleDraftASH55|CoolingEffectASH55|Fanger|KSU|Pierce]
+  24. Thermal Comfort Model 5 Type [AdaptiveASH55|AdaptiveCEN15251|AnkleDraftASH55|CoolingEffectASH55|Fanger|KSU|Pierce]
+  25. Thermal Comfort Model 6 Type [AdaptiveASH55|AdaptiveCEN15251|AnkleDraftASH55|CoolingEffectASH55|Fanger|KSU|Pierce]
+  26. Thermal Comfort Model 7 Type [AdaptiveASH55|AdaptiveCEN15251|AnkleDraftASH55|CoolingEffectASH55|Fanger|KSU|Pierce]
+  27. Ankle Level Air Velocity Schedule Name
+  28. Cold Stress Temperature Threshold {C} (15.56)
+  29. Heat Stress Temperature Threshold {C} (30)
+
+! Sets internal gains for lights in the zone.
+Lights,
+  1. Name*
+  2. Zone or ZoneList or Space or SpaceList Name*
+  3. Schedule Name*
+  4. Design Level Calculation Method [LightingLevel|Watts/Area|Watts/Person] (LightingLevel)
+  5. Lighting Level {W}
+  6. Watts per Zone Floor Area {W/m2}
+  7. Watts per Person {W/person}
+  8. Return Air Fraction (0)
+  9. Fraction Radiant (0)
+  10. Fraction Visible (0)
+  11. Fraction Replaceable (1)
+  12. End-Use Subcategory (General)
+  13. Return Air Fraction Calculated from Plenum Temperature [No|Yes] (No)
+  14. Return Air Fraction Function of Plenum Temperature Coefficient 1 (0)
+  15. Return Air Fraction Function of Plenum Temperature Coefficient 2 {1/K} (0)
+  16. Return Air Heat Gain Node Name
+  17. Exhaust Air Heat Gain Node Name
+
+! Sets internal gains for electric equipment in the zone.
+ElectricEquipment,
+  1. Name*
+  2. Zone or ZoneList or Space or SpaceList Name*
+  3. Schedule Name*
+  4. Design Level Calculation Method [EquipmentLevel|Watts/Area|Watts/Person] (EquipmentLevel)
+  5. Design Level {W}
+  6. Watts per Zone Floor Area {W/m2}
+  7. Watts per Person {W/person}
+  8. Fraction Latent (0)
+  9. Fraction Radiant (0)
+  10. Fraction Lost (0)
+  11. End-Use Subcategory (General)
+
+! Infiltration is specified as a design level which is modified by a Schedule fraction, temperature difference and wind speed: Infiltration=Idesign * FSchedule * (A + B*|(Tzone-Todb)| + C*WindSpd + ...
+ZoneInfiltration:DesignFlowRate,
+  1. Name*
+  2. Zone or ZoneList or Space or SpaceList Name*
+  3. Schedule Name
+  4. Design Flow Rate Calculation Method [AirChanges/Hour|Flow/Area|Flow/ExteriorArea|Flow/ExteriorWallArea|Flow/Zone] (Flow/Zone)
+  5. Design Flow Rate {m3/s}
+  6. Flow Rate per Floor Area {m3/s-m2}
+  7. Flow Rate per Exterior Surface Area {m3/s-m2}
+  8. Air Changes per Hour {1/hr}
+  9. Constant Term Coefficient (1)
+  10. Temperature Term Coefficient (0)
+  11. Velocity Term Coefficient (0)
+  12. Velocity Squared Term Coefficient (0)
+
+! Ventilation is specified as a design level which is modified by a schedule fraction, temperature difference and wind speed: Ventilation=Vdesign * Fschedule * (A + B*|(Tzone-Todb)| + C*WindSpd + D ...
+ZoneVentilation:DesignFlowRate,
+  1. Name*
+  2. Zone or ZoneList or Space or SpaceList Name*
+  3. Schedule Name
+  4. Design Flow Rate Calculation Method [AirChanges/Hour|Flow/Area|Flow/Person|Flow/Zone] (Flow/Zone)
+  5. Design Flow Rate {m3/s}
+  6. Flow Rate per Floor Area {m3/s-m2}
+  7. Flow Rate per Person {m3/s-person}
+  8. Air Changes per Hour {1/hr}
+  9. Ventilation Type [Balanced|Exhaust|Intake|Natural] (Natural)
+  10. Fan Pressure Rise {Pa} (0)
+  11. Fan Total Efficiency (1)
+  12. Constant Term Coefficient (1)
+  13. Temperature Term Coefficient (0)
+  14. Velocity Term Coefficient (0)
+  15. Velocity Squared Term Coefficient (0)
+  16. Minimum Indoor Temperature {C} (-100)
+  17. Minimum Indoor Temperature Schedule Name
+  18. Maximum Indoor Temperature {C} (100)
+  19. Maximum Indoor Temperature Schedule Name
+  20. Delta Temperature {deltaC} (-100)
+  21. Delta Temperature Schedule Name
+  22. Minimum Outdoor Temperature {C} (-100)
+  23. Minimum Outdoor Temperature Schedule Name
+  24. Maximum Outdoor Temperature {C} (100)
+  25. Maximum Outdoor Temperature Schedule Name
+  26. Maximum Wind Speed {m/s} (40)
+
+! This object is used to describe general outdoor air requirements which are referenced by other objects.
+DesignSpecification:OutdoorAir,
+  1. Name*
+  2. Outdoor Air Method [AirChanges/Hour|Flow/Area|Flow/Person|Flow/Zone|IndoorAirQualityProcedure|Maximum|Sum|...] (Flow/Person)
+  3. Outdoor Air Flow per Person {m3/s-person} (0.00944)
+  4. Outdoor Air Flow per Zone Floor Area {m3/s-m2} (0)
+  5. Outdoor Air Flow per Zone {m3/s} (0)
+  6. Outdoor Air Flow Air Changes per Hour {1/hr} (0)
+  7. Outdoor Air Schedule Name
+  8. Proportional Control Minimum Outdoor Air Flow Rate Schedule Name
+
+! Used for a heating and cooling thermostat with dual setpoints.
+ThermostatSetpoint:DualSetpoint,
+  1. Name*
+  2. Heating Setpoint Temperature Schedule Name
+  3. Cooling Setpoint Temperature Schedule Name
+
+! Define the Thermostat settings for a zone or list of zones.
+ZoneControl:Thermostat,
+  1. Name*
+  2. Zone or ZoneList Name*
+  3. Control Type Schedule Name*
+  4. Control 1 Object Type* [ThermostatSetpoint:DualSetpoint|ThermostatSetpoint:SingleCooling|ThermostatSetpoint:SingleHeating|ThermostatSetpoint:SingleHeatingOrCooling]
+  5. Control 1 Name*
+  6. Control 2 Object Type [ThermostatSetpoint:DualSetpoint|ThermostatSetpoint:SingleCooling|ThermostatSetpoint:SingleHeating|ThermostatSetpoint:SingleHeatingOrCooling]
+  7. Control 2 Name
+  8. Control 3 Object Type [ThermostatSetpoint:DualSetpoint|ThermostatSetpoint:SingleCooling|ThermostatSetpoint:SingleHeating|ThermostatSetpoint:SingleHeatingOrCooling]
+  9. Control 3 Name
+  10. Control 4 Object Type [ThermostatSetpoint:DualSetpoint|ThermostatSetpoint:SingleCooling|ThermostatSetpoint:SingleHeating|ThermostatSetpoint:SingleHeatingOrCooling]
+  11. Control 4 Name
+  12. Temperature Difference Between Cutout And Setpoint {deltaC} (0)
+
+! Ideal system used to calculate loads without modeling a full HVAC system.
+ZoneHVAC:IdealLoadsAirSystem,
+  1. Name*
+  2. Availability Schedule Name
+  3. Zone Supply Air Node Name*
+  4. Zone Exhaust Air Node Name
+  5. System Inlet Air Node Name
+  6. Maximum Heating Supply Air Temperature {C} (50)
+  7. Minimum Cooling Supply Air Temperature {C} (13)
+  8. Maximum Heating Supply Air Humidity Ratio {kgWater/kgDryAir} (0.0156)
+  9. Minimum Cooling Supply Air Humidity Ratio {kgWater/kgDryAir} (0.0077)
+  10. Heating Limit [LimitCapacity|LimitFlowRate|LimitFlowRateAndCapacity|NoLimit] (NoLimit)
+  11. Maximum Heating Air Flow Rate [Autosize] {m3/s}
+  12. Maximum Sensible Heating Capacity [Autosize] {W}
+  13. Cooling Limit [LimitCapacity|LimitFlowRate|LimitFlowRateAndCapacity|NoLimit] (NoLimit)
+  14. Maximum Cooling Air Flow Rate [Autosize] {m3/s}
+  15. Maximum Total Cooling Capacity [Autosize] {W}
+  16. Heating Availability Schedule Name
+  17. Cooling Availability Schedule Name
+  18. Dehumidification Control Type [ConstantSensibleHeatRatio|ConstantSupplyHumidityRatio|Humidistat|None] (ConstantSensibleHeatRatio)
+  19. Cooling Sensible Heat Ratio {dimensionless} (0.7)
+  20. Humidification Control Type [ConstantSupplyHumidityRatio|Humidistat|None] (None)
+  21. Design Specification Outdoor Air Object Name
+  22. Outdoor Air Inlet Node Name
+  23. Demand Controlled Ventilation Type [CO2Setpoint|None|OccupancySchedule] (None)
+  24. Outdoor Air Economizer Type [DifferentialDryBulb|DifferentialEnthalpy|NoEconomizer] (NoEconomizer)
+  25. Heat Recovery Type [Enthalpy|None|Sensible] (None)
+  26. Sensible Heat Recovery Effectiveness {dimensionless} (0.7)
+  27. Latent Heat Recovery Effectiveness {dimensionless} (0.65)
+  28. Design Specification ZoneHVAC Sizing Object Name
+
+! List equipment in simulation order.
+ZoneHVAC:EquipmentList,
+  1. Name*
+  2. Load Distribution Scheme [SequentialLoad|SequentialUniformPLR|UniformLoad|UniformPLR] (SequentialLoad)
+  then this group repeats, as many times as needed:
+  3. Zone Equipment Object Type [AirLoopHVAC:UnitarySystem|Fan:ZoneExhaust|ZoneHVAC:AirDistributionUnit|ZoneHVAC:Dehumidifier:DX|ZoneHVAC:FourPipeFanCoil|ZoneHVAC:HybridUnitaryHVAC|ZoneHVAC:IdealLoadsAirSystem|ZoneHVAC:OutdoorAirUnit|ZoneHVAC:UnitHeater|ZoneHVAC:UnitVentilator|ZoneHVAC:VentilatedSlab|ZoneHVAC:WaterToAirHeatPump|...]
+  4. Zone Equipment Name
+  5. Zone Equipment Cooling Sequence
+  6. Zone Equipment Heating or No-Load Sequence
+  7. Zone Equipment Sequential Cooling Fraction Schedule Name
+  8. Zone Equipment Sequential Heating Fraction Schedule Name
+
+! Specifies the HVAC equipment connections for a zone.
+ZoneHVAC:EquipmentConnections,
+  1. Zone Name*
+  2. Zone Conditioning Equipment List Name*
+  3. Zone Air Inlet Node or NodeList Name
+  4. Zone Air Exhaust Node or NodeList Name
+  5. Zone Air Node Name*
+  6. Zone Return Air Node or NodeList Name
+  7. Zone Return Air Node 1 Flow Rate Fraction Schedule Name
+  8. Zone Return Air Node 1 Flow Rate Basis Node or NodeList Name
+
+! Zone thermostat control.
+HVACTemplate:Thermostat,
+  1. Name*
+  2. Heating Setpoint Schedule Name
+  3. Constant Heating Setpoint {C}
+  4. Cooling Setpoint Schedule Name
+  5. Constant Cooling Setpoint {C}
+
+! Zone with ideal air system that meets heating or cooling loads.
+HVACTemplate:Zone:IdealLoadsAirSystem,
+  1. Zone Name*
+  2. Template Thermostat Name
+  3. System Availability Schedule Name
+  4. Maximum Heating Supply Air Temperature {C} (50)
+  5. Minimum Cooling Supply Air Temperature {C} (13)
+  6. Maximum Heating Supply Air Humidity Ratio {kgWater/kgDryAir} (0.0156)
+  7. Minimum Cooling Supply Air Humidity Ratio {kgWater/kgDryAir} (0.0077)
+  8. Heating Limit [LimitCapacity|LimitFlowRate|LimitFlowRateAndCapacity|NoLimit] (NoLimit)
+  9. Maximum Heating Air Flow Rate [Autosize] {m3/s}
+  10. Maximum Sensible Heating Capacity [Autosize] {W}
+  11. Cooling Limit [LimitCapacity|LimitFlowRate|LimitFlowRateAndCapacity|NoLimit] (NoLimit)
+  12. Maximum Cooling Air Flow Rate [Autosize] {m3/s}
+  13. Maximum Total Cooling Capacity [Autosize] {W}
+  14. Heating Availability Schedule Name
+  15. Cooling Availability Schedule Name
+  16. Dehumidification Control Type [ConstantSensibleHeatRatio|ConstantSupplyHumidityRatio|Humidistat|None] (ConstantSensibleHeatRatio)
+  17. Cooling Sensible Heat Ratio {dimensionless} (0.7)
+  18. Dehumidification Setpoint {percent} (60)
+  19. Humidification Control Type [ConstantSupplyHumidityRatio|Humidistat|None] (None)
+  20. Humidification Setpoint {percent} (30)
+  21. Outdoor Air Method [DetailedSpecification|Flow/Area|Flow/Person|Flow/Zone|Maximum|None|Sum] (None)
+  22. Outdoor Air Flow Rate per Person {m3/s} (0.00944)
+  23. Outdoor Air Flow Rate per Zone Floor Area {m3/s-m2} (0)
+  24. Outdoor Air Flow Rate per Zone {m3/s} (0)
+  25. Design Specification Outdoor Air Object Name
+  26. Demand Controlled Ventilation Type [CO2Setpoint|None|OccupancySchedule] (None)
+  27. Outdoor Air Economizer Type [DifferentialDryBulb|DifferentialEnthalpy|NoEconomizer] (NoEconomizer)
+  28. Heat Recovery Type [Enthalpy|None|Sensible] (None)
+  29. Sensible Heat Recovery Effectiveness {dimensionless} (0.7)
+  30. Latent Heat Recovery Effectiveness {dimensionless} (0.65)
+
+! Zone terminal unit, constant volume, no controls.
+HVACTemplate:Zone:Unitary,
+  1. Zone Name*
+  2. Template Unitary System Name*
+  3. Template Thermostat Name
+  4. Supply Air Maximum Flow Rate [Autosize] {m3/s} (Autosize)
+  5. Zone Heating Sizing Factor
+  6. Zone Cooling Sizing Factor
+  7. Outdoor Air Method [DetailedSpecification|Flow/Area|Flow/Person|Flow/Zone|Maximum|Sum] (Flow/Person)
+  8. Outdoor Air Flow Rate per Person {m3/s} (0.00944)
+  9. Outdoor Air Flow Rate per Zone Floor Area {m3/s-m2} (0)
+  10. Outdoor Air Flow Rate per Zone {m3/s} (0)
+  11. Supply Plenum Name
+  12. Return Plenum Name
+  13. Baseboard Heating Type [Electric|HotWater|None] (None)
+  14. Baseboard Heating Availability Schedule Name
+  15. Baseboard Heating Capacity [Autosize] {W} (Autosize)
+  16. Zone Cooling Design Supply Air Temperature Input Method [SupplyAirTemperature|SystemSupplyAirTemperature|TemperatureDifference] (SystemSupplyAirTemperature)
+  17. Zone Cooling Design Supply Air Temperature {C} (12.8)
+  18. Zone Cooling Design Supply Air Temperature Difference {deltaC} (11.11)
+  19. Zone Heating Design Supply Air Temperature Input Method [SupplyAirTemperature|SystemSupplyAirTemperature|TemperatureDifference] (SystemSupplyAirTemperature)
+  20. Zone Heating Design Supply Air Temperature {C} (50)
+  21. Zone Heating Design Supply Air Temperature Difference {deltaC} (30)
+  22. Design Specification Outdoor Air Object Name
+  23. Design Specification Zone Air Distribution Object Name
+
+! Unitary furnace with air conditioner.
+HVACTemplate:System:Unitary,
+  1. Name*
+  2. System Availability Schedule Name
+  3. Control Zone or Thermostat Location Name*
+  4. Supply Fan Maximum Flow Rate [Autosize] {m3/s} (Autosize)
+  5. Supply Fan Operating Mode Schedule Name
+  6. Supply Fan Total Efficiency (0.7)
+  7. Supply Fan Delta Pressure {Pa} (600)
+  8. Supply Fan Motor Efficiency (0.9)
+  9. Supply Fan Motor in Air Stream Fraction (1)
+  10. Cooling Coil Type [None|SingleSpeedDX] (SingleSpeedDX)
+  11. Cooling Coil Availability Schedule Name
+  12. Cooling Design Supply Air Temperature {C} (12.8)
+  13. Cooling Coil Gross Rated Total Capacity [Autosize] {W} (Autosize)
+  14. Cooling Coil Gross Rated Sensible Heat Ratio [Autosize] (Autosize)
+  15. Cooling Coil Gross Rated COP {W/W} (3)
+  16. Heating Coil Type* [Electric|Gas|HotWater]
+  17. Heating Coil Availability Schedule Name
+  18. Heating Design Supply Air Temperature {C} (50)
+  19. Heating Coil Capacity [Autosize] {W} (Autosize)
+  20. Gas Heating Coil Efficiency (0.8)
+  21. Gas Heating Coil Parasitic Electric Load {W} (0)
+  22. Maximum Outdoor Air Flow Rate [Autosize] {m3/s} (Autosize)
+  23. Minimum Outdoor Air Flow Rate [Autosize] {m3/s} (Autosize)
+  24. Minimum Outdoor Air Schedule Name
+  25. Economizer Type [DifferentialDryBulb|DifferentialDryBulbAndEnthalpy|DifferentialEnthalpy|ElectronicEnthalpy|FixedDewPointAndDryBulb|FixedDryBulb|FixedEnthalpy|NoEconomizer] (NoEconomizer)
+  26. Economizer Lockout [LockoutWithCompressor|LockoutWithHeating|NoLockout] (NoLockout)
+  27. Economizer Upper Temperature Limit {C}
+  28. Economizer Lower Temperature Limit {C}
+  29. Economizer Upper Enthalpy Limit {J/kg}
+  30. Economizer Maximum Limit Dewpoint Temperature {C}
+  31. Supply Plenum Name
+  32. Return Plenum Name
+  33. Supply Fan Placement [BlowThrough|DrawThrough] (BlowThrough)
+  34. Night Cycle Control [CycleOnAny|CycleOnControlZone|StayOff] (StayOff)
+  35. Night Cycle Control Zone Name
+  36. Heat Recovery Type [Enthalpy|None|Sensible] (None)
+  37. Sensible Heat Recovery Effectiveness (0.7)
+  38. Latent Heat Recovery Effectiveness (0.65)
+  39. Dehumidification Control Type [CoolReheatDesuperheater|CoolReheatHeatingCoil|None] (None)
+  40. Dehumidification Setpoint {percent} (60)
+  41. Humidifier Type [ElectricSteam|None] (None)
+  42. Humidifier Availability Schedule Name
+  43. Humidifier Rated Capacity {m3/s} (1e-06)
+  44. Humidifier Rated Electric Power [Autosize] {W} (Autosize)
+  45. Humidifier Control Zone Name
+  46. Humidifier Setpoint {percent} (30)
+  47. Return Fan [No|Yes] (No)
+  48. Return Fan Total Efficiency (0.7)
+  49. Return Fan Delta Pressure {Pa} (500)
+  50. Return Fan Motor Efficiency (0.9)
+  51. Return Fan Motor in Air Stream Fraction (1)
+
+! Unitary furnace with electric air-to-air heat pump.
+HVACTemplate:System:UnitaryHeatPump:AirToAir,
+  1. Name*
+  2. System Availability Schedule Name
+  3. Control Zone or Thermostat Location Name*
+  4. Cooling Supply Air Flow Rate [Autosize] {m3/s} (Autosize)
+  5. Heating Supply Air Flow Rate [Autosize] {m3/s} (Autosize)
+  6. No Load Supply Air Flow Rate [Autosize] {m3/s} (Autosize)
+  7. Supply Fan Operating Mode Schedule Name
+  8. Supply Fan Placement [BlowThrough|DrawThrough] (BlowThrough)
+  9. Supply Fan Total Efficiency (0.7)
+  10. Supply Fan Delta Pressure {Pa} (600)
+  11. Supply Fan Motor Efficiency (0.9)
+  12. Supply Fan Motor in Air Stream Fraction (1)
+  13. Cooling Coil Type [SingleSpeedDX] (SingleSpeedDX)
+  14. Cooling Coil Availability Schedule Name
+  15. Cooling Design Supply Air Temperature {C} (12.8)
+  16. Cooling Coil Gross Rated Total Capacity [Autosize] {W} (Autosize)
+  17. Cooling Coil Gross Rated Sensible Heat Ratio [Autosize] (Autosize)
+  18. Cooling Coil Gross Rated COP {W/W} (3)
+  19. Heat Pump Heating Coil Type [SingleSpeedDXHeatPump] (SingleSpeedDXHeatPump)
+  20. Heat Pump Heating Coil Availability Schedule Name
+  21. Heating Design Supply Air Temperature {C} (50)
+  22. Heat Pump Heating Coil Gross Rated Capacity [Autosize] {W} (Autosize)
+  23. Heat Pump Heating Coil Rated COP {W/W} (2.75)
+  24. Heat Pump Heating Minimum Outdoor Dry-Bulb Temperature {C} (-8)
+  25. Heat Pump Defrost Maximum Outdoor Dry-Bulb Temperature {C} (5)
+  26. Heat Pump Defrost Strategy [Resistive|ReverseCycle] (ReverseCycle)
+  27. Heat Pump Defrost Control [OnDemand|Timed] (Timed)
+  28. Heat Pump Defrost Time Period Fraction (0.058333)
+  29. Supplemental Heating Coil Type [Electric|Gas|HotWater] (Electric)
+  30. Supplemental Heating Coil Availability Schedule Name
+  31. Supplemental Heating Coil Capacity [Autosize] {W} (Autosize)
+  32. Supplemental Heating Coil Maximum Outdoor Dry-Bulb Temperature {C} (21)
+  33. Supplemental Gas Heating Coil Efficiency (0.8)
+  34. Supplemental Gas Heating Coil Parasitic Electric Load {W} (0)
+  35. Maximum Outdoor Air Flow Rate [Autosize] {m3/s} (Autosize)
+  36. Minimum Outdoor Air Flow Rate [Autosize] {m3/s} (Autosize)
+  37. Minimum Outdoor Air Schedule Name
+  38. Economizer Type [DifferentialDryBulb|DifferentialDryBulbAndEnthalpy|DifferentialEnthalpy|ElectronicEnthalpy|FixedDewPointAndDryBulb|FixedDryBulb|FixedEnthalpy|NoEconomizer] (NoEconomizer)
+  39. Economizer Lockout [LockoutWithCompressor|LockoutWithHeating|NoLockout] (NoLockout)
+  40. Economizer Maximum Limit Dry-Bulb Temperature {C}
+  41. Economizer Maximum Limit Enthalpy {J/kg}
+  42. Economizer Maximum Limit Dewpoint Temperature {C}
+  43. Economizer Minimum Limit Dry-Bulb Temperature {C}
+  44. Supply Plenum Name
+  45. Return Plenum Name
+  46. Night Cycle Control [CycleOnAny|CycleOnControlZone|StayOff] (StayOff)
+  47. Night Cycle Control Zone Name
+  48. Heat Recovery Type [Enthalpy|None|Sensible] (None)
+  49. Sensible Heat Recovery Effectiveness (0.7)
+  50. Latent Heat Recovery Effectiveness (0.65)
+  51. Humidifier Type [ElectricSteam|None] (None)
+  52. Humidifier Availability Schedule Name
+  53. Humidifier Rated Capacity {m3/s} (1e-06)
+  54. Humidifier Rated Electric Power [Autosize] {W} (Autosize)
+  55. Humidifier Control Zone Name
+  56. Humidifier Setpoint {percent} (30)
+  57. Return Fan [No|Yes] (No)
+  58. Return Fan Total Efficiency (0.7)
+  59. Return Fan Delta Pressure {Pa} (500)
+  60. Return Fan Motor Efficiency (0.9)
+  61. Return Fan Motor in Air Stream Fraction (1)
+
+! each Output:Variable command picks variables to be put onto the standard output file (.eso) some variables may not be reported for every simulation.
+Output:Variable,
+  1. Key Value (*)
+  2. Variable Name*
+  3. Reporting Frequency [Annual|Daily|Detailed|Environment|Hourly|Monthly|RunPeriod|Timestep] (Hourly)
+  4. Schedule Name
+
+! Each Output:Meter command picks meters to be put onto the standard output file (.eso) and meter file (.mtr).
+Output:Meter,
+  1. Key Name*
+  2. Reporting Frequency [Annual|Daily|Detailed|Environment|Hourly|Monthly|RunPeriod|Timestep] (Hourly)
+
+! This object allows the user to call report types that are predefined and will appear with the other tabular reports.
+Output:Table:SummaryReports,
+  then this group repeats, as many times as needed:
+  1. Report Name [AdaptiveComfortSummary|AirLoopComponentLoadSummary|AllMonthly|AllSummary|AllSummaryAndMonthly|AllSummaryAndSizingPeriod|BoilerReportMonthly|CO2ResilienceSummary|ChillerReportMonthly|ClimaticDataSummary|CoilReportMonthly|CoilSizingDetails|ComfortReportSimple55Monthly|ComponentSizingSummary|CondLoopDemandReportMonthly|DXReportMonthly|DaylightingReportMonthly|EconomicResultSummary|EnergyMeters|EnvelopeSummary|EquipmentSummary|FacilityComponentLoadSummary|FanReportMonthly|GeneratorReportMonthly|HVACSizingSummary|HeatEmissionsReportMonthly|HeatEmissionsSummary|InitializationSummary|LEEDSummary|LifeCycleCostReport|LightingSummary|ObjectCountSummary|OutdoorAirDetails|OutdoorAirSummary|PeakEnergyEndUseCoalMonthly|PeakSpaceGainsMonthly|PlantLoopDemandReportMonthly|PumpReportMonthly|SensibleHeatGainSummary|ShadingSummary|SpaceGainsMonthly|Standard62.1Summary|SurfaceShadowingSummary|SystemSummary|TariffReport|ThermalResilienceSummary|TowerReportMonthly|VisualResilienceSummary|WaterHeaterReportMonthly|WindowACReportMonthly|WindowEnergyReportMonthly|WindowReportMonthly|WindowZoneSummaryMonthly|ZoneComponentLoadSummary|ZoneCoolingSummaryMonthly|ZoneElectricSummaryMonthly|ZoneHeatingSummaryMonthly|...]

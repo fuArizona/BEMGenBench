@@ -15,7 +15,7 @@ The file is NOT run in EnergyPlus and the reference is never changed. The result
 
 Usage (from any folder):
   python tools/make_documented_only_idf.py --case doe_small_office            one case
-  python tools/make_documented_only_idf.py --case examples/mini_room          the folder of a case (the teaching example)
+  python tools/make_documented_only_idf.py --case evaluator/tests/fixtures/mini_room          the folder of a case (the test fixture)
   python tools/make_documented_only_idf.py --all                              every case
   options: --out-dir DIR   (default: cases/<id>/documented_only/, file documented_only.idf)
            --drop-undet    also blank the fields whose basis is undetermined (default: keep them)
@@ -28,6 +28,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -88,6 +89,10 @@ def strip_idf(text, schema, rules=(), keep_undet=True):
                 keep.append(basis.get(k, ("undet",))[0])        # doc / nodoc / undet, decided below
         has_doc = any(kp == "doc" for kp in keep)
         keep = [kp is True or kp == "doc" or (kp == "undet" and keep_undet and has_doc) for kp in keep]
+        if has_doc and o["cls"].lower() == "schedule:compact":
+            # the words Through: / For: / Until: / Interpolate: are the frame of the schedule, not a value: they are kept even when a comment calls them "Derived" or "Kept" (a blank in the middle of a
+            # Schedule:Compact joins two day types into one; found 2026-12-02 on res_iunit, "For: AllOtherDays")
+            keep = [kp or bool(re.match(r"^\s*(through|for|until|interpolate)(?![a-z])", str(o["fields"].get(k, "")), re.I)) for kp, k in zip(keep, keys)]
         if not has_doc:
             stats["objects_removed"] += 1
             stats["removed_classes"][o["cls"]] = stats["removed_classes"].get(o["cls"], 0) + 1
@@ -130,7 +135,7 @@ def case_ids():
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--case", help="case id, e.g. doe_small_office, or the folder of a case, e.g. examples/mini_room")
+    ap.add_argument("--case", help="case id, e.g. doe_small_office, or the folder of a case, e.g. evaluator/tests/fixtures/mini_room")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--out-dir")
     ap.add_argument("--drop-undet", action="store_true")
@@ -150,7 +155,7 @@ def main(argv=None):
     summary = {}
     for cid in ids:
         cdir = os.path.join(ROOT, "cases", cid)
-        if os.path.isfile(os.path.join(cid, "case.yaml")):          # --case may be the folder of a case (for example examples/mini_room)
+        if os.path.isfile(os.path.join(cid, "case.yaml")):          # --case may be the folder of a case (for example evaluator/tests/fixtures/mini_room)
             cdir, cid = os.path.abspath(cid), os.path.basename(os.path.abspath(cid))
         src = os.path.join(cdir, "reference", a.src)
         if not os.path.isfile(src):
