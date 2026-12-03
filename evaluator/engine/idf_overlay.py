@@ -10,6 +10,8 @@ The overlay is documented_only.idf with two things added from reference.idf:
   1. every object that documented_only.idf does not have (same class and same name; a class without names: the class), as it is, with its comments;
   2. in an object that documented_only.idf has, every field that is BLANK there takes the value and the comment of the reference (a surface that has its name and its documented construction but no vertices
      in documented_only.idf gets its vertices; a schedule that has its documented values but a blank where the reference holds a derived value gets that value).
+The objects stand in the ORDER OF THE REFERENCE (an object that documented_only.idf has keeps the place that it has in the reference): the pairing of objects with the same content, two constant schedules with
+the value 1 for example, depends on the order, and the base must pair like the reference (the change of 2026-12-02: before, the added objects came last).
 The comments of the fields added say "Not in the documents" (or say nothing), so they are `nodoc` or `undet`: they are in no numerator and no denominator. A field that documented_only.idf has is never
 changed. The documented values judged are therefore exactly those of documented_only.idf, and the score of the reference against the overlay is 100 % (checked on the 22 cases, tests/test_overlay.py).
 
@@ -114,6 +116,24 @@ def overlay(documented_text, reference_text):
     by_class = {}
     for c, _, _ in added:
         by_class[c] = by_class.get(c, 0) + 1
-    text = "\n\n".join(pieces) + "\n\n! ---- structure added from the reference (nodoc): %d objects, %d fields of %d objects ----\n\n" % (len(added), filled_fields, filled_objects) + "\n\n".join(raw for _, _, raw in added) + "\n"
+    # the objects in the ORDER OF THE REFERENCE: the pairing of objects that have the same content (two constant schedules with the value 1) depends on the order, and the overlay must pair like the reference
+    first = {}
+    for idx, (c, n, raw) in enumerate(doc):
+        first.setdefault(_key(c, n), idx)
+    used, ordered = set(), []
+    added_by_key = {_key(c, n): raw for c, n, raw in added}
+    for c, n, raw in ref:
+        k = _key(c, n)
+        if k in first and first[k] not in used:
+            ordered.append(pieces[first[k]])
+            used.add(first[k])
+        elif k in added_by_key:
+            ordered.append(added_by_key.pop(k))
+    for idx, piece in enumerate(pieces):
+        if idx not in used:
+            ordered.append(piece)                    # an object that only documented_only.idf has, and a repeated key
+    for raw in added_by_key.values():
+        ordered.append(raw)                          # an added object that the loop above did not reach
+    text = "\n\n".join(ordered) + "\n\n! ---- structure of the reference added (nodoc): %d objects, %d fields of %d objects; all objects in the order of the reference ----\n" % (len(added), filled_fields, filled_objects)
     return text, dict(added=len(added), by_class=by_class, filled_fields=filled_fields, filled_objects=filled_objects, filled_with_source_comment=doc_marked,
                       with_source_comment=[(c, n) for c, n, raw in added if re.search(r"!.*\bSource:", raw)])

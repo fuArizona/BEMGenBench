@@ -37,6 +37,7 @@ NODOC = [
     r"\bchoice\s+that\s+the\s+template\s+needs\b",
     r"^\s*kept\b", r"\bkept\s*:", r"\bleft\s+blank\b", r"\bprototype\s+value\b", r"\bnot\s+from\s+the\s+documents?\b",
     r"\badded\s+by\s+(?:energyplus|expandobjects)\b", r"\bexpandobjects\b",
+    r"\bnot\s+part\s+of\s+(?:the\s+|any\s+)?(?:input\s+|original\s+)?(?:xlsx|pdf|documents?|description|inputs?)\b",      # "Results readout, not part of the documents" (added 2026-12-02: it was read as documentary through "the documents")
     r"^\s*not\s+in\b", r"\bnot\s+in\s+[\w\-. ]+\.(?:txt|png|jpe?g|csv|docx?|xlsx?|pdf|md|xml|json|toml)\b",      # "Not in input1.txt: ..."
 ]
 # a note that says: the value comes from a document
