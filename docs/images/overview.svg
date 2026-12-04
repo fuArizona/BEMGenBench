@@ -123,8 +123,6 @@
 <text x="1180" y="576" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >0 Severe, 0 Fatal, Completed Successfully,</text>
 <text x="1180" y="596" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >with the weather file of the case. Only Yes</text>
 <text x="1180" y="614" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >or No; not part of the rates.</text>
-<text x="1180" y="632" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >A file without a Version object is not a</text>
-<text x="1180" y="650" font-size="13" font-weight="400" fill="#334155" text-anchor="start" >model: No (it is still scored).</text>
 <rect x="20" y="694" width="1110" height="260" rx="10" fill="#fff" stroke="#94a3b8"/>
 <text x="40" y="720" font-size="15" font-weight="700" fill="#0f172a" text-anchor="start" >Example: object KVOR of reference objects (an object that has sub-objects)</text>
 <text x="40" y="748" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="start" >documented_only.idf</text>
