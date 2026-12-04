@@ -81,7 +81,7 @@ def unit_tests():
 
 def mini_candidate(kind):
     """evaluator/tests/fixtures/mini_room reference without comments, its Lights Schedule written as Day / Week / Year (kind 'same' or 'shifted')."""
-    t = open(os.path.join(ROOT, "evaluator", "tests", "fixtures", "mini_room", "reference", "reference.idf"), encoding="utf8").read()
+    t = open(os.path.join(ROOT, "evaluator", "tests", "fixtures", "mini_room", "output", "reference.idf"), encoding="utf8").read()
     t = "\n".join(l.split("!")[0].rstrip() for l in t.splitlines())
     m = re.search(r"Schedule:Compact,.*?;", t, re.S)
     assert m and "Lights Schedule" in m.group(0)

@@ -10,5 +10,5 @@ weather: data/weather/USA_AZ_Tucson-Davis-Monthan.AFB.722745_TMYx.2011-2025.epw
 run_year: 2025
 inputs:
   - evaluator/tests/fixtures/mini_room/input/building.txt
-reference: evaluator/tests/fixtures/mini_room/reference/reference.idf
+reference: evaluator/tests/fixtures/mini_room/output/reference.idf
 skip_geometry_totals: window_area

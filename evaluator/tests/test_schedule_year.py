@@ -100,7 +100,7 @@ else:
         return schedule_8760.read_series(cp), ""
 
     for case in CASES:
-        ref = os.path.join(ROOT, "cases", case, "reference", "reference.idf")
+        ref = os.path.join(ROOT, "cases", case, "output", "reference.idf")
         if not os.path.isfile(ref):
             print("skipped", case, "(no reference)")
             continue

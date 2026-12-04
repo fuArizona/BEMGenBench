@@ -64,7 +64,7 @@ def bases():
     """[(case, construction name, layers)]: the opaque constructions of the reference IDFs whose layers are Material, Material:NoMass or Material:AirGap with the values that the resistance needs."""
     out = []
     for case in sorted(os.listdir(os.path.join(ROOT, "cases"))):
-        p = os.path.join(ROOT, "cases", case, "reference", "reference.idf")
+        p = os.path.join(ROOT, "cases", case, "output", "reference.idf")
         if not os.path.isfile(p):
             continue
         objs = idf_flatten.flatten(open(p, encoding="utf8", errors="replace").read(), SCHEMA).objects
@@ -202,7 +202,7 @@ def label_of(qa, qb, fixed):
 def windows():
     out = []
     for case in sorted(os.listdir(os.path.join(ROOT, "cases"))):
-        p = os.path.join(ROOT, "cases", case, "reference", "reference.idf")
+        p = os.path.join(ROOT, "cases", case, "output", "reference.idf")
         if not os.path.isfile(p):
             continue
         objs = idf_flatten.flatten(open(p, encoding="utf8", errors="replace").read(), SCHEMA).objects

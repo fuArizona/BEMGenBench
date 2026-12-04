@@ -34,8 +34,8 @@ def idf(x0=0.0, y0=0.0, size=10.0, win=2.0, u="3.2366", comment_claims=False):
 def run(ref_text, cand_text, meta=""):
     d = tempfile.mkdtemp()
     case = os.path.join(d, "case_x")
-    os.makedirs(os.path.join(case, "reference"))
-    open(os.path.join(case, "reference", "reference.idf"), "w").write(ref_text)
+    os.makedirs(os.path.join(case, "output"))
+    open(os.path.join(case, "output", "reference.idf"), "w").write(ref_text)
     open(os.path.join(case, "case.yaml"), "w").write("id: case_x\n" + meta)
     cand = os.path.join(d, "cand.idf")
     open(cand, "w").write(cand_text)

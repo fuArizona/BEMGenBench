@@ -163,7 +163,7 @@ import re  # noqa: E402
 import subprocess  # noqa: E402
 CASE = os.path.join(ROOT, "cases", "doe_small_office")
 if os.path.isdir(CASE) and "Buffalo" in os.path.basename(epw):
-    rt = open(os.path.join(CASE, "reference", "reference.idf"), encoding="utf8").read()
+    rt = open(os.path.join(CASE, "output", "reference.idf"), encoding="utf8").read()
     m = re.search(r"  Schedule:Compact,\n    ltg_sch_office,.*?;[^\n]*\n", rt, re.S)
     old = m.group(0)
     head, body = old.split("Through: 12/31", 1)
