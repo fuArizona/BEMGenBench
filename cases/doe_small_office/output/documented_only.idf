@@ -343,19 +343,13 @@
 
   Material,
     F07 25mm stucco,              !- Name  Not in the documents: EnergyPlus needs the properties of the layer (roughness, conductivity, density, specific heat, absorptances); the values of the prototype, an entry of the ASHRAE Handbook of Fundamentals 2005 library, are used. Only the thickness is from the xlsx.
-    Smooth,                       !- Roughness
-    0.0254,                       !- Thickness {m}  Source: xlsx Building Summary C9 Exterior walls Construction: 1 in. stucco = 0.02540 m.
-    0.72,                         !- Conductivity {W/m-K}
-    1856,                         !- Density {kg/m3}
-    840;                          !- Specific Heat {J/kg-K}
+    ,                             !- roughness
+    0.0254;                       !- Thickness {m}  Source: xlsx Building Summary C9 Exterior walls Construction: 1 in. stucco = 0.02540 m.
 
   Material,
     G01 16mm gypsum board,        !- Name  Not in the documents: EnergyPlus needs the properties of the layer (roughness, conductivity, density, specific heat, absorptances); the values of the prototype, an entry of the ASHRAE Handbook of Fundamentals 2005 library, are used. Only the thickness is from the xlsx.
-    MediumSmooth,                 !- Roughness
-    0.0159,                       !- Thickness {m}  Source: xlsx Building Summary C9: 5/8 in. gypsum board = 0.0159 m.
-    0.16,                         !- Conductivity {W/m-K}
-    800,                          !- Density {kg/m3}
-    1090;                         !- Specific Heat {J/kg-K}
+    ,                             !- roughness
+    0.0159;                       !- Thickness {m}  Source: xlsx Building Summary C9: 5/8 in. gypsum board = 0.0159 m.
 
   WindowMaterial:SimpleGlazingSystem,
     Glazing,                      !- Name

@@ -1,7 +1,7 @@
 {
  "benchmark": "BEMGenBench",
  "evaluator_version": "0.1.0",
- "date": "2026-12-02",
+ "date": "2026-12-05",
  "cases": 22,
  "scored": 22,
  "missing": 0,

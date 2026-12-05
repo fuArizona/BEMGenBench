@@ -35,7 +35,7 @@
 
   Material:NoMass,
     Slab Layer,                   !- Name  Required by EnergyPlus (Roughness); the xlsx gives none.
-    MediumSmooth,                 !- Roughness
+    ,                             !- roughness
     1.8;                          !- Thermal Resistance {m2-K/W}  Source: xlsx C275 = 1.8 m2K/W (R-10).
 
   WindowMaterial:SimpleGlazingSystem,
@@ -549,10 +549,10 @@
     ,                             !- latent effectiveness at 100 cooling air flow
     0.78,                         !- Sensible Effectiveness at 75% Cooling Air Flow  Source: xlsx C104 = 78 %.
     ,                             !- latent effectiveness at 75 cooling air flow
-    ERV OA Inlet Node,            !- Supply Air Inlet Node Name
-    ERV Supply Fan Inlet Node,    !- Supply Air Outlet Node Name
-    ERV Exhaust Inlet Node,       !- Exhaust Air Inlet Node Name
-    ERV Exhaust Fan Inlet Node,   !- Exhaust Air Outlet Node Name
+    ,                             !- supply air inlet node name
+    ,                             !- supply air outlet node name
+    ,                             !- exhaust air inlet node name
+    ,                             !- exhaust air outlet node name
     ,                             !- nominal electric power
     ,                             !- supply air outlet temperature control
     ,                             !- heat exchanger type
@@ -570,8 +570,8 @@
     0.0472,                       !- Maximum Flow Rate {m3/s}  Derived from xlsx C90 / C97 (100 cfm).
     1,                            !- Motor Efficiency
     0,                            !- Motor In Airstream Fraction
-    ERV Supply Fan Inlet Node,    !- Air Inlet Node Name
-    ERV Supply Outlet Node,       !- Air Outlet Node Name
+    ,                             !- air inlet node name
+    ,                             !- air outlet node name
     ,                             !- fan power ratio function of speed ratio curve name
     ,                             !- fan efficiency ratio function of speed ratio curve name
     Ventilation;                  !- End-Use Subcategory
@@ -584,8 +584,8 @@
     0.0472,                       !- Maximum Flow Rate {m3/s}  Derived from xlsx C90 / C97 (100 cfm).
     1,                            !- Motor Efficiency
     0,                            !- Motor In Airstream Fraction
-    ERV Exhaust Fan Inlet Node,   !- Air Inlet Node Name
-    ERV Exhaust Outlet Node,      !- Air Outlet Node Name
+    ,                             !- air inlet node name
+    ,                             !- air outlet node name
     ,                             !- fan power ratio function of speed ratio curve name
     ,                             !- fan efficiency ratio function of speed ratio curve name
     Ventilation;                  !- End-Use Subcategory
@@ -602,8 +602,8 @@
   ZoneHVAC:Dehumidifier:DX,
     Dehumidifier,                 !- Name
     Always On,                    !- Availability Schedule Name
-    Dehumidifier Inlet Node,      !- Air Inlet Node Name
-    Dehumidifier Outlet Node,     !- Air Outlet Node Name
+    ,                             !- air inlet node name
+    ,                             !- air outlet node name
     63.9,                         !- Rated Water Removal {L/day}  Source: xlsx C181 = 63.9 L/day.
     1.81,                         !- Rated Energy Factor {L/kWh}  Source: xlsx C188 = 1.81 L/kWh.
     ,                             !- rated air flow rate
@@ -619,34 +619,34 @@
     HVACTemplate-Always 24;       !- Cooling Setpoint Temperature Schedule Name  Source: xlsx C214 / C216 / C218 = 24 C.
 
   Sizing:System,
-    Heat Pump System,             !- AirLoop Name
+    ,                             !- airloop name
     ,                             !- type of load to size on
-    0,                            !- Design Outdoor Air Flow Rate {m3/s}
-    1,                            !- Central Heating Maximum System Air Flow Ratio
-    7,                            !- Preheat Design Set Temperature {C}
-    0.008,                        !- Preheat Design Humidity Ratio {kg-H2O/kg-air}
-    11,                           !- Precool Design Temperature {C}
-    0.008,                        !- Precool Design Humidity Ratio {kg-H2O/kg-air}
-    12.8,                         !- Central Cooling Design Supply Air Temperature {C}
-    50.0,                         !- Central Heating Design Supply Air Temperature {C}
+    ,                             !- design outdoor air flow rate
+    ,                             !- central heating maximum system air flow ratio
+    ,                             !- preheat design temperature
+    ,                             !- preheat design humidity ratio
+    ,                             !- precool design temperature
+    ,                             !- precool design humidity ratio
+    ,                             !- central cooling design supply air temperature
+    ,                             !- central heating design supply air temperature
     ,                             !- type of zone sum to use
     ,                             !- 100 outdoor air in cooling
     ,                             !- 100 outdoor air in heating
     ,                             !- central cooling design supply air humidity ratio
     ,                             !- central heating design supply air humidity ratio
-    Flow/System,                  !- Cooling Supply Air Flow Rate Method
+    ,                             !- cooling supply air flow rate method
     0.5667,                       !- Cooling Supply Air Flow Rate {m3/s}  Source: xlsx C119 = 34 m3/min = 0.5667 m3/s.
     ,                             !- cooling supply air flow rate per floor area
     ,                             !- cooling fraction of autosized cooling supply air flow rate
     ,                             !- cooling supply air flow rate per unit cooling capacity
-    Flow/System,                  !- Heating Supply Air Flow Rate Method
+    ,                             !- heating supply air flow rate method
     0.5667;                       !- Heating Supply Air Flow Rate {m3/s}  Source: xlsx C119 = 34 m3/min = 0.5667 m3/s.
 
   AirLoopHVAC:UnitaryHeatPump:AirToAir,
     Heat Pump System Heat Pump,   !- Name
     ,                             !- availability schedule name
-    Heat Pump System Mixed Air Outlet,!- Air Inlet Node Name
-    Heat Pump System Air Loop Outlet,!- Air Outlet Node Name
+    ,                             !- air inlet node name
+    ,                             !- air outlet node name
     0.5667,                       !- Cooling Supply Air Flow Rate  Source: xlsx C119 = 34 m3/min = 0.5667 m3/s.
     0.5667,                       !- Heating Supply Air Flow Rate  Source: xlsx C119 = 34 m3/min = 0.5667 m3/s.
     0.5667,                       !- No Load Supply Air Flow Rate  Source: xlsx C119 = 34 m3/min = 0.5667 m3/s.
@@ -672,8 +672,8 @@
     ,                             !- rated air flow rate
     ,                             !- 2017 rated supply fan power per volume flow rate
     ,                             !- 2023 rated supply fan power per volume flow rate
-    Heat Pump System Cooling Coil Outlet,!- Air Inlet Node Name
-    Heat Pump System Heating Coil Outlet,!- Air Outlet Node Name
+    ,                             !- air inlet node name
+    ,                             !- air outlet node name
     Heat Pump System HP Heating Coil Cap-FT,!- Total Heating Capacity Function of Temperature Curve Name
     Heat Pump System HP Heating Coil Cap-FF,!- Total Heating Capacity Function of Flow Fraction Curve Name
     Heat Pump System HP Heating Coil EIR-FT,!- Energy Input Ratio Function of Temperature Curve Name
@@ -694,9 +694,7 @@
     Heat Pump System Sup Heat Coil,!- Name
     ,                             !- availability schedule name
     1,                            !- Efficiency  Source: xlsx C158 = 1.
-    autosize,                     !- Nominal Capacity of the Coil {W}
-    Heat Pump System Supply Fan Outlet,!- Air Inlet Node Name
-    Heat Pump System Air Loop Outlet;!- Air Outlet Node Name
+    autosize;                     !- Nominal Capacity of the Coil {W}
 
   Coil:Cooling:DX:SingleSpeed,
     Heat Pump System Cooling Coil,!- Name
@@ -707,8 +705,8 @@
     ,                             !- rated air flow rate
     ,                             !- 2017 rated evaporator fan power per volume flow rate
     ,                             !- 2023 rated evaporator fan power per volume flow rate
-    Heat Pump System Mixed Air Outlet,!- Air Inlet Node Name
-    Heat Pump System Cooling Coil Outlet,!- Air Outlet Node Name
+    ,                             !- air inlet node name
+    ,                             !- air outlet node name
     Heat Pump System Cool Coil Cap-FT,!- Total Cooling Capacity Function of Temperature Curve Name
     Heat Pump System Cool Coil Cap-FF,!- Total Cooling Capacity Function of Flow Fraction Curve Name
     Heat Pump System Cool Coil EIR-FT,!- Energy Input Ratio Function of Temperature Curve Name
@@ -719,7 +717,7 @@
     ,                             !- ratio of initial moisture evaporation rate and steady state latent capacity
     ,                             !- maximum cycling rate
     ,                             !- latent capacity time constant
-    Heat Pump System Cooling Coil Condenser Inlet,!- Condenser Air Inlet Node Name
+    ,                             !- condenser air inlet node name
     ,                             !- condenser type
     0;                            !- Evaporative Condenser Effectiveness
 

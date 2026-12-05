@@ -1,6 +1,6 @@
 # Weather files
 
-The repository holds the links to the EPW weather files, not the files. `weather_files.csv` lists, for each file used by a case: the name, the station, the type of the data, the download link (a zip of climate.onebuilding.org), the name of the .epw inside the zip, the SHA-256 and the size of the .epw, and the cases that use it.
+`weather_files.csv` lists, for each file used by a case: the name, the station, the type of the data, the download link (a zip of climate.onebuilding.org), the name of the .epw inside the zip, the SHA-256 and the size of the .epw, and the cases that use it.
 
 ```bash
 python data/weather/download_weather.py              # download all 7 files into data/weather/

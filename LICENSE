@@ -22,9 +22,16 @@ SOFTWARE.
 
 This license covers everything in this repository that was written by the
 BEMGenBench contributors: the code (evaluator/) and the six residential cases
-(cases/res_*: input files, reference IDFs, traceability files).
+(cases/res_*: input files, reference IDFs, traceability files), with the
+exception named below.
 
-It does not cover third-party material: the DOE documents in cases/doe_*/input, the DOE
-reference models derived from the DOE/PNNL prototype buildings (cases/doe_*) and
-the weather files that data/weather/download_weather.py downloads keep their own
-terms: see docs/sources_and_licenses.md.
+It does not cover third-party material: the pages and the text of the NREL
+report "HERS BESTEST" (Judkoff and Neymark) in the cases res_l100ac and
+res_l100al (input/L100A.pdf, input/L100A_Text*.txt and their annotated copies
+traceability/L100A.annotated.pdf and traceability/L100A_Text*.annotated.txt;
+figures of the report that other files show or reproduce), the DOE documents
+in cases/doe_*/input, the DOE reference models derived from the DOE/PNNL
+prototype buildings (cases/doe_*) and the weather files that
+data/weather/download_weather.py downloads keep their own
+terms: see docs/sources_and_licenses.md. Files written by the systems under
+test (generated IDF files) are not placed under this license.

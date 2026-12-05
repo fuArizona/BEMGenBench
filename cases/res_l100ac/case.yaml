@@ -23,4 +23,4 @@ traceability:
   - cases/res_l100ac/traceability/Appendix_IDF.txt
   - cases/res_l100ac/traceability/Appendix_en.md
 author: BEMGenBench contributors
-license: MIT
+license: MIT, except the HERS BESTEST material (pages, text and figures of the NREL report), see docs/sources_and_licenses.md

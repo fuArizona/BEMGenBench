@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1400 700" width="1400" height="700" font-family="Arial, Helvetica, sans-serif">
+<rect width="1400" height="700" fill="#ffffff"/>
+<text x="700" y="46" font-size="30" fill="#0f172a" font-weight="700" text-anchor="middle">From a Building to an EnergyPlus IDF</text>
+<text x="700" y="76" font-size="17" fill="#475569" font-weight="400" text-anchor="middle">Example: Quick Service Restaurant (DOE/PNNL commercial prototype)</text>
+<rect x="30" y="105" width="590" height="560" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="325" y="145" font-size="22" fill="#1e3a8a" font-weight="700" text-anchor="middle">Building Shape</text>
+<polygon points="595.0,311.6 333.4,221.6 241.4,214.2 417.3,280.8" fill="#623030" stroke="#1a1208" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="55.0,297.2 65.1,363.6 295.0,545.8 293.5,459.1" fill="#ad9756" stroke="#1a1208" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="293.5,459.1 295.0,545.8 462.8,449.6 469.8,372.9" fill="#bea65f" stroke="#1a1208" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="469.8,372.9 462.8,449.6 584.0,380.1 595.0,311.6" fill="#bea65f" stroke="#1a1208" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="62.3,313.4 65.4,333.7 283.1,493.7 282.5,467.5" fill="#7198a5" stroke="#1a1208" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="62.3,313.4 79.2,325.1 64.2,326.0" fill="#89b0b5" stroke="#1a1208" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="300.8,471.9 301.1,498.3 461.6,413.2 463.6,389.7" fill="#7198a5" stroke="#1a1208" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="463.6,389.7 431.6,405.9 462.3,404.3" fill="#89b0b5" stroke="#1a1208" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="55.0,297.2 293.5,459.1 417.3,280.8 241.4,214.2" fill="#8d4646" stroke="#1a1208" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="293.5,459.1 595.0,311.6 417.3,280.8" fill="#a25050" stroke="#1a1208" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="325" y="590" font-size="15" fill="#334155" font-weight="400" text-anchor="middle">1 floor · 2,500 ft² (232 m²) · dining zone, kitchen zone, attic</text>
+<path d="M642 355 H716 V325 L778 385 L716 445 V415 H642 Z" fill="#0b7275"/>
+<text x="710" y="480" font-size="18" fill="#0b7275" font-weight="700" text-anchor="middle"></text>
+<rect x="800" y="105" width="570" height="560" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="1085" y="145" font-size="22" fill="#991b1b" font-weight="700" text-anchor="middle">EnergyPlus IDF</text>
+<text x="1085" y="170" font-size="15" fill="#475569" font-weight="400" text-anchor="middle">a plain-text list of objects and fields (excerpt)</text>
+<rect x="822" y="188" width="526" height="458" rx="8" fill="#1f2430" stroke="none" stroke-width="1.5"/>
+<text x="844" y="214" font-size="14" fill="#7dd3fc" font-weight="700" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Zone,</text>
+<text x="864" y="231.4" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Dining,</text>
+<text x="1090" y="231.4" font-size="14" fill="#9cd68c" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">!- Name</text>
+<text x="864" y="248.8" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">...</text>
+<text x="844" y="274.2" font-size="14" fill="#7dd3fc" font-weight="700" text-anchor="start" font-family="Consolas, 'Courier New', monospace">BuildingSurface:Detailed,</text>
+<text x="864" y="291.6" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Dining_Wall_South,</text>
+<text x="1090" y="291.6" font-size="14" fill="#9cd68c" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">!- Name</text>
+<text x="864" y="309" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Wall,</text>
+<text x="1090" y="309" font-size="14" fill="#9cd68c" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">!- Surface Type</text>
+<text x="864" y="326.4" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Dining,</text>
+<text x="1090" y="326.4" font-size="14" fill="#9cd68c" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">!- Zone Name</text>
+<text x="864" y="343.8" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">...</text>
+<text x="864" y="361.2" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">0,0,3.0488,</text>
+<text x="1090" y="361.2" font-size="14" fill="#9cd68c" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">!- Vertex 1 {m}</text>
+<text x="864" y="378.6" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">0,0,0,</text>
+<text x="1090" y="378.6" font-size="14" fill="#9cd68c" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">!- Vertex 2 {m}</text>
+<text x="864" y="396" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">15.2428,0,0,</text>
+<text x="1090" y="396" font-size="14" fill="#9cd68c" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">!- Vertex 3 {m}</text>
+<text x="864" y="413.4" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">15.2428,0,3.0488;</text>
+<text x="1090" y="413.4" font-size="14" fill="#9cd68c" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">!- Vertex 4 {m}</text>
+<text x="844" y="438.8" font-size="14" fill="#7dd3fc" font-weight="700" text-anchor="start" font-family="Consolas, 'Courier New', monospace">WindowMaterial:SimpleGlazingSystem,</text>
+<text x="864" y="456.2" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Glazing,</text>
+<text x="1090" y="456.2" font-size="14" fill="#9cd68c" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">!- Name</text>
+<text x="864" y="473.6" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">3.2366,</text>
+<text x="1090" y="473.6" font-size="14" fill="#9cd68c" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">!- U-Factor {W/m2-K}</text>
+<text x="864" y="491" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">0.39;</text>
+<text x="1090" y="491" font-size="14" fill="#9cd68c" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">!- Solar Heat Gain Coefficient</text>
+<text x="844" y="516.4" font-size="14" fill="#7dd3fc" font-weight="700" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Lights,</text>
+<text x="864" y="533.8" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Dining_Lights,</text>
+<text x="1090" y="533.8" font-size="14" fill="#9cd68c" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">!- Name</text>
+<text x="864" y="551.2" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">Dining,</text>
+<text x="1090" y="551.2" font-size="14" fill="#9cd68c" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">!- Zone Name</text>
+<text x="864" y="568.6" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">...</text>
+<text x="864" y="586" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">9.2637;</text>
+<text x="1090" y="586" font-size="14" fill="#9cd68c" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">!- Watts per Floor Area {W/m2}</text>
+<text x="844" y="611.4" font-size="14" fill="#f8fafc" font-weight="400" text-anchor="start" font-family="Consolas, 'Courier New', monospace">...</text>
+</svg>

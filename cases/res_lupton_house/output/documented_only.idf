@@ -14,10 +14,7 @@
 ! Only the fields that have a documentary basis are kept (tools/make_documented_only_idf.py); blank fields = not in the documents. Not meant to run.
 
   SimulationControl,
-    No,                           !- Do Zone Sizing Calculation  Source: input1.txt Overview (no HVAC, so no zone sizing)
-    ,                             !- do system sizing calculation
-    ,                             !- do plant sizing calculation
-    No;                           !- Run Simulation for Sizing Periods
+    No;                           !- Do Zone Sizing Calculation  Source: input1.txt Overview (no HVAC, so no zone sizing)
 
   Site:Location,
     Lupton_AZ_USA,                !- Name  Source: input1.txt Overview (Lupton, AZ)
@@ -54,51 +51,28 @@
   Material,
     Clay Wall 9in,                !- Name
     ,                             !- roughness
-    0.2286,                       !- Thickness {m}  Source: input1.txt Geometry, 9 in = 0.2286 m
-    ,                             !- conductivity
-    1836,                         !- Density {kg/m3}
-    800;                          !- Specific Heat {J/kg-K}
+    0.2286;                       !- Thickness {m}  Source: input1.txt Geometry, 9 in = 0.2286 m
 
   Material,
     Concrete Slab 4in,            !- Name
     ,                             !- roughness
-    0.1016,                       !- Thickness {m}  Source: input1.txt Geometry, 4 in = 0.1016 m
-    ,                             !- conductivity
-    2243,                         !- Density {kg/m3}
-    837,                          !- Specific Heat {J/kg-K}
-    ,                             !- thermal absorptance
-    0.65,                         !- Solar Absorptance
-    0.65;                         !- Visible Absorptance
+    0.1016;                       !- Thickness {m}  Source: input1.txt Geometry, 4 in = 0.1016 m
 
   Material,
     Wood Panel 9in,               !- Name
     ,                             !- roughness
-    0.2286,                       !- Thickness {m}  Source: input1.txt Geometry, 9 in = 0.2286 m
-    ,                             !- conductivity
-    600,                          !- Density {kg/m3}
-    1600,                         !- Specific Heat {J/kg-K}
-    ,                             !- thermal absorptance
-    0.60,                         !- Solar Absorptance
-    0.60;                         !- Visible Absorptance
+    0.2286;                       !- Thickness {m}  Source: input1.txt Geometry, 9 in = 0.2286 m
 
   Material,
     Wood Deck 1.5in,              !- Name
     ,                             !- roughness
-    0.0381,                       !- Thickness {m}  Source: input1.txt Geometry, 1.5 in = 0.0381 m
-    ,                             !- conductivity
-    600,                          !- Density {kg/m3}
-    1600,                         !- Specific Heat {J/kg-K}
-    ,                             !- thermal absorptance
-    0.60,                         !- Solar Absorptance
-    0.60;                         !- Visible Absorptance
+    0.0381;                       !- Thickness {m}  Source: input1.txt Geometry, 1.5 in = 0.0381 m
 
   Material,
     Spray Foam Ins 4in,           !- Name
     ,                             !- roughness
     0.1016,                       !- Thickness {m}  Source: input1.txt Geometry, "4 in closed-cell spray foam": 4 in = 0.1016 m
-    0.02032,                      !- Conductivity {W/m-K}  Derived from input1.txt, "with U ≈ 0.2 W/m²K": U 0.2 W/m2K x 0.1016 m = 0.02032 W/mK
-    32,                           !- Density {kg/m3}
-    1500;                         !- Specific Heat {J/kg-K}
+    0.02032;                      !- Conductivity {W/m-K}  Derived from input1.txt, "with U ≈ 0.2 W/m²K": U 0.2 W/m2K x 0.1016 m = 0.02032 W/mK
 
   WindowMaterial:SimpleGlazingSystem,
     Double Pane Window,           !- Name

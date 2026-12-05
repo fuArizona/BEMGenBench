@@ -43,10 +43,10 @@
    "Schedule:Compact": 2,
    "HVACTemplate:Plant:MixedWaterLoop": 1
   },
-  "fields_kept": 1140,
-  "fields_blanked": 4,
+  "fields_kept": 1132,
+  "fields_blanked": 12,
   "fields_blanked_by_basis": {
-   "nodoc": 4,
+   "nodoc": 12,
    "undet": 0
   }
  },
@@ -156,10 +156,10 @@
    "Construction:FfactorGroundFloor": 5,
    "Schedule:Compact": 1
   },
-  "fields_kept": 804,
-  "fields_blanked": 5,
+  "fields_kept": 796,
+  "fields_blanked": 13,
   "fields_blanked_by_basis": {
-   "nodoc": 5,
+   "nodoc": 13,
    "undet": 0
   }
  },
@@ -181,10 +181,10 @@
    "Construction:FfactorGroundFloor": 9,
    "Schedule:Compact": 1
   },
-  "fields_kept": 1148,
-  "fields_blanked": 73,
+  "fields_kept": 1140,
+  "fields_blanked": 81,
   "fields_blanked_by_basis": {
-   "nodoc": 73,
+   "nodoc": 81,
    "undet": 0
   }
  },
@@ -314,10 +314,10 @@
    "Schedule:Compact": 2,
    "HVACTemplate:Zone:Unitary": 10
   },
-  "fields_kept": 2435,
-  "fields_blanked": 69,
+  "fields_kept": 2427,
+  "fields_blanked": 77,
   "fields_blanked_by_basis": {
-   "nodoc": 69,
+   "nodoc": 77,
    "undet": 0
   }
  },
@@ -339,10 +339,10 @@
    "Construction:FfactorGroundFloor": 5,
    "Schedule:Compact": 1
   },
-  "fields_kept": 398,
-  "fields_blanked": 5,
+  "fields_kept": 390,
+  "fields_blanked": 13,
   "fields_blanked_by_basis": {
-   "nodoc": 5,
+   "nodoc": 13,
    "undet": 0
   }
  },
@@ -365,10 +365,10 @@
    "Schedule:Compact": 1,
    "HVACTemplate:Zone:Unitary": 1
   },
-  "fields_kept": 730,
-  "fields_blanked": 6,
+  "fields_kept": 726,
+  "fields_blanked": 10,
   "fields_blanked_by_basis": {
-   "nodoc": 6,
+   "nodoc": 10,
    "undet": 0
   }
  },
@@ -390,10 +390,10 @@
    "Construction:FfactorGroundFloor": 10,
    "Schedule:Compact": 1
   },
-  "fields_kept": 1465,
-  "fields_blanked": 23,
+  "fields_kept": 1461,
+  "fields_blanked": 27,
   "fields_blanked_by_basis": {
-   "nodoc": 23,
+   "nodoc": 27,
    "undet": 0
   }
  },
@@ -457,17 +457,17 @@
    "Curve:Cubic": 3,
    "Coil:Heating:Electric": 1
   },
-  "fields_kept": 251,
-  "fields_blanked": 50,
+  "fields_kept": 249,
+  "fields_blanked": 52,
   "fields_blanked_by_basis": {
-   "nodoc": 50,
+   "nodoc": 52,
    "undet": 0
   }
  },
  "res_l100ac": {
   "objects_in": 81,
-  "objects_kept": 69,
-  "objects_removed": 12,
+  "objects_kept": 63,
+  "objects_removed": 18,
   "removed_classes": {
    "Version": 1,
    "Timestep": 1,
@@ -478,19 +478,23 @@
    "ZoneInfiltration:DesignFlowRate": 2,
    "ThermostatSetpoint:SingleHeating": 1,
    "ZoneHVAC:EquipmentConnections": 1,
-   "ZoneHVAC:EquipmentList": 1
+   "ZoneHVAC:EquipmentList": 1,
+   "Output:Table:SummaryReports": 1,
+   "Output:SQLite": 1,
+   "Output:Variable": 2,
+   "Output:Meter": 2
   },
-  "fields_kept": 721,
-  "fields_blanked": 30,
+  "fields_kept": 704,
+  "fields_blanked": 35,
   "fields_blanked_by_basis": {
-   "nodoc": 30,
+   "nodoc": 35,
    "undet": 0
   }
  },
  "res_l100al": {
   "objects_in": 81,
-  "objects_kept": 69,
-  "objects_removed": 12,
+  "objects_kept": 63,
+  "objects_removed": 18,
   "removed_classes": {
    "Version": 1,
    "Timestep": 1,
@@ -501,12 +505,16 @@
    "ZoneInfiltration:DesignFlowRate": 2,
    "ThermostatSetpoint:SingleCooling": 1,
    "ZoneHVAC:EquipmentConnections": 1,
-   "ZoneHVAC:EquipmentList": 1
+   "ZoneHVAC:EquipmentList": 1,
+   "Output:Table:SummaryReports": 1,
+   "Output:SQLite": 1,
+   "Output:Variable": 2,
+   "Output:Meter": 2
   },
-  "fields_kept": 721,
-  "fields_blanked": 30,
+  "fields_kept": 704,
+  "fields_blanked": 35,
   "fields_blanked_by_basis": {
-   "nodoc": 30,
+   "nodoc": 35,
    "undet": 0
   }
  },
@@ -528,10 +536,10 @@
    "Output:Variable": 2,
    "Output:Meter": 1
   },
-  "fields_kept": 805,
-  "fields_blanked": 148,
+  "fields_kept": 788,
+  "fields_blanked": 165,
   "fields_blanked_by_basis": {
-   "nodoc": 148,
+   "nodoc": 165,
    "undet": 0
   }
  },
@@ -587,10 +595,10 @@
    "Controller:OutdoorAir": 1,
    "Site:GroundTemperature:BuildingSurface": 1
   },
-  "fields_kept": 406,
-  "fields_blanked": 112,
+  "fields_kept": 375,
+  "fields_blanked": 143,
   "fields_blanked_by_basis": {
-   "nodoc": 112,
+   "nodoc": 143,
    "undet": 0
   }
  },
@@ -655,10 +663,10 @@
    "Controller:OutdoorAir": 1,
    "Site:GroundTemperature:BuildingSurface": 1
   },
-  "fields_kept": 1337,
-  "fields_blanked": 425,
+  "fields_kept": 1347,
+  "fields_blanked": 415,
   "fields_blanked_by_basis": {
-   "nodoc": 425,
+   "nodoc": 415,
    "undet": 0
   }
  }

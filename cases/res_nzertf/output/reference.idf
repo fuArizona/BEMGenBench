@@ -6,10 +6,10 @@ Version,
     23.1;                    !- Version Identifier  Required by EnergyPlus
 ! Kept: autosized HVAC needs zone and system sizing; only the weather-file run period is simulated (modelling choice).
 SimulationControl,
-    Yes,                     !- Do Zone Sizing Calculation
-    Yes,                     !- Do System Sizing Calculation
+    Yes,                     !- Do Zone Sizing Calculation  Not in the documents.
+    Yes,                     !- Do System Sizing Calculation  Not in the documents.
     No,                      !- Do Plant Sizing Calculation
-    No,                      !- Run Simulation for Sizing Periods
+    No,                      !- Run Simulation for Sizing Periods  Not in the documents.
     Yes;                     !- Run Simulation for Weather File Run Periods
 Building,
     NZERTF,                  !- Name  Kept: name of the case (the xlsx has no building name).
@@ -43,9 +43,9 @@ RunPeriodControl:DaylightSavingTime,
     11/5;                    !- End Date  Source: xlsx C7 (Nov 5).
 ! Required by EnergyPlus (vertex convention).
 GlobalGeometryRules,
-    UpperLeftCorner,         !- Starting Vertex Position
-    Counterclockwise,        !- Vertex Entry Direction
-    World;                   !- Coordinate System
+    UpperLeftCorner,         !- Starting Vertex Position  Not in the documents.
+    Counterclockwise,        !- Vertex Entry Direction  Not in the documents.
+    World;                   !- Coordinate System  Not in the documents.
 
 ! ===========  SITE  ===========
 Site:Location,
@@ -57,22 +57,22 @@ Site:Location,
 ! Source for SizingPeriod:DesignDay "Gaithersburg-Montgomery.Count Ann Htg 99.6% Condns DB": Kept: the autosized HVAC needs design days and the xlsx gives none. Site: xlsx C13 / C14 Gaithersburg, Maryland. Values copied unchanged from the .ddy of the weather station.
 SizingPeriod:DesignDay,
     Gaithersburg-Montgomery.Count Ann Htg 99.6% Condns DB, !- Name
-    1,                       !- Month
-    21,                      !- Day of Month
-    WinterDesignDay,         !- Day Type
-    -11.5,                   !- Maximum Dry-Bulb Temperature {C}
+    1,                       !- Month  Not in the documents.
+    21,                      !- Day of Month  Not in the documents.
+    WinterDesignDay,         !- Day Type  Not in the documents.
+    -11.5,                   !- Maximum Dry-Bulb Temperature {C}  Not in the documents.
     0.0,                     !- Daily Dry-Bulb Temperature Range {C}
     DefaultMultipliers,      !- Dry-Bulb Temperature Range Modifier Type
     ,                        !- Dry-Bulb Temperature Range Modifier Day Schedule Name
     Wetbulb,                 !- Humidity Condition Type
-    -11.5,                   !- Wetbulb at Maximum Dry-Bulb {C}
+    -11.5,                   !- Wetbulb at Maximum Dry-Bulb {C}  Not in the documents.
     ,                        !- Humidity Indicating Day Schedule Name
     ,                        !- Humidity Ratio at Maximum Dry-Bulb {kgWater/kgDryAir}
     ,                        !- Enthalpy at Maximum Dry-Bulb {J/kg}
     ,                        !- Daily Wet-Bulb Temperature Range {deltaC}
-    99367.,                  !- Barometric Pressure {Pa}
-    2.7,                     !- Wind Speed {m/s} design conditions vs. traditional 6.71 m/s (15 mph)
-    300,                     !- Wind Direction {Degrees; N=0, S=180}
+    99367.,                  !- Barometric Pressure {Pa}  Not in the documents.
+    2.7,                     !- Wind Speed {m/s} design conditions vs. traditional 6.71 m/s (15 mph)  Not in the documents.
+    300,                     !- Wind Direction {Degrees; N=0, S=180}  Not in the documents.
     No,                      !- Rain {Yes/No}
     No,                      !- Snow on ground {Yes/No}
     No,                      !- Daylight Savings Time Indicator
@@ -85,30 +85,30 @@ SizingPeriod:DesignDay,
 ! Source for SizingPeriod:DesignDay "Gaithersburg-Montgomery.Count Ann Clg .4% Condns DB=>MWB": Kept: the autosized HVAC needs design days and the xlsx gives none. Site: xlsx C13 / C14 Gaithersburg, Maryland. Values copied unchanged from the .ddy of the weather station.
 SizingPeriod:DesignDay,
     Gaithersburg-Montgomery.Count Ann Clg .4% Condns DB=>MWB, !- Name
-    7,                       !- Month
-    21,                      !- Day of Month
-    SummerDesignDay,         !- Day Type
-    33.2,                    !- Maximum Dry-Bulb Temperature {C}
-    12.4,                    !- Daily Dry-Bulb Temperature Range {C}
+    7,                       !- Month  Not in the documents.
+    21,                      !- Day of Month  Not in the documents.
+    SummerDesignDay,         !- Day Type  Not in the documents.
+    33.2,                    !- Maximum Dry-Bulb Temperature {C}  Not in the documents.
+    12.4,                    !- Daily Dry-Bulb Temperature Range {C}  Not in the documents.
     DefaultMultipliers,      !- Dry-Bulb Temperature Range Modifier Type
     ,                        !- Dry-Bulb Temperature Range Modifier Day Schedule Name
     Wetbulb,                 !- Humidity Condition Type
-    24.3,                    !- Wetbulb at Maximum Dry-Bulb {C}
+    24.3,                    !- Wetbulb at Maximum Dry-Bulb {C}  Not in the documents.
     ,                        !- Humidity Indicating Day Schedule Name
     ,                        !- Humidity Ratio at Maximum Dry-Bulb {kgWater/kgDryAir}
     ,                        !- Enthalpy at Maximum Dry-Bulb {J/kg}
-    4.8,                     !- Daily Wet-Bulb Temperature Range {deltaC}
-    99367.,                  !- Barometric Pressure {Pa}
-    2.9,                     !- Wind Speed {m/s} design conditions vs. traditional 3.35 m/s (7mph)
-    290,                     !- Wind Direction {Degrees; N=0, S=180}
+    4.8,                     !- Daily Wet-Bulb Temperature Range {deltaC}  Not in the documents.
+    99367.,                  !- Barometric Pressure {Pa}  Not in the documents.
+    2.9,                     !- Wind Speed {m/s} design conditions vs. traditional 3.35 m/s (7mph)  Not in the documents.
+    290,                     !- Wind Direction {Degrees; N=0, S=180}  Not in the documents.
     No,                      !- Rain {Yes/No}
     No,                      !- Snow on ground {Yes/No}
     No,                      !- Daylight Savings Time Indicator
-    ASHRAETau2017,           !- Solar Model Indicator
+    ASHRAETau2017,           !- Solar Model Indicator  Not in the documents.
     ,                        !- Beam Solar Day Schedule Name
     ,                        !- Diffuse Solar Day Schedule Name
-    0.478,                   !- ASHRAE Clear Sky Optical Depth for Beam Irradiance (taub)
-    2.147;                   !- ASHRAE Clear Sky Optical Depth for Diffuse Irradiance (taud)
+    0.478,                   !- ASHRAE Clear Sky Optical Depth for Beam Irradiance (taub)  Not in the documents.
+    2.147;                   !- ASHRAE Clear Sky Optical Depth for Diffuse Irradiance (taud)  Not in the documents.
 ! Kept: the water heater draws mains water; the xlsx gives no mains temperature (calculation from the weather file).
 Site:WaterMainsTemperature,
     CorrelationFromWeatherFile; !- Calculation Method
@@ -154,7 +154,7 @@ Schedule:Constant,
 ! Source for Material:NoMass "Wall Layer": xlsx Sheet1 C220 Wall Type = Wood Stud, C221 Wall R-Value = 7.9 m2K/W (R-45 = 7.92496 m2K/W). Solar and thermal absorptance are not in the xlsx: left blank (EnergyPlus defaults).
 Material:NoMass,
     Wall Layer,              !- Name  Required by EnergyPlus (Roughness); the xlsx gives none.
-    MediumSmooth,            !- Roughness
+    MediumSmooth,            !- Roughness  Not in the documents.
     7.7753,                  !- Thermal Resistance {m2-K/W}  Derived from xlsx C221: R 45 ft2 F h/Btu x 0.17611 = 7.92496 m2K/W total, minus 0.1497 m2K/W surface films (ASSUMED: EnergyPlus adds its own) = 7.7753.
     ,                        !- Thermal Absorptance
     ,                        !- Solar Absorptance
@@ -162,7 +162,7 @@ Material:NoMass,
 ! Source for Material:NoMass "Roof Layer": xlsx Sheet1 C231 Roof Type = Asphalt shingles, C234 Roof R-Value = 12.7 m2K/W (R-72); C232 Roof Color = Medium (no absorptance value given: blank, EnergyPlus defaults).
 Material:NoMass,
     Roof Layer,              !- Name  Required by EnergyPlus (Roughness); the xlsx gives none.
-    MediumSmooth,            !- Roughness
+    MediumSmooth,            !- Roughness  Not in the documents.
     12.5429,                 !- Thermal Resistance {m2-K/W}  Derived from xlsx C234: R 72 ft2 F h/Btu x 0.17611 = 12.6799 m2K/W total, minus 0.137 m2K/W surface films (ASSUMED: EnergyPlus adds its own) = 12.5429.
     ,                        !- Thermal Absorptance
     ,                        !- Solar Absorptance
@@ -170,7 +170,7 @@ Material:NoMass,
 ! Source for Material:NoMass "Foundation Wall Layer": xlsx Sheet1 C228 Basement Wall R-Value = 4.1 m2K/W (R-23), C226 basement wall insulation 10 cm (4 in) rigid, C229 Rigid. The xlsx also has C279 Foundation Wall Insulation R-value = 10 (no unit): C228 is used because the 10 cm rigid board (C226) agrees with R-23, not with R-10.
 Material:NoMass,
     Foundation Wall Layer,   !- Name  Required by EnergyPlus (Roughness); the xlsx gives none.
-    MediumSmooth,            !- Roughness
+    MediumSmooth,            !- Roughness  Not in the documents.
     4.1,                     !- Thermal Resistance {m2-K/W}  Source: xlsx C228 = 4.1 m2K/W (R-23); Kept: surface films not subtracted (inside film only).
     ,                        !- Thermal Absorptance
     ,                        !- Solar Absorptance
@@ -178,7 +178,7 @@ Material:NoMass,
 ! Source for Material:NoMass "Slab Layer": xlsx Sheet1 C275 Under Foundation R-value = 1.8 m2K/W (R-10), C276 Rigid, C271 Full Heated Basement.
 Material:NoMass,
     Slab Layer,              !- Name  Required by EnergyPlus (Roughness); the xlsx gives none.
-    MediumSmooth,            !- Roughness
+    MediumSmooth,            !- Roughness  Not in the documents.
     1.8,                     !- Thermal Resistance {m2-K/W}  Source: xlsx C275 = 1.8 m2K/W (R-10).
     ,                        !- Thermal Absorptance
     ,                        !- Solar Absorptance
@@ -186,7 +186,7 @@ Material:NoMass,
 ! Source for Material:NoMass "Door Layer": xlsx Sheet1 C266 Exterior Door Type = Solid Wood/Glass, C269 Door R-value = 4.4 ft2 F h/Btu = 0.77488 m2K/W.
 Material:NoMass,
     Door Layer,              !- Name  Required by EnergyPlus (Roughness); the xlsx gives none.
-    MediumSmooth,            !- Roughness
+    MediumSmooth,            !- Roughness  Not in the documents.
     0.6252,                  !- Thermal Resistance {m2-K/W}  Derived from xlsx C269: R 4.4 ft2 F h/Btu x 0.17611 = 0.77488 m2K/W total, minus 0.1497 m2K/W surface films (ASSUMED: EnergyPlus adds its own) = 0.6252.
     ,                        !- Thermal Absorptance
     ,                        !- Solar Absorptance
@@ -777,7 +777,7 @@ ElectricLoadCenter:Distribution,
 ! ===========  ENERGY RECOVERY VENTILATOR AND DEHUMIDIFIER  ===========
 ! Kept: outdoor air inlet of the ERV (xlsx C80..C108).
 OutdoorAir:NodeList,
-    ERV OA Inlet Node;       !- Node or NodeList Name 1
+    ERV OA Inlet Node;       !- Node or NodeList Name 1  Not in the documents.
 ! Source for HeatExchanger:AirToAir:SensibleAndLatent "ERV Heat Exchanger": xlsx Sheet1 C103 Heat Recovery Type = Air-to-Air Heat Exchanger, C104 Heat Recovery Efficiency = 78 %. Sensible effectiveness 0.78, latent 0 (a heat recovery ventilator): Kept: modelling choice (the xlsx does not say whether the 78 % is sensible or total).
 HeatExchanger:AirToAir:SensibleAndLatent,
     ERV Heat Exchanger,      !- Name
@@ -791,10 +791,10 @@ HeatExchanger:AirToAir:SensibleAndLatent,
     0,                       !- Latent Effectiveness at 100% Cooling Air Flow
     0.78,                    !- Sensible Effectiveness at 75% Cooling Air Flow  Source: xlsx C104 = 78 %.
     0,                       !- Latent Effectiveness at 75% Cooling Air Flow
-    ERV OA Inlet Node,       !- Supply Air Inlet Node Name
-    ERV Supply Fan Inlet Node, !- Supply Air Outlet Node Name
-    ERV Exhaust Inlet Node,  !- Exhaust Air Inlet Node Name
-    ERV Exhaust Fan Inlet Node, !- Exhaust Air Outlet Node Name
+    ERV OA Inlet Node,       !- Supply Air Inlet Node Name  Not in the documents.
+    ERV Supply Fan Inlet Node, !- Supply Air Outlet Node Name  Not in the documents.
+    ERV Exhaust Inlet Node,  !- Exhaust Air Inlet Node Name  Not in the documents.
+    ERV Exhaust Fan Inlet Node, !- Exhaust Air Outlet Node Name  Not in the documents.
     ,                        !- Nominal Electric Power {W}
     No,                      !- Supply Air Outlet Temperature Control
     Plate,                   !- Heat Exchanger Type
@@ -812,8 +812,8 @@ Fan:OnOff,
     0.0472,                  !- Maximum Flow Rate {m3/s}  Derived from xlsx C90 / C97 (100 cfm).
     1,                       !- Motor Efficiency
     0,                       !- Motor In Airstream Fraction
-    ERV Supply Fan Inlet Node, !- Air Inlet Node Name
-    ERV Supply Outlet Node,  !- Air Outlet Node Name
+    ERV Supply Fan Inlet Node, !- Air Inlet Node Name  Not in the documents.
+    ERV Supply Outlet Node,  !- Air Outlet Node Name  Not in the documents.
     ,                        !- Fan Power Ratio Function of Speed Ratio Curve Name
     ,                        !- Fan Efficiency Ratio Function of Speed Ratio Curve Name
     Ventilation;             !- End-Use Subcategory
@@ -826,8 +826,8 @@ Fan:OnOff,
     0.0472,                  !- Maximum Flow Rate {m3/s}  Derived from xlsx C90 / C97 (100 cfm).
     1,                       !- Motor Efficiency
     0,                       !- Motor In Airstream Fraction
-    ERV Exhaust Fan Inlet Node, !- Air Inlet Node Name
-    ERV Exhaust Outlet Node, !- Air Outlet Node Name
+    ERV Exhaust Fan Inlet Node, !- Air Inlet Node Name  Not in the documents.
+    ERV Exhaust Outlet Node, !- Air Outlet Node Name  Not in the documents.
     ,                        !- Fan Power Ratio Function of Speed Ratio Curve Name
     ,                        !- Fan Efficiency Ratio Function of Speed Ratio Curve Name
     Ventilation;             !- End-Use Subcategory
@@ -844,8 +844,8 @@ ZoneHVAC:EnergyRecoveryVentilator,
 ZoneHVAC:Dehumidifier:DX,
     Dehumidifier,            !- Name
     Always On,               !- Availability Schedule Name
-    Dehumidifier Inlet Node, !- Air Inlet Node Name
-    Dehumidifier Outlet Node, !- Air Outlet Node Name
+    Dehumidifier Inlet Node, !- Air Inlet Node Name  Not in the documents.
+    Dehumidifier Outlet Node, !- Air Outlet Node Name  Not in the documents.
     63.9,                    !- Rated Water Removal {L/day}  Source: xlsx C181 = 63.9 L/day.
     1.81,                    !- Rated Energy Factor {L/kWh}  Source: xlsx C188 = 1.81 L/kWh.
     0.07255,                 !- Rated Air Flow Rate {m3/s}  ASSUMED (not in the xlsx).
@@ -858,37 +858,37 @@ ZoneHVAC:Dehumidifier:DX,
 ! Kept: ASSUMED performance curve of the dehumidifier (not in the xlsx).
 Curve:Biquadratic,
     Dehumidifier Water Removal, !- Name
-    -2.724878664,            !- Coefficient1 Constant
-    0.1007119836,            !- Coefficient2 x
-    -0.000990538285,         !- Coefficient3 x**2
-    0.05005304387,           !- Coefficient4 y
-    -0.000203629282,         !- Coefficient5 y**2
-    -0.000341750531,         !- Coefficient6 x*y
-    21,                      !- Minimum Value of x
-    32.22,                   !- Maximum Value of x
-    40,                      !- Minimum Value of y
-    80;                      !- Maximum Value of y
+    -2.724878664,            !- Coefficient1 Constant  Not in the documents.
+    0.1007119836,            !- Coefficient2 x  Not in the documents.
+    -0.000990538285,         !- Coefficient3 x**2  Not in the documents.
+    0.05005304387,           !- Coefficient4 y  Not in the documents.
+    -0.000203629282,         !- Coefficient5 y**2  Not in the documents.
+    -0.000341750531,         !- Coefficient6 x*y  Not in the documents.
+    21,                      !- Minimum Value of x  Not in the documents.
+    32.22,                   !- Maximum Value of x  Not in the documents.
+    40,                      !- Minimum Value of y  Not in the documents.
+    80;                      !- Maximum Value of y  Not in the documents.
 ! Kept: ASSUMED performance curve of the dehumidifier (not in the xlsx).
 Curve:Biquadratic,
     Dehumidifier Energy Factor, !- Name
-    -2.388319069,            !- Coefficient1 Constant
-    0.09304773945,           !- Coefficient2 x
-    -0.001369700327,         !- Coefficient3 x**2
-    0.06653371676,           !- Coefficient4 y
-    -0.000343198063,         !- Coefficient5 y**2
-    -0.000562490295,         !- Coefficient6 x*y
-    21,                      !- Minimum Value of x
-    32.22,                   !- Maximum Value of x
-    40,                      !- Minimum Value of y
-    80;                      !- Maximum Value of y
+    -2.388319069,            !- Coefficient1 Constant  Not in the documents.
+    0.09304773945,           !- Coefficient2 x  Not in the documents.
+    -0.001369700327,         !- Coefficient3 x**2  Not in the documents.
+    0.06653371676,           !- Coefficient4 y  Not in the documents.
+    -0.000343198063,         !- Coefficient5 y**2  Not in the documents.
+    -0.000562490295,         !- Coefficient6 x*y  Not in the documents.
+    21,                      !- Minimum Value of x  Not in the documents.
+    32.22,                   !- Maximum Value of x  Not in the documents.
+    40,                      !- Minimum Value of y  Not in the documents.
+    80;                      !- Maximum Value of y  Not in the documents.
 ! Kept: ASSUMED performance curve of the dehumidifier (not in the xlsx).
 Curve:Quadratic,
     Dehumidifier PLF,        !- Name
-    0.95,                    !- Coefficient1 Constant
-    0.05,                    !- Coefficient2 x
-    0,                       !- Coefficient3 x**2
-    0,                       !- Minimum Value of x
-    1;                       !- Maximum Value of x
+    0.95,                    !- Coefficient1 Constant  Not in the documents.
+    0.05,                    !- Coefficient2 x  Not in the documents.
+    0,                       !- Coefficient3 x**2  Not in the documents.
+    0,                       !- Minimum Value of x  Not in the documents.
+    1;                       !- Maximum Value of x  Not in the documents.
 ! Required by ZoneHVAC:Dehumidifier:DX (xlsx C178); set point ASSUMED 60 %.
 ZoneControl:Humidistat,
     Humidistat,              !- Name
@@ -898,16 +898,16 @@ ZoneControl:Humidistat,
 ! Kept: wiring of the ERV and the dehumidifier (xlsx C80..C108, C178).
 NodeList,
     ERV Zone Exhausts,       !- Name
-    ERV Exhaust Inlet Node,  !- Node 1 Name
-    Dehumidifier Inlet Node; !- Node 2 Name
+    ERV Exhaust Inlet Node,  !- Node 1 Name  Not in the documents.
+    Dehumidifier Inlet Node; !- Node 2 Name  Not in the documents.
 
 ! ===========  OUTPUT  ===========
 ! Kept: result output (not in the xlsx): the annual summary reports and the monthly electricity meter.
 Output:Table:SummaryReports,
-    AllSummary;              !- Report 1 Name
+    AllSummary;              !- Report 1 Name  Not in the documents.
 Output:Meter,
-    Electricity:Facility,    !- Key Name
-    Monthly;                 !- Reporting Frequency
+    Electricity:Facility,    !- Key Name  Not in the documents.
+    Monthly;                 !- Reporting Frequency  Not in the documents.
 ! Source for Schedule:Compact "HVACTemplate-Always 21": xlsx Sheet1 C213..C218 heating = 21 C at all times (C213..C218: occupied, unoccupied and sleeping set points are equal).
 Schedule:Compact,
     HVACTemplate-Always 21,  !- Name
@@ -960,29 +960,29 @@ DesignSpecification:OutdoorAir,
     0;                       !- Outdoor Air Flow per Zone {m3/s}
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 Sizing:Zone,
-    Conditioned Zone,        !- Zone or ZoneList Name
+    Conditioned Zone,        !- Zone or ZoneList Name  Not in the documents.
     SupplyAirTemperature,    !- Zone Cooling Design Supply Air Temperature Input Method
-    12.8,                    !- Zone Cooling Design Supply Air Temperature {C}
-    11.11,                   !- Zone Cooling Design Supply Air Temperature Difference {delta C}
+    12.8,                    !- Zone Cooling Design Supply Air Temperature {C}  Not in the documents.
+    11.11,                   !- Zone Cooling Design Supply Air Temperature Difference {delta C}  Not in the documents.
     SupplyAirTemperature,    !- Zone Heating Design Supply Air Temperature Input Method
-    50.0,                    !- Zone Heating Design Supply Air Temperature {C}
+    50.0,                    !- Zone Heating Design Supply Air Temperature {C}  Not in the documents.
     ,                        !- Zone Heating Design Supply Air Temperature Difference {delta C}
-    0.008,                   !- Zone Cooling Design Supply Air Humidity Ratio {kg-H20/kg-air}
-    0.008,                   !- Zone Heating Design Supply Air Humidity Ratio {kg-H2O/kg-air}
-    SZ DSOA Conditioned Zone, !- Design Specification Outdoor Air Object Name
+    0.008,                   !- Zone Cooling Design Supply Air Humidity Ratio {kg-H20/kg-air}  Not in the documents.
+    0.008,                   !- Zone Heating Design Supply Air Humidity Ratio {kg-H2O/kg-air}  Not in the documents.
+    SZ DSOA Conditioned Zone, !- Design Specification Outdoor Air Object Name  Not in the documents.
     ,                        !- Zone Heating Sizing Factor
     ,                        !- Zone Cooling Sizing Factor
     DesignDay,               !- Cooling Design Air Flow Method
     0,                       !- Cooling Design Air Flow Rate {m3/s}
     ,                        !- Cooling Minimum Air Flow per Zone Floor Area {m3/s-m2}
     ,                        !- Cooling Minimum Air Flow {m3/s}
-    0,                       !- Cooling Minimum Air Flow Fraction {}
+    0,                       !- Cooling Minimum Air Flow Fraction {}  Not in the documents.
     DesignDay,               !- Heating Design Air Flow Method
     0,                       !- Heating Design Air Flow Rate {m3/s}
     ,                        !- Heating Maximum Air Flow per Zone Floor Area {m3/s-m2}
     ,                        !- Heating Maximum Air Flow {m3/s}
-    0,                       !- Heating Maximum Air Flow Fraction {}
-    SZ DSZAD Conditioned Zone; !- Design Specification Zone Air Distribution Object Name
+    0,                       !- Heating Maximum Air Flow Fraction {}  Not in the documents.
+    SZ DSZAD Conditioned Zone; !- Design Specification Zone Air Distribution Object Name  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 DesignSpecification:ZoneAirDistribution,
     SZ DSZAD Conditioned Zone, !- Name
@@ -992,10 +992,10 @@ DesignSpecification:ZoneAirDistribution,
 ZoneHVAC:EquipmentConnections,
     Conditioned Zone,        !- Zone Name
     Conditioned Zone Equipment, !- Zone Conditioning Equipment List Name
-    Zone Inlets With ERV,    !- Zone Air Inlet Node or NodeList Name
-    ERV Zone Exhausts,       !- Zone Air Exhaust Node or NodeList Name
-    Conditioned Zone Zone Air Node, !- Zone Air Node Name
-    Conditioned Zone Return Outlet; !- Zone Return Air Node or NodeList Name
+    Zone Inlets With ERV,    !- Zone Air Inlet Node or NodeList Name  Not in the documents.
+    ERV Zone Exhausts,       !- Zone Air Exhaust Node or NodeList Name  Not in the documents.
+    Conditioned Zone Zone Air Node, !- Zone Air Node Name  Not in the documents.
+    Conditioned Zone Return Outlet; !- Zone Return Air Node or NodeList Name  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 ZoneHVAC:EquipmentList,
     Conditioned Zone Equipment, !- Name
@@ -1019,41 +1019,41 @@ ZoneHVAC:EquipmentList,
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 ZoneHVAC:AirDistributionUnit,
     Conditioned Zone ATU,    !- Name
-    Conditioned Zone Supply Inlet, !- Air Distribution Unit Outlet Node Name
+    Conditioned Zone Supply Inlet, !- Air Distribution Unit Outlet Node Name  Not in the documents.
     AirTerminal:SingleDuct:ConstantVolume:NoReheat, !- Air Terminal Object Type
     Conditioned Zone CV;     !- Air Terminal Name
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 AirTerminal:SingleDuct:ConstantVolume:NoReheat,
     Conditioned Zone CV,     !- Name
     ,                        !- Availability Schedule Name
-    Conditioned Zone Zone Equip Inlet, !- Air Inlet Node Name
-    Conditioned Zone Supply Inlet, !- Air Outlet Node Name
+    Conditioned Zone Zone Equip Inlet, !- Air Inlet Node Name  Not in the documents.
+    Conditioned Zone Supply Inlet, !- Air Outlet Node Name  Not in the documents.
     autosize,                !- Maximum air flow rate {m3/s}
     ,                        !- Design Specification Outdoor Air Object Name
     ;                        !- Per Person Ventilation Rate Mode
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 Sizing:System,
-    Heat Pump System,        !- AirLoop Name
+    Heat Pump System,        !- AirLoop Name  Not in the documents.
     Sensible,                !- Type of Load to Size On
-    0,                       !- Design Outdoor Air Flow Rate {m3/s}
-    1,                       !- Central Heating Maximum System Air Flow Ratio
-    7,                       !- Preheat Design Set Temperature {C}
-    0.008,                   !- Preheat Design Humidity Ratio {kg-H2O/kg-air}
-    11,                      !- Precool Design Temperature {C}
-    0.008,                   !- Precool Design Humidity Ratio {kg-H2O/kg-air}
-    12.8,                    !- Central Cooling Design Supply Air Temperature {C}
-    50.0,                    !- Central Heating Design Supply Air Temperature {C}
+    0,                       !- Design Outdoor Air Flow Rate {m3/s}  Not in the documents.
+    1,                       !- Central Heating Maximum System Air Flow Ratio  Not in the documents.
+    7,                       !- Preheat Design Set Temperature {C}  Not in the documents.
+    0.008,                   !- Preheat Design Humidity Ratio {kg-H2O/kg-air}  Not in the documents.
+    11,                      !- Precool Design Temperature {C}  Not in the documents.
+    0.008,                   !- Precool Design Humidity Ratio {kg-H2O/kg-air}  Not in the documents.
+    12.8,                    !- Central Cooling Design Supply Air Temperature {C}  Not in the documents.
+    50.0,                    !- Central Heating Design Supply Air Temperature {C}  Not in the documents.
     NonCoincident,           !- Sizing Option
     No,                      !- 100% Outdoor Air in Cooling
     No,                      !- 100% Outdoor Air in Heating
     0.008,                   !- Central Cooling Design Supply Air Humidity Ratio {kg-H2O/kg-air}
     0.008,                   !- Central Heating Design Supply Air Humidity Ratio {kg-H2O/kg-air}
-    Flow/System,             !- Cooling Supply Air Flow Rate Method
+    Flow/System,             !- Cooling Supply Air Flow Rate Method  Not in the documents.
     0.5667,                  !- Cooling Supply Air Flow Rate {m3/s}  Source: xlsx C119 = 34 m3/min = 0.5667 m3/s.
     ,                        !- Cooling Supply Air Flow Rate Per Floor Area {m3/s-m2}
     ,                        !- Cooling Fraction of Autosized Cooling Supply Air Flow Rate
     ,                        !- Cooling Supply Air Flow Rate Per Unit Cooling Capacity {m3/s-W}
-    Flow/System,             !- Heating Supply Air Flow Rate Method
+    Flow/System,             !- Heating Supply Air Flow Rate Method  Not in the documents.
     0.5667,                  !- Heating Supply Air Flow Rate {m3/s}  Source: xlsx C119 = 34 m3/min = 0.5667 m3/s.
     ,                        !- Heating Supply Air Flow Rate Per Floor Area {m3/s-m2}
     ,                        !- Heating Fraction of Autosized Heating Supply Air Flow Rate
@@ -1078,10 +1078,10 @@ AirLoopHVAC,
     autosize,                !- Design Supply Air Flow Rate {m3/s}
     Heat Pump System Branches, !- Branch List Name
     ,                        !- Connector List Name
-    Heat Pump System Air Loop Inlet, !- Supply Side Inlet Node Name
-    Heat Pump System Return Air Outlet, !- Demand Side Outlet Node Name
-    Heat Pump System Supply Path Inlet, !- Demand Side Inlet Node Names
-    Heat Pump System Air Loop Outlet; !- Supply Side Outlet Node Names
+    Heat Pump System Air Loop Inlet, !- Supply Side Inlet Node Name  Not in the documents.
+    Heat Pump System Return Air Outlet, !- Demand Side Outlet Node Name  Not in the documents.
+    Heat Pump System Supply Path Inlet, !- Demand Side Inlet Node Names  Not in the documents.
+    Heat Pump System Air Loop Outlet; !- Supply Side Outlet Node Names  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 BranchList,
     Heat Pump System Branches, !- Name
@@ -1092,34 +1092,34 @@ Branch,
     ,                        !- Pressure Drop Curve Name
     AirLoopHVAC:OutdoorAirSystem, !- Component Object Type
     Heat Pump System OA System, !- Component Name
-    Heat Pump System Air Loop Inlet, !- Component Inlet Node Name
-    Heat Pump System Mixed Air Outlet, !- Component Outlet Node Name
+    Heat Pump System Air Loop Inlet, !- Component Inlet Node Name  Not in the documents.
+    Heat Pump System Mixed Air Outlet, !- Component Outlet Node Name  Not in the documents.
     AirLoopHVAC:UnitaryHeatPump:AirToAir, !- Component Object Type
     Heat Pump System Heat Pump, !- Component Name
-    Heat Pump System Mixed Air Outlet, !- Component Inlet Node Name
-    Heat Pump System Air Loop Outlet; !- Component Outlet Node Name
+    Heat Pump System Mixed Air Outlet, !- Component Inlet Node Name  Not in the documents.
+    Heat Pump System Air Loop Outlet; !- Component Outlet Node Name  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 AirLoopHVAC:SupplyPath,
     Heat Pump System Supply Path, !- Name
-    Heat Pump System Supply Path Inlet, !- Supply Air Path Inlet Node Name
+    Heat Pump System Supply Path Inlet, !- Supply Air Path Inlet Node Name  Not in the documents.
     AirLoopHVAC:ZoneSplitter, !- Component Object Type
     Heat Pump System Zone Splitter; !- Component Name
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 AirLoopHVAC:ZoneSplitter,
     Heat Pump System Zone Splitter, !- Name
-    Heat Pump System Supply Path Inlet, !- Inlet Node Name
-    Conditioned Zone Zone Equip Inlet; !- Outlet Node Name
+    Heat Pump System Supply Path Inlet, !- Inlet Node Name  Not in the documents.
+    Conditioned Zone Zone Equip Inlet; !- Outlet Node Name  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 AirLoopHVAC:ReturnPath,
     Heat Pump System Return Path, !- Name
-    Heat Pump System Return Air Outlet, !- Return Air Path Outlet Node Name
+    Heat Pump System Return Air Outlet, !- Return Air Path Outlet Node Name  Not in the documents.
     AirLoopHVAC:ZoneMixer,   !- Component Object Type
     Heat Pump System Zone Mixer; !- Component Name
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 AirLoopHVAC:ZoneMixer,
     Heat Pump System Zone Mixer, !- Name
-    Heat Pump System Return Air Outlet, !- Outlet Node Name
-    Conditioned Zone Return Outlet; !- Inlet Node Name
+    Heat Pump System Return Air Outlet, !- Outlet Node Name  Not in the documents.
+    Conditioned Zone Return Outlet; !- Inlet Node Name  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 AvailabilityManagerAssignmentList,
     Heat Pump System Availability Managers, !- Name
@@ -1147,8 +1147,8 @@ Schedule:Compact,
 AirLoopHVAC:UnitaryHeatPump:AirToAir,
     Heat Pump System Heat Pump, !- Name
     ,                        !- Availability Schedule Name
-    Heat Pump System Mixed Air Outlet, !- Air Inlet Node Name
-    Heat Pump System Air Loop Outlet, !- Air Outlet Node Name
+    Heat Pump System Mixed Air Outlet, !- Air Inlet Node Name  Not in the documents.
+    Heat Pump System Air Loop Outlet, !- Air Outlet Node Name  Not in the documents.
     0.5667,                  !- Cooling Supply Air Flow Rate  Source: xlsx C119 = 34 m3/min = 0.5667 m3/s.
     0.5667,                  !- Heating Supply Air Flow Rate  Source: xlsx C119 = 34 m3/min = 0.5667 m3/s.
     0.5667,                  !- No Load Supply Air Flow Rate  Source: xlsx C119 = 34 m3/min = 0.5667 m3/s.
@@ -1182,8 +1182,8 @@ Coil:Heating:DX:SingleSpeed,
     autosize,                !- Rated Air Flow Rate {m3/s}  Kept: autosize (equals the system air flow, xlsx C119 = 34 m3/min).
     ,                        !- 2017 Rated Evaporator Fan Power Per Volume Flow Rate
     ,                        !- 2023 Rated Evaporator Fan Power Per Volume Flow Rate {W/(m3/s)}
-    Heat Pump System Cooling Coil Outlet, !- Air Inlet Node Name
-    Heat Pump System Heating Coil Outlet, !- Air Outlet Node Name
+    Heat Pump System Cooling Coil Outlet, !- Air Inlet Node Name  Not in the documents.
+    Heat Pump System Heating Coil Outlet, !- Air Outlet Node Name  Not in the documents.
     Heat Pump System HP Heating Coil Cap-FT, !- Total Heating Capacity Function of Temperature Curve Name
     Heat Pump System HP Heating Coil Cap-FF, !- Total Heating Capacity Function of Flow Fraction Curve Name
     Heat Pump System HP Heating Coil EIR-FT, !- Energy Input Ratio Function of Temperature Curve Name
@@ -1202,67 +1202,67 @@ Coil:Heating:DX:SingleSpeed,
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 Curve:Cubic,
     Heat Pump System HP Heating Coil Cap-FT, !- Name
-    0.758746,                !- Coefficient1 Constant
-    0.027626,                !- Coefficient2 x
-    0.000148716,             !- Coefficient3 x**2
-    0.0000034992,            !- Coefficient4 x**3
-    -20.0,                   !- Minimum Value of x
-    20.0;                    !- Maximum Value of x
+    0.758746,                !- Coefficient1 Constant  Not in the documents.
+    0.027626,                !- Coefficient2 x  Not in the documents.
+    0.000148716,             !- Coefficient3 x**2  Not in the documents.
+    0.0000034992,            !- Coefficient4 x**3  Not in the documents.
+    -20.0,                   !- Minimum Value of x  Not in the documents.
+    20.0;                    !- Maximum Value of x  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 Curve:Cubic,
     Heat Pump System HP Heating Coil Cap-FF, !- Name
-    0.84,                    !- Coefficient1 Constant
-    0.16,                    !- Coefficient2 x
-    0.0,                     !- Coefficient3 x**2
-    0.0,                     !- Coefficient4 x**3
-    0.5,                     !- Minimum Value of x
-    1.5;                     !- Maximum Value of x
+    0.84,                    !- Coefficient1 Constant  Not in the documents.
+    0.16,                    !- Coefficient2 x  Not in the documents.
+    0.0,                     !- Coefficient3 x**2  Not in the documents.
+    0.0,                     !- Coefficient4 x**3  Not in the documents.
+    0.5,                     !- Minimum Value of x  Not in the documents.
+    1.5;                     !- Maximum Value of x  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 Curve:Cubic,
     Heat Pump System HP Heating Coil EIR-FT, !- Name
-    1.19248,                 !- Coefficient1 Constant
-    -0.0300438,              !- Coefficient2 x
-    0.00103745,              !- Coefficient3 x**2
-    -0.000023328,            !- Coefficient4 x**3
-    -20.0,                   !- Minimum Value of x
-    20.0;                    !- Maximum Value of x
+    1.19248,                 !- Coefficient1 Constant  Not in the documents.
+    -0.0300438,              !- Coefficient2 x  Not in the documents.
+    0.00103745,              !- Coefficient3 x**2  Not in the documents.
+    -0.000023328,            !- Coefficient4 x**3  Not in the documents.
+    -20.0,                   !- Minimum Value of x  Not in the documents.
+    20.0;                    !- Maximum Value of x  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 Curve:Quadratic,
     Heat Pump System HP Heating Coil EIR-FF, !- Name
-    1.3824,                  !- Coefficient1 Constant
-    -0.4336,                 !- Coefficient2 x
-    0.0512,                  !- Coefficient3 x**2
-    0.0,                     !- Minimum Value of x
-    1.0;                     !- Maximum Value of x
+    1.3824,                  !- Coefficient1 Constant  Not in the documents.
+    -0.4336,                 !- Coefficient2 x  Not in the documents.
+    0.0512,                  !- Coefficient3 x**2  Not in the documents.
+    0.0,                     !- Minimum Value of x  Not in the documents.
+    1.0;                     !- Maximum Value of x  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 Curve:Quadratic,
     Heat Pump System HP Heating Coil PLF, !- Name
-    0.75,                    !- Coefficient1 Constant
-    0.25,                    !- Coefficient2 x
-    0.0,                     !- Coefficient3 x**2
-    0.0,                     !- Minimum Value of x
-    1.0;                     !- Maximum Value of x
+    0.75,                    !- Coefficient1 Constant  Not in the documents.
+    0.25,                    !- Coefficient2 x  Not in the documents.
+    0.0,                     !- Coefficient3 x**2  Not in the documents.
+    0.0,                     !- Minimum Value of x  Not in the documents.
+    1.0;                     !- Maximum Value of x  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 Curve:Biquadratic,
     Heat Pump System HP Heating Coil DefrEIR-FT, !- Name
-    1,                       !- Coefficient1 Constant
-    0,                       !- Coefficient2 x
-    0,                       !- Coefficient3 x**2
-    0,                       !- Coefficient4 y
-    0,                       !- Coefficient5 y**2
-    0,                       !- Coefficient6 x*y
-    0,                       !- Minimum Value of x
-    50,                      !- Maximum Value of x
-    0,                       !- Minimum Value of y
-    50;                      !- Maximum Value of y
+    1,                       !- Coefficient1 Constant  Not in the documents.
+    0,                       !- Coefficient2 x  Not in the documents.
+    0,                       !- Coefficient3 x**2  Not in the documents.
+    0,                       !- Coefficient4 y  Not in the documents.
+    0,                       !- Coefficient5 y**2  Not in the documents.
+    0,                       !- Coefficient6 x*y  Not in the documents.
+    0,                       !- Minimum Value of x  Not in the documents.
+    50,                      !- Maximum Value of x  Not in the documents.
+    0,                       !- Minimum Value of y  Not in the documents.
+    50;                      !- Maximum Value of y  Not in the documents.
 ! Source for Coil:Heating:Electric (heat pump backup): xlsx Sheet1 C158 Heat Pump Backup Heat Efficiency = 1. Capacity autosized (the xlsx gives none).
 Coil:Heating:Electric,
     Heat Pump System Sup Heat Coil, !- Name
     ,                        !- Availability Schedule Name
     1,                       !- Efficiency  Source: xlsx C158 = 1.
     autosize,                !- Nominal Capacity of the Coil {W}
-    Heat Pump System Supply Fan Outlet, !- Air Inlet Node Name
-    Heat Pump System Air Loop Outlet, !- Air Outlet Node Name
+    Heat Pump System Supply Fan Outlet, !- Air Inlet Node Name  Not in the documents.
+    Heat Pump System Air Loop Outlet, !- Air Outlet Node Name  Not in the documents.
     ;                        !- Coil Temp Setpoint Node
 ! Source for Coil:Cooling:DX:SingleSpeed: xlsx Sheet1 C165 Cooling Capacity = 7.7 kW (2.2 tons), C166 Efficiency = 3.82 COP. CONFLICT inside the xlsx: with the air handler size of C119 (34 m3/min = 1200 cfm) this capacity gives 548 cfm per ton, above the 500 cfm per ton (6.71E-5 m3/s per W) that the EnergyPlus DX coil model accepts; EnergyPlus writes a recurring warning at every time step in which the coil runs (about 250,000 in a year with the 1-minute time step). The run is valid and both documented values are kept as given.
 Coil:Cooling:DX:SingleSpeed,
@@ -1274,8 +1274,8 @@ Coil:Cooling:DX:SingleSpeed,
     autosize,                !- Rated Air Flow Rate {m3/s}  Kept: autosize (equals the system air flow, xlsx C119 = 34 m3/min = 0.5667 m3/s; 0.5667 / 7700 W = 7.36E-5 m3/s per W, above the limit 6.71E-5: see the object comment).
     ,                        !- 2017 Rated Evaporator Fan Power per Volume Flow Rate {W/(m3/s)}
     ,                        !- 2023 Rated Evaporator Fan Power Per Volume Flow Rate {W/(m3/s)}
-    Heat Pump System Mixed Air Outlet, !- Air Inlet Node Name
-    Heat Pump System Cooling Coil Outlet, !- Air Outlet Node Name
+    Heat Pump System Mixed Air Outlet, !- Air Inlet Node Name  Not in the documents.
+    Heat Pump System Cooling Coil Outlet, !- Air Outlet Node Name  Not in the documents.
     Heat Pump System Cool Coil Cap-FT, !- Total Cooling Capacity Function of Temperature Curve Name
     Heat Pump System Cool Coil Cap-FF, !- Total Cooling Capacity Function of Flow Fraction Curve Name
     Heat Pump System Cool Coil EIR-FT, !- Energy Input Ratio Function of Temperature Curve Name
@@ -1286,7 +1286,7 @@ Coil:Cooling:DX:SingleSpeed,
     0,                       !- Ratio of Initial Moisture Evaporation Rate and Steady State Latent Capacity
     0,                       !- Maximum Cycling Rate
     0,                       !- Latent Capacity Time Constant
-    Heat Pump System Cooling Coil Condenser Inlet, !- Condenser Air Inlet Node Name
+    Heat Pump System Cooling Coil Condenser Inlet, !- Condenser Air Inlet Node Name  Not in the documents.
     AirCooled,               !- Condenser Type
     0,                       !- Evaporative Condenser Effectiveness
     ,                        !- Evaporative Condenser Air Flow Rate
@@ -1296,53 +1296,53 @@ Coil:Cooling:DX:SingleSpeed,
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 Curve:Biquadratic,
     Heat Pump System Cool Coil Cap-FT, !- Name
-    0.942587793,             !- Coefficient1 Constant
-    0.009543347,             !- Coefficient2 x
-    0.00068377,              !- Coefficient3 x**2
-    -0.011042676,            !- Coefficient4 y
-    0.000005249,             !- Coefficient5 y**2
-    -0.00000972,             !- Coefficient6 x*y
-    12.77778,                !- Minimum Value of x
-    23.88889,                !- Maximum Value of x
-    18.0,                    !- Minimum Value of y
-    46.11111;                !- Maximum Value of y
+    0.942587793,             !- Coefficient1 Constant  Not in the documents.
+    0.009543347,             !- Coefficient2 x  Not in the documents.
+    0.00068377,              !- Coefficient3 x**2  Not in the documents.
+    -0.011042676,            !- Coefficient4 y  Not in the documents.
+    0.000005249,             !- Coefficient5 y**2  Not in the documents.
+    -0.00000972,             !- Coefficient6 x*y  Not in the documents.
+    12.77778,                !- Minimum Value of x  Not in the documents.
+    23.88889,                !- Maximum Value of x  Not in the documents.
+    18.0,                    !- Minimum Value of y  Not in the documents.
+    46.11111;                !- Maximum Value of y  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 Curve:Quadratic,
     Heat Pump System Cool Coil Cap-FF, !- Name
-    0.8,                     !- Coefficient1 Constant
-    0.2,                     !- Coefficient2 x
-    0,                       !- Coefficient3 x**2
-    0.5,                     !- Minimum Value of x
-    1.5;                     !- Maximum Value of x
+    0.8,                     !- Coefficient1 Constant  Not in the documents.
+    0.2,                     !- Coefficient2 x  Not in the documents.
+    0,                       !- Coefficient3 x**2  Not in the documents.
+    0.5,                     !- Minimum Value of x  Not in the documents.
+    1.5;                     !- Maximum Value of x  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 Curve:Biquadratic,
     Heat Pump System Cool Coil EIR-FT, !- Name
-    0.342414409,             !- Coefficient1 Constant
-    0.034885008,             !- Coefficient2 x
-    -0.0006237,              !- Coefficient3 x**2
-    0.004977216,             !- Coefficient4 y
-    0.000437951,             !- Coefficient5 y**2
-    -0.000728028,            !- Coefficient6 x*y
-    12.77778,                !- Minimum Value of x
-    23.88889,                !- Maximum Value of x
-    18.0,                    !- Minimum Value of y
-    46.11111;                !- Maximum Value of y
+    0.342414409,             !- Coefficient1 Constant  Not in the documents.
+    0.034885008,             !- Coefficient2 x  Not in the documents.
+    -0.0006237,              !- Coefficient3 x**2  Not in the documents.
+    0.004977216,             !- Coefficient4 y  Not in the documents.
+    0.000437951,             !- Coefficient5 y**2  Not in the documents.
+    -0.000728028,            !- Coefficient6 x*y  Not in the documents.
+    12.77778,                !- Minimum Value of x  Not in the documents.
+    23.88889,                !- Maximum Value of x  Not in the documents.
+    18.0,                    !- Minimum Value of y  Not in the documents.
+    46.11111;                !- Maximum Value of y  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 Curve:Quadratic,
     Heat Pump System Cool Coil EIR-FF, !- Name
-    1.1552,                  !- Coefficient1 Constant
-    -0.1808,                 !- Coefficient2 x
-    0.0256,                  !- Coefficient3 x**2
-    0.5,                     !- Minimum Value of x
-    1.5;                     !- Maximum Value of x
+    1.1552,                  !- Coefficient1 Constant  Not in the documents.
+    -0.1808,                 !- Coefficient2 x  Not in the documents.
+    0.0256,                  !- Coefficient3 x**2  Not in the documents.
+    0.5,                     !- Minimum Value of x  Not in the documents.
+    1.5;                     !- Maximum Value of x  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 Curve:Quadratic,
     Heat Pump System Cool Coil PLF, !- Name
-    0.85,                    !- Coefficient1 Constant
-    0.15,                    !- Coefficient2 x
-    0,                       !- Coefficient3 x**2
-    0,                       !- Minimum Value of x
-    1;                       !- Maximum Value of x
+    0.85,                    !- Coefficient1 Constant  Not in the documents.
+    0.15,                    !- Coefficient2 x  Not in the documents.
+    0,                       !- Coefficient3 x**2  Not in the documents.
+    0,                       !- Minimum Value of x  Not in the documents.
+    1;                       !- Maximum Value of x  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 OutdoorAir:Node,
     Heat Pump System Cooling Coil Condenser Inlet, !- Name
@@ -1356,11 +1356,11 @@ Fan:OnOff,
     autosize,                !- Maximum Flow Rate {m3/s}  Kept: autosize (equals the system air flow, xlsx C119 = 34 m3/min).
     0.9,                     !- Motor Efficiency
     1.0,                     !- Motor in Airstream Fraction
-    Heat Pump System Heating Coil Outlet, !- Air Inlet Node Name
-    Heat Pump System Supply Fan Outlet; !- Air Outlet Node Name
+    Heat Pump System Heating Coil Outlet, !- Air Inlet Node Name  Not in the documents.
+    Heat Pump System Supply Fan Outlet; !- Air Outlet Node Name  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 OutdoorAir:NodeList,
-    Heat Pump System Outside Air Inlet; !- Node or NodeList Name 1
+    Heat Pump System Outside Air Inlet; !- Node or NodeList Name 1  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 AirLoopHVAC:OutdoorAirSystem,
     Heat Pump System OA System, !- Name
@@ -1379,10 +1379,10 @@ AirLoopHVAC:OutdoorAirSystem:EquipmentList,
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 OutdoorAir:Mixer,
     Heat Pump System OA Mixing Box, !- Name
-    Heat Pump System Mixed Air Outlet, !- Mixed Air Node Name
-    Heat Pump System Outside Air Inlet, !- Outside Air Stream Node Name
-    Heat Pump System Relief Air Outlet, !- Relief Air Stream Node Name
-    Heat Pump System Air Loop Inlet; !- Return Air Stream Node Name
+    Heat Pump System Mixed Air Outlet, !- Mixed Air Node Name  Not in the documents.
+    Heat Pump System Outside Air Inlet, !- Outside Air Stream Node Name  Not in the documents.
+    Heat Pump System Relief Air Outlet, !- Relief Air Stream Node Name  Not in the documents.
+    Heat Pump System Air Loop Inlet; !- Return Air Stream Node Name  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 SetpointManager:SingleZone:Cooling,
     Heat Pump System Economizer Supply Air Temp Manager, !- Name
@@ -1390,24 +1390,24 @@ SetpointManager:SingleZone:Cooling,
     13,                      !- minimum supply air temperature {C}
     45,                      !- maximum supply air temperature {C}
     Conditioned Zone,        !- Control Zone Name
-    Conditioned Zone Zone Air Node, !- Zone Node Name
-    Conditioned Zone Supply Inlet, !- Zone Inlet Node Name
-    Heat Pump System Air Loop Outlet; !- Setpoint Node or NodeList Name
+    Conditioned Zone Zone Air Node, !- Zone Node Name  Not in the documents.
+    Conditioned Zone Supply Inlet, !- Zone Inlet Node Name  Not in the documents.
+    Heat Pump System Air Loop Outlet; !- Setpoint Node or NodeList Name  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 SetpointManager:MixedAir,
     Heat Pump System Cooling Coil Air Temp Manager, !- Name
     Temperature,             !- Control Variable
-    Heat Pump System Air Loop Outlet, !- Reference Setpoint Node Name
-    Heat Pump System Heating Coil Outlet, !- Fan Inlet Node Name
-    Heat Pump System Supply Fan Outlet, !- Fan Outlet Node Name
-    Heat Pump System Mixed Air Outlet; !- Setpoint Node or NodeList Name
+    Heat Pump System Air Loop Outlet, !- Reference Setpoint Node Name  Not in the documents.
+    Heat Pump System Heating Coil Outlet, !- Fan Inlet Node Name  Not in the documents.
+    Heat Pump System Supply Fan Outlet, !- Fan Outlet Node Name  Not in the documents.
+    Heat Pump System Mixed Air Outlet; !- Setpoint Node or NodeList Name  Not in the documents.
 ! Kept: part of the expansion of the heat pump / ERV wiring (xlsx C110..C176); not given by the xlsx.
 Controller:OutdoorAir,
     Heat Pump System OA Controller, !- Name
-    Heat Pump System Relief Air Outlet, !- Relief Air Outlet Node Name
-    Heat Pump System Air Loop Inlet, !- Return Air Node Name
-    Heat Pump System Mixed Air Outlet, !- Mixed Air Node Name
-    Heat Pump System Outside Air Inlet, !- Actuator Node Name
+    Heat Pump System Relief Air Outlet, !- Relief Air Outlet Node Name  Not in the documents.
+    Heat Pump System Air Loop Inlet, !- Return Air Node Name  Not in the documents.
+    Heat Pump System Mixed Air Outlet, !- Mixed Air Node Name  Not in the documents.
+    Heat Pump System Outside Air Inlet, !- Actuator Node Name  Not in the documents.
     0,                       !- Minimum Outdoor Air Flow Rate {m3/s}
     0,                       !- Maximum Outdoor Air Flow Rate {m3/s}
     NoEconomizer,            !- Economizer Control Type
@@ -1425,21 +1425,21 @@ Controller:OutdoorAir,
     ;                        !- Mechanical Ventilation Controller Name
 ! Source for Site:GroundTemperature:BuildingSurface: Kept: the basement floor and walls touch the ground (xlsx C271 Ground Coupling = Full Heated Basement) and EnergyPlus needs ground temperatures. Not in the xlsx; the values are the 2 m row of the GROUND TEMPERATURES header of the weather file.
 Site:GroundTemperature:BuildingSurface,
-    10.58,                   !- January Ground Temperature
-    7.22,                    !- February Ground Temperature
-    5.62,                    !- March Ground Temperature
-    5.56,                    !- April Ground Temperature
-    8.12,                    !- May Ground Temperature
-    11.83,                   !- June Ground Temperature
-    15.82,                   !- July Ground Temperature
-    19.24,                   !- August Ground Temperature
-    21.01,                   !- September Ground Temperature
-    20.68,                   !- October Ground Temperature
-    18.32,                   !- November Ground Temperature
-    14.7;                    !- December Ground Temperature
+    10.58,                   !- January Ground Temperature  Not in the documents.
+    7.22,                    !- February Ground Temperature  Not in the documents.
+    5.62,                    !- March Ground Temperature  Not in the documents.
+    5.56,                    !- April Ground Temperature  Not in the documents.
+    8.12,                    !- May Ground Temperature  Not in the documents.
+    11.83,                   !- June Ground Temperature  Not in the documents.
+    15.82,                   !- July Ground Temperature  Not in the documents.
+    19.24,                   !- August Ground Temperature  Not in the documents.
+    21.01,                   !- September Ground Temperature  Not in the documents.
+    20.68,                   !- October Ground Temperature  Not in the documents.
+    18.32,                   !- November Ground Temperature  Not in the documents.
+    14.7;                    !- December Ground Temperature  Not in the documents.
 ! Kept: wiring of the ERV and the dehumidifier (xlsx C80..C108, C178).
 NodeList,
     Zone Inlets With ERV,    !- Name
-    Conditioned Zone Supply Inlet, !- Node 1 Name
-    ERV Supply Outlet Node,  !- Node 2 Name
-    Dehumidifier Outlet Node; !- Node 3 Name
+    Conditioned Zone Supply Inlet, !- Node 1 Name  Not in the documents.
+    ERV Supply Outlet Node,  !- Node 2 Name  Not in the documents.
+    Dehumidifier Outlet Node; !- Node 3 Name  Not in the documents.

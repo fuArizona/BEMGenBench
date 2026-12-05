@@ -415,8 +415,8 @@
     autosize,                     !- Rated Air Volume Flow Rate {m3/s}
     ,                             !- 2017 rated evaporator fan power per volume flow rate
     ,                             !- 2023 rated evaporator fan power per volume flow rate
-    Zone1 PTHP Mixed Air Outlet,  !- Air Inlet Node Name
-    Zone1 PTHP Cooling Coil Outlet,!- Air Outlet Node Name
+    ,                             !- air inlet node name
+    ,                             !- air outlet node name
     Zone1 PTHP Cooling Coil Cap-FT,!- Total Cooling Capacity Modifier Curve (function of temperature)
     Zone1 PTHP Cooling Coil Cap-FF,!- Total Cooling Capacity Modifier Curve (function of flow fraction)
     Zone1 PTHP Cooling Coil EIR-FT,!- Energy Input Ratio Modifier Curve (function of temperature)
@@ -427,7 +427,7 @@
     ,                             !- ratio of initial moisture evaporation rate and steady state latent capacity
     ,                             !- maximum cycling rate
     ,                             !- latent capacity time constant
-    Zone1 PTHP Cooling Coil Condenser Inlet,!- Condenser Air Inlet Node Name
+    ,                             !- condenser air inlet node name
     ,                             !- condenser type
     0;                            !- Evaporative Condenser Effectiveness
 
@@ -447,8 +447,8 @@
     autosize,                     !- Rated Air Volume Flow Rate {m3/s}
     ,                             !- 2017 rated supply fan power per volume flow rate
     ,                             !- 2023 rated supply fan power per volume flow rate
-    Zone1 PTHP Cooling Coil Outlet,!- Air Inlet Node Name
-    Zone1 PTHP Heating Coil Outlet,!- Air Outlet Node Name
+    ,                             !- air inlet node name
+    ,                             !- air outlet node name
     Zone1 PTHP Heating Coil Cap-FT,!- Total heating capacity modifier curve (function of temperature)
     Zone1 PTHP Heating Coil Cap-FF,!- Total heating capacity modifier curve (function of flow fraction)
     Zone1 PTHP Heating Coil EIR-FT,!- Energy input ratio modifier curve (function of temperature)

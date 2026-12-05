@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Downloads the EPW weather files of the cases (the repository holds the links, not the files).
+"""Downloads the EPW weather files of the cases.
 
   python data/weather/download_weather.py                 download every file of weather_files.csv into data/weather/
   python data/weather/download_weather.py --only USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw

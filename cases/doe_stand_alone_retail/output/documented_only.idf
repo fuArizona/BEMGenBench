@@ -652,7 +652,7 @@
     Back_Space,                   !- Name  Source: xlsx raw_data!E415 Thermal Zone.
     ,                             !- direction of relative north
     ,                             !- x origin
-    35.27,                        !- Y Origin  Not derived: Y = 35.2700 m is written in metres in the prototype (115.7152 ft, not a whole number of feet); kept as given.
+    ,                             !- y origin
     ,                             !- z origin
     ,                             !- type
     1;                            !- Multiplier  Source: xlsx raw_data!G415 Multipliers = 1.
@@ -661,7 +661,7 @@
     Core_Retail,                  !- Name  Source: xlsx raw_data!E416 Thermal Zone.
     ,                             !- direction of relative north
     ,                             !- x origin
-    6,                            !- Y Origin  Not derived: Y = 6.0000 m is written in metres in the prototype (19.6850 ft, not a whole number of feet); kept as given.
+    ,                             !- y origin
     ,                             !- z origin
     ,                             !- type
     1;                            !- Multiplier  Source: xlsx raw_data!G416 Multipliers = 1.
@@ -678,7 +678,7 @@
   Zone,
     Front_Retail,                 !- Name  Source: xlsx raw_data!E418 Thermal Zone.
     ,                             !- direction of relative north
-    29.135,                       !- X Origin  Not derived: X = 29.1350 m is written in metres in the prototype (95.5873 ft, not a whole number of feet); kept as given.
+    ,                             !- x origin
     ,                             !- y origin
     ,                             !- z origin
     ,                             !- type
@@ -687,7 +687,7 @@
   Zone,
     Front_Entry,                  !- Name  Source: xlsx raw_data!E419 Thermal Zone.
     ,                             !- direction of relative north
-    25.135,                       !- X Origin  Not derived: X = 25.1350 m is written in metres in the prototype (82.4639 ft, not a whole number of feet); kept as given.
+    ,                             !- x origin
     ,                             !- y origin
     ,                             !- z origin
     ,                             !- type

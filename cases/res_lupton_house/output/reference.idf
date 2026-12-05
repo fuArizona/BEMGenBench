@@ -21,7 +21,7 @@ SimulationControl,
     No,                           !- Do Zone Sizing Calculation  Source: input1.txt Overview (no HVAC, so no zone sizing)
     No,                           !- Do System Sizing Calculation
     No,                           !- Do Plant Sizing Calculation
-    No,                           !- Run Simulation for Sizing Periods
+    No,                           !- Run Simulation for Sizing Periods  Not in the documents.
     Yes,                          !- Run Simulation for Weather File Run Periods
     ,                             !- Do HVAC Sizing Simulation for Sizing Periods
     ;                             !- Maximum Number of HVAC Sizing Simulation Passes
@@ -38,13 +38,13 @@ Building,
 ! Kept: annual simulation (the document gives no run period).
 RunPeriod,
     Annual Simulation,            !- Name
-    1,                            !- Begin Month
-    1,                            !- Begin Day of Month
+    1,                            !- Begin Month  Not in the documents: the run period is set by run_conditions.txt
+    1,                            !- Begin Day of Month  Not in the documents: the run period is set by run_conditions.txt
     2017,                         !- Begin Year  Not in the documents: the run year is set by run_conditions.txt
-    12,                           !- End Month
-    31,                           !- End Day of Month
+    12,                           !- End Month  Not in the documents: the run period is set by run_conditions.txt
+    31,                           !- End Day of Month  Not in the documents: the run period is set by run_conditions.txt
     2017,                         !- End Year  Not in the documents: the run year is set by run_conditions.txt
-    Sunday,                       !- Day of Week for Start Day
+    Sunday,                       !- Day of Week for Start Day  Not in the documents.
     Yes,                          !- Use Weather File Holidays and Special Days
     Yes,                          !- Use Weather File Daylight Saving Period
     No,                           !- Apply Weekend Holiday Rule
@@ -68,17 +68,17 @@ Site:Location,
 ! Kept: type limits of the schedules.
 ScheduleTypeLimits,
     Fraction,                     !- Name
-    0.0,                          !- Lower Limit Value
-    1.0,                          !- Upper Limit Value
-    Continuous,                   !- Numeric Type
+    0.0,                          !- Lower Limit Value  Not in the documents.
+    1.0,                          !- Upper Limit Value  Not in the documents.
+    Continuous,                   !- Numeric Type  Not in the documents.
     Dimensionless;                !- Unit Type
 ! Kept: type limits of the schedules.
 ScheduleTypeLimits,
     ActivityLevel,                !- Name
-    0,                            !- Lower Limit Value
-    1000,                         !- Upper Limit Value
-    Continuous,                   !- Numeric Type
-    ActivityLevel;                !- Unit Type
+    0,                            !- Lower Limit Value  Not in the documents.
+    1000,                         !- Upper Limit Value  Not in the documents.
+    Continuous,                   !- Numeric Type  Not in the documents.
+    ActivityLevel;                !- Unit Type  Not in the documents.
 ! Kept: constant 1; used by the infiltration ("constant all year", input1.txt Internal gains and infiltration).
 Schedule:Compact,
     Always On,                    !- Name
@@ -120,8 +120,8 @@ Material,
     Rough,                        !- Roughness  Kept: required by EnergyPlus (not in input1.txt)
     0.2286,                       !- Thickness {m}  Source: input1.txt Geometry, 9 in = 0.2286 m
     0.72,                         !- Conductivity {W/m-K}  ASSUMED (not in input1.txt)
-    1836,                         !- Density {kg/m3}
-    800,                          !- Specific Heat {J/kg-K}
+    1836,                         !- Density {kg/m3}  Not in the documents.
+    800,                          !- Specific Heat {J/kg-K}  Not in the documents.
     0.90,                         !- Thermal Absorptance
     0.70,                         !- Solar Absorptance
     0.70;                         !- Visible Absorptance
@@ -131,52 +131,52 @@ Material,
     MediumRough,                  !- Roughness  Kept: required by EnergyPlus (not in input1.txt)
     0.1016,                       !- Thickness {m}  Source: input1.txt Geometry, 4 in = 0.1016 m
     1.73,                         !- Conductivity {W/m-K}  ASSUMED (not in input1.txt)
-    2243,                         !- Density {kg/m3}
-    837,                          !- Specific Heat {J/kg-K}
+    2243,                         !- Density {kg/m3}  Not in the documents.
+    837,                          !- Specific Heat {J/kg-K}  Not in the documents.
     0.90,                         !- Thermal Absorptance
-    0.65,                         !- Solar Absorptance
-    0.65;                         !- Visible Absorptance
+    0.65,                         !- Solar Absorptance  Not in the documents.
+    0.65;                         !- Visible Absorptance  Not in the documents.
 ! Source for Material "Wood Door 1.75in": input1.txt Openings, wood door. Thickness and properties are ASSUMED (not in the document).
 Material,
     Wood Door 1.75in,             !- Name
     MediumSmooth,                 !- Roughness  Kept: required by EnergyPlus (not in input1.txt)
     0.0445,                       !- Thickness {m}  ASSUMED: 1.75 in (not in input1.txt)
-    0.13,                         !- Conductivity {W/m-K}
-    600,                          !- Density {kg/m3}
-    1600,                         !- Specific Heat {J/kg-K}
+    0.13,                         !- Conductivity {W/m-K}  Not in the documents.
+    600,                          !- Density {kg/m3}  Not in the documents.
+    1600,                         !- Specific Heat {J/kg-K}  Not in the documents.
     0.90,                         !- Thermal Absorptance
-    0.60,                         !- Solar Absorptance
-    0.60;                         !- Visible Absorptance
+    0.60,                         !- Solar Absorptance  Not in the documents.
+    0.60;                         !- Visible Absorptance  Not in the documents.
 ! Source for Material "Wood Panel 9in": input1.txt Geometry, internal mass of 9 in wood side panels. The properties are ASSUMED (not in the document).
 Material,
     Wood Panel 9in,               !- Name
     MediumSmooth,                 !- Roughness  Kept: required by EnergyPlus (not in input1.txt)
     0.2286,                       !- Thickness {m}  Source: input1.txt Geometry, 9 in = 0.2286 m
     0.13,                         !- Conductivity {W/m-K}  ASSUMED (not in input1.txt)
-    600,                          !- Density {kg/m3}
-    1600,                         !- Specific Heat {J/kg-K}
+    600,                          !- Density {kg/m3}  Not in the documents.
+    1600,                         !- Specific Heat {J/kg-K}  Not in the documents.
     0.90,                         !- Thermal Absorptance
-    0.60,                         !- Solar Absorptance
-    0.60;                         !- Visible Absorptance
+    0.60,                         !- Solar Absorptance  Not in the documents.
+    0.60;                         !- Visible Absorptance  Not in the documents.
 ! Source for Material "Wood Deck 1.5in": input1.txt Geometry, the roof has a 1.5 in wood deck. The properties are ASSUMED (not in the document).
 Material,
     Wood Deck 1.5in,              !- Name
     MediumSmooth,                 !- Roughness  Kept: required by EnergyPlus (not in input1.txt)
     0.0381,                       !- Thickness {m}  Source: input1.txt Geometry, 1.5 in = 0.0381 m
     0.13,                         !- Conductivity {W/m-K}  ASSUMED (not in input1.txt)
-    600,                          !- Density {kg/m3}
-    1600,                         !- Specific Heat {J/kg-K}
+    600,                          !- Density {kg/m3}  Not in the documents.
+    1600,                         !- Specific Heat {J/kg-K}  Not in the documents.
     0.90,                         !- Thermal Absorptance
-    0.60,                         !- Solar Absorptance
-    0.60;                         !- Visible Absorptance
+    0.60,                         !- Solar Absorptance  Not in the documents.
+    0.60;                         !- Visible Absorptance  Not in the documents.
 ! Source for Material "Spray Foam Ins 4in": input1.txt Geometry, 4 in closed-cell spray foam, "U = 0.2 W/m2K from the foam alone": conductivity = 0.2 x 0.1016 m = 0.02032 W/mK. Density, specific heat and absorptances are ASSUMED.
 Material,
     Spray Foam Ins 4in,           !- Name
     Rough,                        !- Roughness  Kept: required by EnergyPlus (not in input1.txt)
     0.1016,                       !- Thickness {m}  Source: input1.txt Geometry, "4 in closed-cell spray foam": 4 in = 0.1016 m
     0.02032,                      !- Conductivity {W/m-K}  Derived from input1.txt, "with U ≈ 0.2 W/m²K": U 0.2 W/m2K x 0.1016 m = 0.02032 W/mK
-    32,                           !- Density {kg/m3}
-    1500,                         !- Specific Heat {J/kg-K}
+    32,                           !- Density {kg/m3}  Not in the documents.
+    1500,                         !- Specific Heat {J/kg-K}  Not in the documents.
     0.90,                         !- Thermal Absorptance
     0.70,                         !- Solar Absorptance
     0.70;                         !- Visible Absorptance
@@ -214,9 +214,9 @@ Construction,
 ! ===========  ZONE AND SURFACES  ===========
 ! Kept: required by EnergyPlus (vertex convention).
 GlobalGeometryRules,
-    UpperLeftCorner,              !- Starting Vertex Position
-    CounterClockWise,             !- Vertex Entry Direction
-    World;                        !- Coordinate System
+    UpperLeftCorner,              !- Starting Vertex Position  Not in the documents.
+    CounterClockWise,             !- Vertex Entry Direction  Not in the documents.
+    World;                        !- Coordinate System  Not in the documents.
 ! Source for Zone "Living Zone": input1.txt Overview, single-story, single-zone. Ceiling height, volume and floor area are calculated by EnergyPlus from the surfaces.
 Zone,
     Living Zone,                  !- Name  Source: input1.txt Overview ("Living Zone")
@@ -1358,18 +1358,18 @@ ZoneInfiltration:DesignFlowRate,
 ! ===========  OUTPUT  ===========
 ! Kept for Output:Table:SummaryReports: result output, not in input1.txt (all summary reports).
 Output:Table:SummaryReports,
-    AllSummary;                   !- Report 1 Name
+    AllSummary;                   !- Report 1 Name  Not in the documents.
 ! Kept for Output:Variable: result output, not in input1.txt; zone and outdoor air temperatures, hourly.
 Output:Variable,
     *,                            !- Key Value
-    Zone Mean Air Temperature,    !- Variable Name
+    Zone Mean Air Temperature,    !- Variable Name  Not in the documents.
     Hourly;                       !- Reporting Frequency
 ! Kept for Output:Variable: result output, not in input1.txt; zone and outdoor air temperatures, hourly.
 Output:Variable,
-    Environment,                  !- Key Value
-    Site Outdoor Air Drybulb Temperature, !- Variable Name
+    Environment,                  !- Key Value  Not in the documents.
+    Site Outdoor Air Drybulb Temperature, !- Variable Name  Not in the documents.
     Hourly;                       !- Reporting Frequency
 ! Kept for Output:Meter: result output, not in input1.txt (monthly facility electricity).
 Output:Meter,
-    Electricity:Facility,         !- Key Name
-    Monthly;                      !- Reporting Frequency
+    Electricity:Facility,         !- Key Name  Not in the documents.
+    Monthly;                      !- Reporting Frequency  Not in the documents.

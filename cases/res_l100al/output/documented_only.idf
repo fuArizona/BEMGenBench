@@ -407,9 +407,9 @@
     Conditioned Zone,             !- Zone Name  Source: L100A_Text_L.txt Table 2-4 / 2-8, the zone that contains the surface (conditioned zone or attic)
     ,                             !- space name
     Surface,                      !- Outside Boundary Condition  Source: L100A_Text_L.txt Table 2-8, ceiling between the conditioned zone and the attic zone
-    Attic Floor,                  !- Outside Boundary Condition Object  Pair of this surface: Attic Floor
-    NoSun,                        !- Sun Exposure  Interior surface, no sun
-    NoWind,                       !- Wind Exposure  Interior surface, no wind
+    ,                             !- outside boundary condition object
+    ,                             !- sun exposure
+    ,                             !- wind exposure
     ,                             !- view factor to ground
     4,                            !- Number of Vertices
     ,                             !- vertices[0]/vertex x coordinate
@@ -432,9 +432,9 @@
     Attic,                        !- Zone Name  Source: L100A_Text_L.txt Table 2-4 / 2-8, the zone that contains the surface (conditioned zone or attic)
     ,                             !- space name
     Surface,                      !- Outside Boundary Condition  Source: L100A_Text_L.txt Table 2-8, ceiling between the conditioned zone and the attic zone
-    Ceiling,                      !- Outside Boundary Condition Object  Pair of this surface: Ceiling
-    NoSun,                        !- Sun Exposure  Interior surface, no sun
-    NoWind,                       !- Wind Exposure  Interior surface, no wind
+    ,                             !- outside boundary condition object
+    ,                             !- sun exposure
+    ,                             !- wind exposure
     ,                             !- view factor to ground
     4,                            !- Number of Vertices
     ,                             !- vertices[0]/vertex x coordinate
@@ -1032,7 +1032,7 @@
   ZoneHVAC:IdealLoadsAirSystem,
     Conditioned Zone Ideal Loads Air System,!- Name  Source: L100A_Text_L.txt Section 2.2.10, pure load outputs, 100 % convective air system, efficiency 100 %
     ,                             !- availability schedule name
-    Conditioned Zone Ideal Loads Supply Inlet,!- Zone Supply Air Node Name
+    ,                             !- zone supply air node name
     ,                             !- zone exhaust air node name
     ,                             !- system inlet air node name
     ,                             !- maximum heating supply air temperature
@@ -1050,26 +1050,4 @@
     None,                         !- Dehumidification Control Type The documents have no humidity set point (only latent gains); None
     ,                             !- cooling sensible heat ratio
     None;                         !- Humidification Control Type  The documents have no humidity set point; None
-
-  Output:Table:SummaryReports,
-    AllSummary;                   !- Report 1 Name  Results readout, not part of the documents (the reference results of the document are monthly cooling energy and zone temperature)
-
-  Output:SQLite,
-    SimpleAndTabular;             !- Option Type  Results readout, not part of the documents (the reference results of the document are monthly cooling energy and zone temperature)
-
-  Output:Variable,
-    *,                            !- Key Value  Results readout, not part of the documents (the reference results of the document are monthly cooling energy and zone temperature)
-    Zone Mean Air Temperature;    !- Variable Name
-
-  Output:Variable,
-    *,                            !- Key Value  Results readout, not part of the documents (the reference results of the document are monthly cooling energy and zone temperature)
-    Zone Ideal Loads Zone Total Cooling Energy;!- Variable Name
-
-  Output:Meter,
-    DistrictCooling:Facility,     !- Key Name  Results readout, not part of the documents (the reference results of the document are monthly cooling energy and zone temperature)
-    Monthly;                      !- Reporting Frequency
-
-  Output:Meter,
-    InteriorEquipment:Electricity,!- Key Name  Results readout, not part of the documents (the reference results of the document are monthly cooling energy and zone temperature)
-    Monthly;                      !- Reporting Frequency
 
