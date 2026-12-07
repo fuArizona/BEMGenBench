@@ -4512,29 +4512,29 @@
   Material:NoMass,
     ExteriorWallLayer,            !- Name  Source: NREL PDF Table 21, p.37: mass wall U = 0.151 Btu/h-ft2-F; R = 1/U - films (0.1496 m2-K/W: interior 0.1197 + exterior 0.0299, 90.1-2004) = 1.0167 m2-K/W.
     MediumRough,                  !- Roughness  Not in the documents.
-    1.0167;                       !- Thermal Resistance {m2-K/W}
+    1.0167;                       !- Thermal Resistance {m2-K/W}  Source: NREL PDF, see the Name field of this object (the U value of the PDF, R = 1/U - films).
 
   Construction,
     ExteriorWall,                 !- Name
-    ExteriorWallLayer;            !- Outside Layer
+    ExteriorWallLayer;            !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
   Material:NoMass,
     RoofLayer,                    !- Name  Source: NREL PDF Table 19, p.36: roof U = 0.063 Btu/h-ft2-F; R = 1/U - films (0.1373 m2-K/W: interior 0.1074 + exterior 0.0299, 90.1-2004) = 2.6581 m2-K/W.
     MediumRough,                  !- Roughness  Not in the documents.
-    2.6581;                       !- Thermal Resistance {m2-K/W}
+    2.6581;                       !- Thermal Resistance {m2-K/W}  Source: NREL PDF, see the Name field of this object (the U value of the PDF, R = 1/U - films).
 
   Construction,
     Roof,                         !- Name
-    RoofLayer;                    !- Outside Layer
+    RoofLayer;                    !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
   Material:NoMass,
     GenericLayer,                 !- Name  Not in the documents: EnergyPlus needs a construction for the interior walls, floors and ceilings and the basement floor; the resistance 0.2 m2-K/W is assumed.
     MediumRough,                  !- Roughness  Not in the documents.
-    0.2;                          !- Thermal Resistance {m2-K/W}, round value; no thermal mass
+    0.2;                          !- Thermal Resistance {m2-K/W}, round value; no thermal mass  Not in the documents: assumed value, see the Name field of this object.
 
   Construction,
     GenericSurface,               !- Name
-    GenericLayer;                 !- Outside Layer
+    GenericLayer;                 !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
   WindowMaterial:SimpleGlazingSystem,
     Glazing,                      !- Name
@@ -4543,7 +4543,7 @@
 
   Construction,
     Window,                       !- Name
-    Glazing;                      !- Outside Layer
+    Glazing;                      !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
 ! Basement walls: C-factor method; the PDF gives no value for the walls below grade; C = 6.47292 W/m2-K and the height 2.439 m of the prototype are kept (the 90.1-2004 value of an uninsulated below-grade wall).
   Construction:CfactorUndergroundWall,

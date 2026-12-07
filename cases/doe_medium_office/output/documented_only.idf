@@ -630,6 +630,16 @@
     ,                             !- roughness
     0.0159;                       !- Thickness {m}  Source: xlsx Building Summary D9: 5/8 in. gypsum board = 0.0159 m.
 
+  Material:NoMass,
+    ExteriorWallLayer,            !- Name  Source: NREL PDF Table 20, p.36: steel-frame wall U = 0.084 Btu/h-ft2-F; R = 1/U - films (0.1496 m2-K/W: interior 0.1197 + exterior 0.0299, 90.1-2004) = 1.9469 m2-K/W. The xlsx layers (F07 10mm stucco 0.0141 + G01 16mm gypsum board 0.0994 + G01 16mm gypsum board 0.0994 m2-K/W) are separate Materials: the insulation layer has R 1.9469 - 0.2129 = 1.7340 m2-K/W, so U of the whole wall is the PDF value.
+    ,                             !- roughness
+    1.7340;                       !- Thermal Resistance {m2-K/W}  Source: NREL PDF, see the Name field of this object (the U value of the PDF, R = 1/U - films).
+
+  Material:NoMass,
+    RoofLayer,                    !- Name  Source: NREL PDF Table 19, p.36: roof U = 0.063 Btu/h-ft2-F; R = 1/U - films (0.1373 m2-K/W: interior 0.1074 + exterior 0.0299, 90.1-2004) = 2.6581 m2-K/W.
+    ,                             !- roughness
+    2.6581;                       !- Thermal Resistance {m2-K/W}  Source: NREL PDF, see the Name field of this object (the U value of the PDF, R = 1/U - films).
+
   WindowMaterial:SimpleGlazingSystem,
     Glazing,                      !- Name
     3.2366,                       !- U-Factor {W/m2-K}  Source: NREL PDF Table 24, p.38: window overall U = 0.57 Btu/h-ft2-F = 3.2366 W/m2-K.

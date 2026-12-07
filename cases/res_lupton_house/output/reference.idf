@@ -188,28 +188,28 @@ WindowMaterial:SimpleGlazingSystem,
 ! Source for Construction "Ext Clay Wall": input1.txt Geometry, 9 in clay walls (also arch and gap).
 Construction,
     Ext Clay Wall,                !- Name
-    Clay Wall 9in;                !- Outside Layer
+    Clay Wall 9in;                !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 ! Source for Construction "Wood SprayFoam Roof": input1.txt Geometry, 1.5 in wood deck (outside) + 4 in closed-cell spray foam (inside).
 Construction,
     Wood SprayFoam Roof,          !- Name
-    Wood Deck 1.5in,              !- Outside Layer
+    Wood Deck 1.5in,              !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
     Spray Foam Ins 4in;           !- Layer 2
 ! Source for Construction "Slab On Grade": input1.txt Geometry, 4 in concrete slab on grade.
 Construction,
     Slab On Grade,                !- Name
-    Concrete Slab 4in;            !- Outside Layer
+    Concrete Slab 4in;            !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 ! Source for Construction "Window Const": input1.txt Openings, double-pane glazing.
 Construction,
     Window Const,                 !- Name
-    Double Pane Window;           !- Outside Layer
+    Double Pane Window;           !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 ! Source for Construction "Ext Wood Door": input1.txt Openings, wood door.
 Construction,
     Ext Wood Door,                !- Name
-    Wood Door 1.75in;             !- Outside Layer
+    Wood Door 1.75in;             !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 ! Source for Construction "Wood Panel Const": input1.txt Geometry, 9 in wood side panels (internal mass).
 Construction,
     Wood Panel Const,             !- Name
-    Wood Panel 9in;               !- Outside Layer
+    Wood Panel 9in;               !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
 ! ===========  ZONE AND SURFACES  ===========
 ! Kept: required by EnergyPlus (vertex convention).

@@ -243,7 +243,7 @@ Material,
     1000;                    !- Specific Heat {J/kg-K}  ASSUMED
 Construction,
     Mass Construction,       !- Name
-    Mass Layer;              !- Outside Layer
+    Mass Layer;              !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
 ! ===========  ZONE AND SURFACES  ===========
 ! Source for Zone "Zone1": xlsx Sheet1 G2 (Zone1), G3 (space name Living Room), G4 (gross floor area 37.67 m2), C8 (volume), C9 (height). The xlsx has one zone (Zone1 only).

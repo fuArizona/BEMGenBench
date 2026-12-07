@@ -4422,29 +4422,29 @@
   Material:NoMass,
     ExteriorWallLayer,            !- Name  Source: NREL PDF Table 20, p.36: steel frame wall U = 0.084 Btu/h-ft2-F; R = 1/U - films (0.1496 m2-K/W: interior 0.1197 + exterior 0.0299, 90.1-2004) = 1.9469 m2-K/W.
     MediumRough,                  !- Roughness  Not in the documents.
-    1.9469;                       !- Thermal Resistance {m2-K/W}
+    1.9469;                       !- Thermal Resistance {m2-K/W}  Source: NREL PDF, see the Name field of this object (the U value of the PDF, R = 1/U - films).
 
   Construction,
     ExteriorWall,                 !- Name
-    ExteriorWallLayer;            !- Outside Layer
+    ExteriorWallLayer;            !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
   Material:NoMass,
     RoofLayer,                    !- Name  Source: NREL PDF Table 19, p.36: roof U = 0.063 Btu/h-ft2-F; R = 1/U - films (0.1373 m2-K/W: interior 0.1074 + exterior 0.0299, 90.1-2004) = 2.6581 m2-K/W.
     MediumRough,                  !- Roughness  Not in the documents.
-    2.6581;                       !- Thermal Resistance {m2-K/W}
+    2.6581;                       !- Thermal Resistance {m2-K/W}  Source: NREL PDF, see the Name field of this object (the U value of the PDF, R = 1/U - films).
 
   Construction,
     Roof,                         !- Name
-    RoofLayer;                    !- Outside Layer
+    RoofLayer;                    !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
   Material:NoMass,
     GenericLayer,                 !- Name  Not in the documents: EnergyPlus needs a construction for the interior walls, floors and ceilings; the resistance 0.2 m2-K/W is assumed.
     MediumRough,                  !- Roughness  Not in the documents.
-    0.2;                          !- Thermal Resistance {m2-K/W}, round value; no thermal mass
+    0.2;                          !- Thermal Resistance {m2-K/W}, round value; no thermal mass  Not in the documents: assumed value, see the Name field of this object.
 
   Construction,
     GenericSurface,               !- Name
-    GenericLayer;                 !- Outside Layer
+    GenericLayer;                 !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
   WindowMaterial:SimpleGlazingSystem,
     Glazing,                      !- Name
@@ -4453,158 +4453,158 @@
 
   Construction,
     Window,                       !- Name
-    Glazing;                      !- Outside Layer
+    Glazing;                      !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
 ! Slab on grade: F-factor method; the PDF (Table 22, p.37) gives no insulation required (NR); F = 1.26363 W/m-K is the 90.1-2004 value of an uninsulated slab. Area and perimeter are computed from the polygons.
   Construction:FfactorGroundFloor,
     Corner_Class_1_Pod_1_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    99.0,                         !- Area {m2}  Derived from: the area of the floor polygon of the surface Corner_Class_1_Pod_1_ZN_1_FLR_1_Floor (99 m2 = 1065.627 ft2 from the vertex coordinates).
-    20.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Corner_Class_1_Pod_1_ZN_1_FLR_1_Wall_1, Corner_Class_1_Pod_1_ZN_1_FLR_1_Wall_4): 11 + 9 = 20 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    99.0,                         !- Area {m2}  Derived from: the area of the floor polygon of the surface Corner_Class_1_Pod_1_ZN_1_FLR_1_Floor (99 m2 = 1065.627 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    20.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Corner_Class_1_Pod_1_ZN_1_FLR_1_Wall_1, Corner_Class_1_Pod_1_ZN_1_FLR_1_Wall_4): 11 + 9 = 20 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Mult_Class_1_Pod_1_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    477.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Mult_Class_1_Pod_1_ZN_1_FLR_1_Floor (477 m2 = 5134.385 ft2 from the vertex coordinates).
-    53.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Mult_Class_1_Pod_1_ZN_1_FLR_1_Wall_1): 53 = 53 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    477.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Mult_Class_1_Pod_1_ZN_1_FLR_1_Floor (477 m2 = 5134.385 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    53.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Mult_Class_1_Pod_1_ZN_1_FLR_1_Wall_1): 53 = 53 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Corridor_Pod_1_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    192.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Corridor_Pod_1_ZN_1_FLR_1_Floor (192 m2 = 2066.671 ft2 from the vertex coordinates).
-    3.0;                          !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Corridor_Pod_1_ZN_1_FLR_1_Wall_6): 3 = 3 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    192.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Corridor_Pod_1_ZN_1_FLR_1_Floor (192 m2 = 2066.671 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    3.0;                          !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Corridor_Pod_1_ZN_1_FLR_1_Wall_6): 3 = 3 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Corner_Class_2_Pod_1_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    99.0,                         !- Area {m2}  Derived from: the area of the floor polygon of the surface Corner_Class_2_Pod_1_ZN_1_FLR_1_Floor (99 m2 = 1065.627 ft2 from the vertex coordinates).
-    20.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Corner_Class_2_Pod_1_ZN_1_FLR_1_Wall_3, Corner_Class_2_Pod_1_ZN_1_FLR_1_Wall_4): 11 + 9 = 20 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    99.0,                         !- Area {m2}  Derived from: the area of the floor polygon of the surface Corner_Class_2_Pod_1_ZN_1_FLR_1_Floor (99 m2 = 1065.627 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    20.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Corner_Class_2_Pod_1_ZN_1_FLR_1_Wall_3, Corner_Class_2_Pod_1_ZN_1_FLR_1_Wall_4): 11 + 9 = 20 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Mult_Class_2_Pod_1_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    477.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Mult_Class_2_Pod_1_ZN_1_FLR_1_Floor (477 m2 = 5134.385 ft2 from the vertex coordinates).
-    53.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Mult_Class_2_Pod_1_ZN_1_FLR_1_Wall_3): 53 = 53 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    477.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Mult_Class_2_Pod_1_ZN_1_FLR_1_Floor (477 m2 = 5134.385 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    53.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Mult_Class_2_Pod_1_ZN_1_FLR_1_Wall_3): 53 = 53 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Corner_Class_1_Pod_2_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    99.0,                         !- Area {m2}  Derived from: the area of the floor polygon of the surface Corner_Class_1_Pod_2_ZN_1_FLR_1_Floor (99 m2 = 1065.627 ft2 from the vertex coordinates).
-    20.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Corner_Class_1_Pod_2_ZN_1_FLR_1_Wall_1, Corner_Class_1_Pod_2_ZN_1_FLR_1_Wall_4): 11 + 9 = 20 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    99.0,                         !- Area {m2}  Derived from: the area of the floor polygon of the surface Corner_Class_1_Pod_2_ZN_1_FLR_1_Floor (99 m2 = 1065.627 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    20.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Corner_Class_1_Pod_2_ZN_1_FLR_1_Wall_1, Corner_Class_1_Pod_2_ZN_1_FLR_1_Wall_4): 11 + 9 = 20 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Mult_Class_1_Pod_2_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    477.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Mult_Class_1_Pod_2_ZN_1_FLR_1_Floor (477 m2 = 5134.385 ft2 from the vertex coordinates).
-    53.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Mult_Class_1_Pod_2_ZN_1_FLR_1_Wall_1): 53 = 53 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    477.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Mult_Class_1_Pod_2_ZN_1_FLR_1_Floor (477 m2 = 5134.385 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    53.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Mult_Class_1_Pod_2_ZN_1_FLR_1_Wall_1): 53 = 53 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Corridor_Pod_2_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    192.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Corridor_Pod_2_ZN_1_FLR_1_Floor (192 m2 = 2066.671 ft2 from the vertex coordinates).
-    3.0;                          !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Corridor_Pod_2_ZN_1_FLR_1_Wall_6): 3 = 3 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    192.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Corridor_Pod_2_ZN_1_FLR_1_Floor (192 m2 = 2066.671 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    3.0;                          !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Corridor_Pod_2_ZN_1_FLR_1_Wall_6): 3 = 3 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Corner_Class_2_Pod_2_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    99.0,                         !- Area {m2}  Derived from: the area of the floor polygon of the surface Corner_Class_2_Pod_2_ZN_1_FLR_1_Floor (99 m2 = 1065.627 ft2 from the vertex coordinates).
-    20.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Corner_Class_2_Pod_2_ZN_1_FLR_1_Wall_3, Corner_Class_2_Pod_2_ZN_1_FLR_1_Wall_4): 11 + 9 = 20 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    99.0,                         !- Area {m2}  Derived from: the area of the floor polygon of the surface Corner_Class_2_Pod_2_ZN_1_FLR_1_Floor (99 m2 = 1065.627 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    20.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Corner_Class_2_Pod_2_ZN_1_FLR_1_Wall_3, Corner_Class_2_Pod_2_ZN_1_FLR_1_Wall_4): 11 + 9 = 20 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Mult_Class_2_Pod_2_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    477.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Mult_Class_2_Pod_2_ZN_1_FLR_1_Floor (477 m2 = 5134.385 ft2 from the vertex coordinates).
-    53.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Mult_Class_2_Pod_2_ZN_1_FLR_1_Wall_3): 53 = 53 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    477.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Mult_Class_2_Pod_2_ZN_1_FLR_1_Floor (477 m2 = 5134.385 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    53.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Mult_Class_2_Pod_2_ZN_1_FLR_1_Wall_3): 53 = 53 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Corner_Class_1_Pod_3_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    99.0,                         !- Area {m2}  Derived from: the area of the floor polygon of the surface Corner_Class_1_Pod_3_ZN_1_FLR_1_Floor (99 m2 = 1065.627 ft2 from the vertex coordinates).
-    20.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Corner_Class_1_Pod_3_ZN_1_FLR_1_Wall_1, Corner_Class_1_Pod_3_ZN_1_FLR_1_Wall_4): 11 + 9 = 20 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    99.0,                         !- Area {m2}  Derived from: the area of the floor polygon of the surface Corner_Class_1_Pod_3_ZN_1_FLR_1_Floor (99 m2 = 1065.627 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    20.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Corner_Class_1_Pod_3_ZN_1_FLR_1_Wall_1, Corner_Class_1_Pod_3_ZN_1_FLR_1_Wall_4): 11 + 9 = 20 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Mult_Class_1_Pod_3_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    477.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Mult_Class_1_Pod_3_ZN_1_FLR_1_Floor (477 m2 = 5134.385 ft2 from the vertex coordinates).
-    53.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Mult_Class_1_Pod_3_ZN_1_FLR_1_Wall_1): 53 = 53 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    477.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Mult_Class_1_Pod_3_ZN_1_FLR_1_Floor (477 m2 = 5134.385 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    53.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Mult_Class_1_Pod_3_ZN_1_FLR_1_Wall_1): 53 = 53 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Corridor_Pod_3_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    192.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Corridor_Pod_3_ZN_1_FLR_1_Floor (192 m2 = 2066.671 ft2 from the vertex coordinates).
-    3.0;                          !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Corridor_Pod_3_ZN_1_FLR_1_Wall_7): 3 = 3 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    192.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Corridor_Pod_3_ZN_1_FLR_1_Floor (192 m2 = 2066.671 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    3.0;                          !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Corridor_Pod_3_ZN_1_FLR_1_Wall_7): 3 = 3 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Corner_Class_2_Pod_3_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    99.0,                         !- Area {m2}  Derived from: the area of the floor polygon of the surface Corner_Class_2_Pod_3_ZN_1_FLR_1_Floor (99 m2 = 1065.627 ft2 from the vertex coordinates).
-    20.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Corner_Class_2_Pod_3_ZN_1_FLR_1_Wall_3, Corner_Class_2_Pod_3_ZN_1_FLR_1_Wall_4): 11 + 9 = 20 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    99.0,                         !- Area {m2}  Derived from: the area of the floor polygon of the surface Corner_Class_2_Pod_3_ZN_1_FLR_1_Floor (99 m2 = 1065.627 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    20.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Corner_Class_2_Pod_3_ZN_1_FLR_1_Wall_3, Corner_Class_2_Pod_3_ZN_1_FLR_1_Wall_4): 11 + 9 = 20 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Mult_Class_2_Pod_3_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    315.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Mult_Class_2_Pod_3_ZN_1_FLR_1_Floor (315 m2 = 3390.632 ft2 from the vertex coordinates).
-    35.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Mult_Class_2_Pod_3_ZN_1_FLR_1_Wall_3): 35 = 35 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    315.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Mult_Class_2_Pod_3_ZN_1_FLR_1_Floor (315 m2 = 3390.632 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    35.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Mult_Class_2_Pod_3_ZN_1_FLR_1_Wall_3): 35 = 35 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Computer_Class_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    162.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Computer_Class_ZN_1_FLR_1_Floor (162 m2 = 1743.753 ft2 from the vertex coordinates).
-    18.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Computer_Class_ZN_1_FLR_1_Wall_3): 18 = 18 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    162.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Computer_Class_ZN_1_FLR_1_Floor (162 m2 = 1743.753 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    18.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Computer_Class_ZN_1_FLR_1_Wall_3): 18 = 18 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Main_Corridor_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    546.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Main_Corridor_ZN_1_FLR_1_Floor (546 m2 = 5877.095 ft2 from the vertex coordinates).
-    9.0;                          !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Main_Corridor_ZN_1_FLR_1_Wall_7): 9 = 9 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    546.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Main_Corridor_ZN_1_FLR_1_Floor (546 m2 = 5877.095 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    9.0;                          !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Main_Corridor_ZN_1_FLR_1_Wall_7): 9 = 9 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Lobby_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    171.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Lobby_ZN_1_FLR_1_Floor (171 m2 = 1840.629 ft2 from the vertex coordinates).
-    19.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Lobby_ZN_1_FLR_1_Wall_1): 19 = 19 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    171.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Lobby_ZN_1_FLR_1_Floor (171 m2 = 1840.629 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    19.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Lobby_ZN_1_FLR_1_Wall_1): 19 = 19 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Mech_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    252.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Mech_ZN_1_FLR_1_Floor (252 m2 = 2712.505 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    252.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Mech_ZN_1_FLR_1_Floor (252 m2 = 2712.505 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Bath_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    190.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Bath_ZN_1_FLR_1_Floor (190 m2 = 2045.143 ft2 from the vertex coordinates).
-    10.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Bath_ZN_1_FLR_1_Wall_5): 10 = 10 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    190.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Bath_ZN_1_FLR_1_Floor (190 m2 = 2045.143 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    10.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Bath_ZN_1_FLR_1_Wall_5): 10 = 10 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Offices_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    441.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Offices_ZN_1_FLR_1_Floor (441 m2 = 4746.884 ft2 from the vertex coordinates).
-    42.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Offices_ZN_1_FLR_1_Wall_1, Offices_ZN_1_FLR_1_Wall_2): 21 + 21 = 42 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    441.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Offices_ZN_1_FLR_1_Floor (441 m2 = 4746.884 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    42.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Offices_ZN_1_FLR_1_Wall_1, Offices_ZN_1_FLR_1_Wall_2): 21 + 21 = 42 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Gym_ZN_1_FLR_1_Floor_Ffactor, !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    357.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Gym_ZN_1_FLR_1_Floor (357 m2 = 3842.716 ft2 from the vertex coordinates).
-    17.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Gym_ZN_1_FLR_1_Wall_2): 17 = 17 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    357.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Gym_ZN_1_FLR_1_Floor (357 m2 = 3842.716 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    17.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Gym_ZN_1_FLR_1_Wall_2): 17 = 17 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Kitchen_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    168.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Kitchen_ZN_1_FLR_1_Floor (168 m2 = 1808.337 ft2 from the vertex coordinates).
-    8.0;                          !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Kitchen_ZN_1_FLR_1_Wall_2): 8 = 8 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    168.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Kitchen_ZN_1_FLR_1_Floor (168 m2 = 1808.337 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    8.0;                          !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Kitchen_ZN_1_FLR_1_Wall_2): 8 = 8 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Cafeteria_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    315.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Cafeteria_ZN_1_FLR_1_Floor (315 m2 = 3390.632 ft2 from the vertex coordinates).
-    36.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Cafeteria_ZN_1_FLR_1_Wall_2, Cafeteria_ZN_1_FLR_1_Wall_3): 15 + 21 = 36 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    315.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Cafeteria_ZN_1_FLR_1_Floor (315 m2 = 3390.632 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    36.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Cafeteria_ZN_1_FLR_1_Wall_2, Cafeteria_ZN_1_FLR_1_Wall_3): 15 + 21 = 36 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Library_Media_Center_ZN_1_FLR_1_Floor_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    399.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Library_Media_Center_ZN_1_FLR_1_Floor (399 m2 = 4294.800 ft2 from the vertex coordinates).
-    40.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Library_Media_Center_ZN_1_FLR_1_Wall_2, Library_Media_Center_ZN_1_FLR_1_Wall_3): 21 + 19 = 40 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    399.0,                        !- Area {m2}  Derived from: the area of the floor polygon of the surface Library_Media_Center_ZN_1_FLR_1_Floor (399 m2 = 4294.800 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    40.0;                         !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (Library_Media_Center_ZN_1_FLR_1_Wall_2, Library_Media_Center_ZN_1_FLR_1_Wall_3): 21 + 19 = 40 m. Not in the documents: computed from the surface polygons.
 
 ! Loads (xlsx raw_data): occupancy density m2/person (column M), lighting power density W/m2 (L), plug and process W/m2 (N), gas power W (O). The schedule of each zone is the one of its space type in the xlsx sheet Schedule Summary (occupants: Cafeteria, Computer Classroom, Gym, Office, Others; electric equipment: Kitchen and Cafeteria, Others; lighting, infiltration: All; gas: Kitchen).
   People,

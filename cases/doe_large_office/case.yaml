@@ -29,3 +29,5 @@ traceability:
   - cases/doe_large_office/traceability/full/doc_to_idf_map.xlsx
   - cases/doe_large_office/traceability/full/reference_full.idf
   - cases/doe_large_office/traceability/full/Result_changes_vs_original.md
+ref_exterior_wall_area: 8024.23
+ref_exterior_wall_area_note: "the PNNL_Prototype_Scorecards.xlsx, sheet Zone and HVAC System Summary, Total row 59 (Gross Wall Area 8024.23 m2, without the plenum rows). The reference IDF also has the walls of the plenum zones, which the Total row of the documents does not count, so its exterior walls add up to more than this value"

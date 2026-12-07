@@ -1,250 +1,7 @@
 {
  "doe_full_service_restaurant": {
   "objects_in": 70,
-  "objects_kept": 32,
-  "objects_removed": 38,
-  "removed_classes": {
-   "Version": 1,
-   "Building": 1,
-   "SimulationControl": 1,
-   "RunPeriod": 1,
-   "SizingPeriod:WeatherFileConditionType": 2,
-   "GlobalGeometryRules": 1,
-   "BuildingSurface:Detailed": 18,
-   "FenestrationSurface:Detailed": 3,
-   "Material:NoMass": 3,
-   "Construction": 4,
-   "Construction:FfactorGroundFloor": 2,
-   "Schedule:Compact": 1
-  },
-  "fields_kept": 637,
-  "fields_blanked": 5,
-  "fields_blanked_by_basis": {
-   "nodoc": 5,
-   "undet": 0
-  }
- },
- "doe_high_rise_apartment": {
-  "objects_in": 386,
-  "objects_kept": 180,
-  "objects_removed": 206,
-  "removed_classes": {
-   "Version": 1,
-   "Building": 1,
-   "SimulationControl": 1,
-   "RunPeriod": 1,
-   "SizingPeriod:WeatherFileConditionType": 2,
-   "GlobalGeometryRules": 1,
-   "BuildingSurface:Detailed": 138,
-   "FenestrationSurface:Detailed": 42,
-   "Material:NoMass": 3,
-   "Construction": 4,
-   "Construction:FfactorGroundFloor": 9,
-   "Schedule:Compact": 2,
-   "HVACTemplate:Plant:MixedWaterLoop": 1
-  },
-  "fields_kept": 1132,
-  "fields_blanked": 12,
-  "fields_blanked_by_basis": {
-   "nodoc": 12,
-   "undet": 0
-  }
- },
- "doe_hospital": {
-  "objects_in": 825,
-  "objects_kept": 360,
-  "objects_removed": 465,
-  "removed_classes": {
-   "Version": 1,
-   "Building": 1,
-   "SimulationControl": 1,
-   "RunPeriod": 1,
-   "SizingPeriod:WeatherFileConditionType": 2,
-   "GlobalGeometryRules": 1,
-   "BuildingSurface:Detailed": 402,
-   "FenestrationSurface:Detailed": 40,
-   "Material:NoMass": 3,
-   "Construction": 4,
-   "Construction:CfactorUndergroundWall": 4,
-   "Schedule:Compact": 1,
-   "HVACTemplate:Plant:ChilledWaterLoop": 1,
-   "HVACTemplate:Plant:Chiller": 1,
-   "HVACTemplate:Plant:Tower": 1,
-   "HVACTemplate:Plant:HotWaterLoop": 1
-  },
-  "fields_kept": 1921,
-  "fields_blanked": 9,
-  "fields_blanked_by_basis": {
-   "nodoc": 9,
-   "undet": 0
-  }
- },
- "doe_large_hotel": {
-  "objects_in": 390,
-  "objects_kept": 160,
-  "objects_removed": 230,
-  "removed_classes": {
-   "Version": 1,
-   "Building": 1,
-   "SimulationControl": 1,
-   "RunPeriod": 1,
-   "SizingPeriod:WeatherFileConditionType": 2,
-   "GlobalGeometryRules": 1,
-   "BuildingSurface:Detailed": 177,
-   "FenestrationSurface:Detailed": 30,
-   "Material:NoMass": 3,
-   "Construction": 4,
-   "Construction:CfactorUndergroundWall": 4,
-   "Schedule:Compact": 1,
-   "HVACTemplate:Plant:ChilledWaterLoop": 1,
-   "HVACTemplate:Plant:Chiller": 1,
-   "HVACTemplate:Plant:Tower": 1,
-   "HVACTemplate:Plant:HotWaterLoop": 1
-  },
-  "fields_kept": 1823,
-  "fields_blanked": 3,
-  "fields_blanked_by_basis": {
-   "nodoc": 3,
-   "undet": 0
-  }
- },
- "doe_large_office": {
-  "objects_in": 340,
-  "objects_kept": 137,
-  "objects_removed": 203,
-  "removed_classes": {
-   "Version": 1,
-   "Building": 1,
-   "SimulationControl": 1,
-   "RunPeriod": 1,
-   "SizingPeriod:WeatherFileConditionType": 2,
-   "GlobalGeometryRules": 1,
-   "BuildingSurface:Detailed": 151,
-   "FenestrationSurface:Detailed": 24,
-   "Material:NoMass": 3,
-   "Construction": 4,
-   "Construction:CfactorUndergroundWall": 6,
-   "Schedule:Compact": 3,
-   "HVACTemplate:Plant:ChilledWaterLoop": 1,
-   "HVACTemplate:Plant:Chiller": 1,
-   "HVACTemplate:Plant:Tower": 1,
-   "HVACTemplate:Plant:HotWaterLoop": 1,
-   "HVACTemplate:Plant:MixedWaterLoop": 1
-  },
-  "fields_kept": 910,
-  "fields_blanked": 4,
-  "fields_blanked_by_basis": {
-   "nodoc": 4,
-   "undet": 0
-  }
- },
- "doe_medium_office": {
-  "objects_in": 227,
-  "objects_kept": 110,
-  "objects_removed": 117,
-  "removed_classes": {
-   "Version": 1,
-   "Building": 1,
-   "SimulationControl": 1,
-   "RunPeriod": 1,
-   "SizingPeriod:WeatherFileConditionType": 2,
-   "GlobalGeometryRules": 1,
-   "BuildingSurface:Detailed": 79,
-   "FenestrationSurface:Detailed": 18,
-   "Material:NoMass": 3,
-   "Construction": 4,
-   "Construction:FfactorGroundFloor": 5,
-   "Schedule:Compact": 1
-  },
-  "fields_kept": 796,
-  "fields_blanked": 13,
-  "fields_blanked_by_basis": {
-   "nodoc": 13,
-   "undet": 0
-  }
- },
- "doe_mid_rise_apartment": {
-  "objects_in": 405,
-  "objects_kept": 204,
-  "objects_removed": 201,
-  "removed_classes": {
-   "Version": 1,
-   "Building": 1,
-   "SimulationControl": 1,
-   "RunPeriod": 1,
-   "SizingPeriod:WeatherFileConditionType": 2,
-   "GlobalGeometryRules": 1,
-   "BuildingSurface:Detailed": 138,
-   "FenestrationSurface:Detailed": 39,
-   "Material:NoMass": 3,
-   "Construction": 4,
-   "Construction:FfactorGroundFloor": 9,
-   "Schedule:Compact": 1
-  },
-  "fields_kept": 1140,
-  "fields_blanked": 81,
-  "fields_blanked_by_basis": {
-   "nodoc": 81,
-   "undet": 0
-  }
- },
- "doe_outpatient_healthcare": {
-  "objects_in": 2010,
-  "objects_kept": 678,
-  "objects_removed": 1332,
-  "removed_classes": {
-   "Version": 1,
-   "Building": 1,
-   "SimulationControl": 1,
-   "RunPeriod": 1,
-   "SizingPeriod:WeatherFileConditionType": 2,
-   "GlobalGeometryRules": 1,
-   "BuildingSurface:Detailed": 1160,
-   "FenestrationSurface:Detailed": 94,
-   "Material:NoMass": 3,
-   "Construction": 4,
-   "Construction:FfactorGroundFloor": 59,
-   "Schedule:Compact": 1,
-   "HVACTemplate:Plant:ChilledWaterLoop": 1,
-   "HVACTemplate:Plant:Chiller": 1,
-   "HVACTemplate:Plant:Tower": 1,
-   "HVACTemplate:Plant:HotWaterLoop": 1
-  },
-  "fields_kept": 3228,
-  "fields_blanked": 6,
-  "fields_blanked_by_basis": {
-   "nodoc": 6,
-   "undet": 0
-  }
- },
- "doe_primary_school": {
-  "objects_in": 450,
-  "objects_kept": 238,
-  "objects_removed": 212,
-  "removed_classes": {
-   "Version": 1,
-   "Building": 1,
-   "SimulationControl": 1,
-   "RunPeriod": 1,
-   "SizingPeriod:WeatherFileConditionType": 2,
-   "GlobalGeometryRules": 1,
-   "BuildingSurface:Detailed": 171,
-   "Material:NoMass": 3,
-   "Construction": 4,
-   "Construction:FfactorGroundFloor": 25,
-   "Schedule:Compact": 1,
-   "HVACTemplate:Plant:HotWaterLoop": 1
-  },
-  "fields_kept": 2038,
-  "fields_blanked": 5,
-  "fields_blanked_by_basis": {
-   "nodoc": 5,
-   "undet": 0
-  }
- },
- "doe_quick_service_restaurant": {
-  "objects_in": 68,
-  "objects_kept": 32,
+  "objects_kept": 34,
   "objects_removed": 36,
   "removed_classes": {
    "Version": 1,
@@ -255,22 +12,265 @@
    "GlobalGeometryRules": 1,
    "BuildingSurface:Detailed": 18,
    "FenestrationSurface:Detailed": 3,
-   "Material:NoMass": 2,
-   "Construction": 3,
+   "Construction": 4,
+   "Material:NoMass": 1,
    "Construction:FfactorGroundFloor": 2,
    "Schedule:Compact": 1
   },
-  "fields_kept": 637,
+  "fields_kept": 639,
+  "fields_blanked": 7,
+  "fields_blanked_by_basis": {
+   "nodoc": 7,
+   "undet": 0
+  }
+ },
+ "doe_high_rise_apartment": {
+  "objects_in": 386,
+  "objects_kept": 182,
+  "objects_removed": 204,
+  "removed_classes": {
+   "Version": 1,
+   "Building": 1,
+   "SimulationControl": 1,
+   "RunPeriod": 1,
+   "SizingPeriod:WeatherFileConditionType": 2,
+   "GlobalGeometryRules": 1,
+   "BuildingSurface:Detailed": 138,
+   "FenestrationSurface:Detailed": 42,
+   "Construction": 4,
+   "Material:NoMass": 1,
+   "Construction:FfactorGroundFloor": 9,
+   "Schedule:Compact": 2,
+   "HVACTemplate:Plant:MixedWaterLoop": 1
+  },
+  "fields_kept": 1134,
+  "fields_blanked": 14,
+  "fields_blanked_by_basis": {
+   "nodoc": 14,
+   "undet": 0
+  }
+ },
+ "doe_hospital": {
+  "objects_in": 825,
+  "objects_kept": 362,
+  "objects_removed": 463,
+  "removed_classes": {
+   "Version": 1,
+   "Building": 1,
+   "SimulationControl": 1,
+   "RunPeriod": 1,
+   "SizingPeriod:WeatherFileConditionType": 2,
+   "GlobalGeometryRules": 1,
+   "BuildingSurface:Detailed": 402,
+   "FenestrationSurface:Detailed": 40,
+   "Construction": 4,
+   "Material:NoMass": 1,
+   "Construction:CfactorUndergroundWall": 4,
+   "Schedule:Compact": 1,
+   "HVACTemplate:Plant:ChilledWaterLoop": 1,
+   "HVACTemplate:Plant:Chiller": 1,
+   "HVACTemplate:Plant:Tower": 1,
+   "HVACTemplate:Plant:HotWaterLoop": 1
+  },
+  "fields_kept": 1923,
+  "fields_blanked": 11,
+  "fields_blanked_by_basis": {
+   "nodoc": 11,
+   "undet": 0
+  }
+ },
+ "doe_large_hotel": {
+  "objects_in": 390,
+  "objects_kept": 162,
+  "objects_removed": 228,
+  "removed_classes": {
+   "Version": 1,
+   "Building": 1,
+   "SimulationControl": 1,
+   "RunPeriod": 1,
+   "SizingPeriod:WeatherFileConditionType": 2,
+   "GlobalGeometryRules": 1,
+   "BuildingSurface:Detailed": 177,
+   "FenestrationSurface:Detailed": 30,
+   "Construction": 4,
+   "Material:NoMass": 1,
+   "Construction:CfactorUndergroundWall": 4,
+   "Schedule:Compact": 1,
+   "HVACTemplate:Plant:ChilledWaterLoop": 1,
+   "HVACTemplate:Plant:Chiller": 1,
+   "HVACTemplate:Plant:Tower": 1,
+   "HVACTemplate:Plant:HotWaterLoop": 1
+  },
+  "fields_kept": 1825,
   "fields_blanked": 5,
   "fields_blanked_by_basis": {
    "nodoc": 5,
    "undet": 0
   }
  },
+ "doe_large_office": {
+  "objects_in": 340,
+  "objects_kept": 139,
+  "objects_removed": 201,
+  "removed_classes": {
+   "Version": 1,
+   "Building": 1,
+   "SimulationControl": 1,
+   "RunPeriod": 1,
+   "SizingPeriod:WeatherFileConditionType": 2,
+   "GlobalGeometryRules": 1,
+   "BuildingSurface:Detailed": 151,
+   "FenestrationSurface:Detailed": 24,
+   "Construction": 4,
+   "Material:NoMass": 1,
+   "Construction:CfactorUndergroundWall": 6,
+   "Schedule:Compact": 3,
+   "HVACTemplate:Plant:ChilledWaterLoop": 1,
+   "HVACTemplate:Plant:Chiller": 1,
+   "HVACTemplate:Plant:Tower": 1,
+   "HVACTemplate:Plant:HotWaterLoop": 1,
+   "HVACTemplate:Plant:MixedWaterLoop": 1
+  },
+  "fields_kept": 912,
+  "fields_blanked": 6,
+  "fields_blanked_by_basis": {
+   "nodoc": 6,
+   "undet": 0
+  }
+ },
+ "doe_medium_office": {
+  "objects_in": 227,
+  "objects_kept": 112,
+  "objects_removed": 115,
+  "removed_classes": {
+   "Version": 1,
+   "Building": 1,
+   "SimulationControl": 1,
+   "RunPeriod": 1,
+   "SizingPeriod:WeatherFileConditionType": 2,
+   "GlobalGeometryRules": 1,
+   "BuildingSurface:Detailed": 79,
+   "FenestrationSurface:Detailed": 18,
+   "Construction": 4,
+   "Material:NoMass": 1,
+   "Construction:FfactorGroundFloor": 5,
+   "Schedule:Compact": 1
+  },
+  "fields_kept": 798,
+  "fields_blanked": 15,
+  "fields_blanked_by_basis": {
+   "nodoc": 15,
+   "undet": 0
+  }
+ },
+ "doe_mid_rise_apartment": {
+  "objects_in": 405,
+  "objects_kept": 206,
+  "objects_removed": 199,
+  "removed_classes": {
+   "Version": 1,
+   "Building": 1,
+   "SimulationControl": 1,
+   "RunPeriod": 1,
+   "SizingPeriod:WeatherFileConditionType": 2,
+   "GlobalGeometryRules": 1,
+   "BuildingSurface:Detailed": 138,
+   "FenestrationSurface:Detailed": 39,
+   "Construction": 4,
+   "Material:NoMass": 1,
+   "Construction:FfactorGroundFloor": 9,
+   "Schedule:Compact": 1
+  },
+  "fields_kept": 1142,
+  "fields_blanked": 83,
+  "fields_blanked_by_basis": {
+   "nodoc": 83,
+   "undet": 0
+  }
+ },
+ "doe_outpatient_healthcare": {
+  "objects_in": 2010,
+  "objects_kept": 680,
+  "objects_removed": 1330,
+  "removed_classes": {
+   "Version": 1,
+   "Building": 1,
+   "SimulationControl": 1,
+   "RunPeriod": 1,
+   "SizingPeriod:WeatherFileConditionType": 2,
+   "GlobalGeometryRules": 1,
+   "BuildingSurface:Detailed": 1160,
+   "FenestrationSurface:Detailed": 94,
+   "Construction": 4,
+   "Material:NoMass": 1,
+   "Construction:FfactorGroundFloor": 59,
+   "Schedule:Compact": 1,
+   "HVACTemplate:Plant:ChilledWaterLoop": 1,
+   "HVACTemplate:Plant:Chiller": 1,
+   "HVACTemplate:Plant:Tower": 1,
+   "HVACTemplate:Plant:HotWaterLoop": 1
+  },
+  "fields_kept": 3230,
+  "fields_blanked": 8,
+  "fields_blanked_by_basis": {
+   "nodoc": 8,
+   "undet": 0
+  }
+ },
+ "doe_primary_school": {
+  "objects_in": 450,
+  "objects_kept": 240,
+  "objects_removed": 210,
+  "removed_classes": {
+   "Version": 1,
+   "Building": 1,
+   "SimulationControl": 1,
+   "RunPeriod": 1,
+   "SizingPeriod:WeatherFileConditionType": 2,
+   "GlobalGeometryRules": 1,
+   "BuildingSurface:Detailed": 171,
+   "Construction": 4,
+   "Material:NoMass": 1,
+   "Construction:FfactorGroundFloor": 25,
+   "Schedule:Compact": 1,
+   "HVACTemplate:Plant:HotWaterLoop": 1
+  },
+  "fields_kept": 2040,
+  "fields_blanked": 7,
+  "fields_blanked_by_basis": {
+   "nodoc": 7,
+   "undet": 0
+  }
+ },
+ "doe_quick_service_restaurant": {
+  "objects_in": 68,
+  "objects_kept": 33,
+  "objects_removed": 35,
+  "removed_classes": {
+   "Version": 1,
+   "Building": 1,
+   "SimulationControl": 1,
+   "RunPeriod": 1,
+   "SizingPeriod:WeatherFileConditionType": 2,
+   "GlobalGeometryRules": 1,
+   "BuildingSurface:Detailed": 18,
+   "FenestrationSurface:Detailed": 3,
+   "Construction": 3,
+   "Material:NoMass": 1,
+   "Construction:FfactorGroundFloor": 2,
+   "Schedule:Compact": 1
+  },
+  "fields_kept": 638,
+  "fields_blanked": 6,
+  "fields_blanked_by_basis": {
+   "nodoc": 6,
+   "undet": 0
+  }
+ },
  "doe_secondary_school": {
   "objects_in": 763,
-  "objects_kept": 396,
-  "objects_removed": 367,
+  "objects_kept": 398,
+  "objects_removed": 365,
   "removed_classes": {
    "Version": 1,
    "Building": 1,
@@ -279,8 +279,8 @@
    "SizingPeriod:WeatherFileConditionType": 2,
    "GlobalGeometryRules": 1,
    "BuildingSurface:Detailed": 323,
-   "Material:NoMass": 3,
    "Construction": 4,
+   "Material:NoMass": 1,
    "Construction:FfactorGroundFloor": 25,
    "Schedule:Compact": 1,
    "HVACTemplate:Plant:ChilledWaterLoop": 1,
@@ -288,17 +288,17 @@
    "HVACTemplate:Plant:Tower": 1,
    "HVACTemplate:Plant:HotWaterLoop": 1
   },
-  "fields_kept": 3093,
-  "fields_blanked": 11,
+  "fields_kept": 3095,
+  "fields_blanked": 13,
   "fields_blanked_by_basis": {
-   "nodoc": 11,
+   "nodoc": 13,
    "undet": 0
   }
  },
  "doe_small_hotel": {
   "objects_in": 1042,
-  "objects_kept": 409,
-  "objects_removed": 633,
+  "objects_kept": 411,
+  "objects_removed": 631,
   "removed_classes": {
    "Version": 1,
    "Building": 1,
@@ -308,23 +308,23 @@
    "GlobalGeometryRules": 1,
    "BuildingSurface:Detailed": 485,
    "FenestrationSurface:Detailed": 103,
-   "Material:NoMass": 3,
    "Construction": 4,
+   "Material:NoMass": 1,
    "Construction:FfactorGroundFloor": 19,
    "Schedule:Compact": 2,
    "HVACTemplate:Zone:Unitary": 10
   },
-  "fields_kept": 2427,
-  "fields_blanked": 77,
+  "fields_kept": 2429,
+  "fields_blanked": 79,
   "fields_blanked_by_basis": {
-   "nodoc": 77,
+   "nodoc": 79,
    "undet": 0
   }
  },
  "doe_small_office": {
   "objects_in": 133,
-  "objects_kept": 49,
-  "objects_removed": 84,
+  "objects_kept": 51,
+  "objects_removed": 82,
   "removed_classes": {
    "Version": 1,
    "Building": 1,
@@ -334,22 +334,22 @@
    "GlobalGeometryRules": 1,
    "BuildingSurface:Detailed": 43,
    "FenestrationSurface:Detailed": 21,
-   "Material:NoMass": 3,
    "Construction": 4,
+   "Material:NoMass": 1,
    "Construction:FfactorGroundFloor": 5,
    "Schedule:Compact": 1
   },
-  "fields_kept": 390,
-  "fields_blanked": 13,
+  "fields_kept": 392,
+  "fields_blanked": 15,
   "fields_blanked_by_basis": {
-   "nodoc": 13,
+   "nodoc": 15,
    "undet": 0
   }
  },
  "doe_stand_alone_retail": {
   "objects_in": 108,
-  "objects_kept": 48,
-  "objects_removed": 60,
+  "objects_kept": 50,
+  "objects_removed": 58,
   "removed_classes": {
    "Version": 1,
    "Building": 1,
@@ -359,23 +359,23 @@
    "GlobalGeometryRules": 1,
    "BuildingSurface:Detailed": 36,
    "FenestrationSurface:Detailed": 3,
-   "Material:NoMass": 3,
    "Construction": 4,
+   "Material:NoMass": 1,
    "Construction:FfactorGroundFloor": 5,
    "Schedule:Compact": 1,
    "HVACTemplate:Zone:Unitary": 1
   },
-  "fields_kept": 726,
-  "fields_blanked": 10,
+  "fields_kept": 728,
+  "fields_blanked": 12,
   "fields_blanked_by_basis": {
-   "nodoc": 10,
+   "nodoc": 12,
    "undet": 0
   }
  },
  "doe_strip_mall": {
   "objects_in": 232,
-  "objects_kept": 111,
-  "objects_removed": 121,
+  "objects_kept": 113,
+  "objects_removed": 119,
   "removed_classes": {
    "Version": 1,
    "Building": 1,
@@ -385,15 +385,15 @@
    "GlobalGeometryRules": 1,
    "BuildingSurface:Detailed": 60,
    "FenestrationSurface:Detailed": 36,
-   "Material:NoMass": 3,
    "Construction": 4,
+   "Material:NoMass": 1,
    "Construction:FfactorGroundFloor": 10,
    "Schedule:Compact": 1
   },
-  "fields_kept": 1461,
-  "fields_blanked": 27,
+  "fields_kept": 1463,
+  "fields_blanked": 29,
   "fields_blanked_by_basis": {
-   "nodoc": 27,
+   "nodoc": 29,
    "undet": 0
   }
  },

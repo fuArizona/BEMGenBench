@@ -1334,11 +1334,11 @@
   Material:NoMass,
     ExteriorWallLayer,            !- Name  Source: NREL PDF Table 21, p.37: mass wall U = 0.151 Btu/h-ft2-F; R = 1/U - films (0.1496 m2-K/W: interior 0.1197 + exterior 0.0299, 90.1-2004) = 1.0167 m2-K/W. The xlsx layers (F07 25mm stucco 0.0353 + G01 16mm gypsum board 0.0994 + G01 16mm gypsum board 0.0994 m2-K/W) are separate Materials: the insulation layer has R 1.0167 - 0.2340 = 0.7827 m2-K/W, so U of the whole wall is the PDF value.
     MediumRough,                  !- Roughness  Not in the documents.
-    0.7827;                       !- Thermal Resistance {m2-K/W}
+    0.7827;                       !- Thermal Resistance {m2-K/W}  Source: NREL PDF, see the Name field of this object (the U value of the PDF, R = 1/U - films).
 
   Construction,
     ExteriorWall,                 !- Name
-    F07 25mm stucco,              !- Outside Layer
+    F07 25mm stucco,              !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
     G01 16mm gypsum board,        !- Layer 2
     ExteriorWallLayer,            !- Layer 3
     G01 16mm gypsum board;        !- Layer 4
@@ -1346,20 +1346,20 @@
   Material:NoMass,
     AtticCeilingLayer,            !- Name  Source: NREL PDF Table 19, p.36: roof U, attic and other = 0.034 Btu/h-ft2-F; R = 1/U - films (0.1373 m2-K/W: interior 0.1074 + exterior 0.0299, 90.1-2004) = 5.0424 m2-K/W.
     MediumRough,                  !- Roughness  Not in the documents.
-    5.0424;                       !- Thermal Resistance {m2-K/W}
+    5.0424;                       !- Thermal Resistance {m2-K/W}  Source: NREL PDF, see the Name field of this object (the U value of the PDF, R = 1/U - films).
 
   Construction,
     AtticCeiling,                 !- Name
-    AtticCeilingLayer;            !- Outside Layer
+    AtticCeilingLayer;            !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
   Material:NoMass,
     GenericLayer,                 !- Name  Not in the documents: EnergyPlus needs a construction for the interior walls, the attic roof planes and the soffits; the resistance 0.2 m2-K/W is assumed.
     MediumRough,                  !- Roughness  Not in the documents.
-    0.2;                          !- Thermal Resistance {m2-K/W}, chosen as a round value between the prototype constructions of these surfaces (interior wall 0.159, soffit floor 0.133, attic roof deck 0.213 m2-K/W); no thermal mass
+    0.2;                          !- Thermal Resistance {m2-K/W}, chosen as a round value between the prototype constructions of these surfaces (interior wall 0.159, soffit floor 0.133, attic roof deck 0.213 m2-K/W); no thermal mass  Not in the documents: assumed value, see the Name field of this object.
 
   Construction,
     GenericSurface,               !- Name
-    GenericLayer;                 !- Outside Layer
+    GenericLayer;                 !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
   WindowMaterial:SimpleGlazingSystem,
     Glazing,                      !- Name
@@ -1368,38 +1368,38 @@
 
   Construction,
     Window,                       !- Name
-    Glazing;                      !- Outside Layer
+    Glazing;                      !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
 ! Slab on grade: F-factor method; the PDF (Table 22, p.37) gives no insulation required (NR); F = 1.26363 W/m-K is the 90.1-2004 value of an uninsulated slab. Area and perimeter are computed from the polygons.
   Construction:FfactorGroundFloor,
     Core_ZN_floor_Ffactor,        !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    149.65740000000005,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Core_ZN_floor (149.6574 m2 = 1610.899 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    149.65740000000005,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Core_ZN_floor (149.6574 m2 = 1610.899 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Perimeter_ZN_1_floor_Ffactor, !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    113.45000000000002,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Perimeter_ZN_1_floor (113.45 m2 = 1221.166 ft2 from the vertex coordinates).
-    27.69;                        !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Perimeter_ZN_1_wall_south): 27.69 = 27.69 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    113.45000000000002,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Perimeter_ZN_1_floor (113.45 m2 = 1221.166 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    27.69;                        !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Perimeter_ZN_1_wall_south): 27.69 = 27.69 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Perimeter_ZN_2_floor_Ffactor, !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    67.29999999999995,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Perimeter_ZN_2_floor (67.3 m2 = 724.411 ft2 from the vertex coordinates).
-    18.46;                        !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Perimeter_ZN_2_wall_east): 18.46 = 18.46 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    67.29999999999995,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Perimeter_ZN_2_floor (67.3 m2 = 724.411 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    18.46;                        !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Perimeter_ZN_2_wall_east): 18.46 = 18.46 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Perimeter_ZN_3_floor_Ffactor, !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    113.44999999999999,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Perimeter_ZN_3_floor (113.45 m2 = 1221.166 ft2 from the vertex coordinates).
-    27.69;                        !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Perimeter_ZN_3_wall_north): 27.69 = 27.69 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    113.44999999999999,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Perimeter_ZN_3_floor (113.45 m2 = 1221.166 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    27.69;                        !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Perimeter_ZN_3_wall_north): 27.69 = 27.69 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Perimeter_ZN_4_floor_Ffactor, !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    67.30000000000001,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Perimeter_ZN_4_floor (67.3 m2 = 724.411 ft2 from the vertex coordinates).
-    18.46;                        !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Perimeter_ZN_4_wall_west): 18.46 = 18.46 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    67.30000000000001,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Perimeter_ZN_4_floor (67.3 m2 = 724.411 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    18.46;                        !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (Perimeter_ZN_4_wall_west): 18.46 = 18.46 m. Not in the documents: computed from the surface polygons.
 
 ! Loads (xlsx raw_data): occupancy density m2/person (column M), lighting power density W/m2 (L), plug and process W/m2 (N). The people count of a zone is its floor area divided by the density.
   People,

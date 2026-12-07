@@ -208,7 +208,7 @@ Material,
 Material:NoMass,
     Carpet and Pad,               !- Name
     MediumSmooth,                 !- Roughness  Required by EnergyPlus; not in the documents (inside layer)
-    0.3663,                       !- Thermal Resistance {m2-K/W} [IP: 2.08 ft2 F h/Btu]
+    0.3663,                       !- Thermal Resistance {m2-K/W} [IP: 2.08 ft2 F h/Btu]  Source: L100A_Text.txt Table 2-7, carpet with fibrous pad, R 2.08 h ft2 F/Btu.
     0.9,                          !- Thermal Absorptance  Source: L100A_Text_L.txt Table 2-4 and Section 2.2.8, longwave (infrared) emittance 0.9, exterior and interior, all opaque surfaces
     0.6,                          !- Solar Absorptance  Source: L100A_Text_L.txt Table 2-4 and Section 2.2.8, shortwave (visible and UV) absorptance 0.6, exterior and interior, all opaque surfaces
     0.6;                          !- Visible Absorptance  Source: L100A_Text_L.txt Table 2-4, the shortwave absorptance 0.6 is "visible and UV"

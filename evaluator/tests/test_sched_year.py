@@ -110,10 +110,10 @@ def end_to_end():
         s = r["score"]
         sch = r["schedule_score"]
         if kind == "same":
-            check("mini_room: the Lights Schedule written as Day / Week / Year scores 25 / 25", (s["same"], s["keys"]) == (25, 25), (s, r["differences"]["by_kind"]))
+            check("mini_room: the Lights Schedule written as Day / Week / Year scores 23 / 23", (s["same"], s["keys"]) == (23, 23), (s, r["differences"]["by_kind"]))
             check("mini_room: the schedule is the same (schedule_score)", sch["same"] == sch["schedules"] and sch["unpaired"] == 0, sch)
         else:
-            check("mini_room: the weekday profile moved by one hour loses the key of the load that uses it", s["same"] == 24 and [x["key"] for x in r["differences"]["listed"]] == ["lights/office: schedule"], (s, r["differences"]["listed"]))
+            check("mini_room: the weekday profile moved by one hour loses the key of the load that uses it", s["same"] == 22 and [x["key"] for x in r["differences"]["listed"]] == ["lights/office: schedule"], (s, r["differences"]["listed"]))
 
 
 def format_tests():

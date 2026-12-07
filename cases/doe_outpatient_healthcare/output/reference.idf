@@ -22508,29 +22508,29 @@
   Material:NoMass,
     ExteriorWallLayer,            !- Name  Source: NREL PDF Table 20, p.36: steel frame wall U = 0.084 Btu/h-ft2-F; R = 1/U - films (0.1496 m2-K/W: interior 0.1197 + exterior 0.0299, 90.1-2004) = 1.9469 m2-K/W.
     MediumRough,                  !- Roughness  Not in the documents.
-    1.9469;                       !- Thermal Resistance {m2-K/W}
+    1.9469;                       !- Thermal Resistance {m2-K/W}  Source: NREL PDF, see the Name field of this object (the U value of the PDF, R = 1/U - films).
 
   Construction,
     ExteriorWall,                 !- Name
-    ExteriorWallLayer;            !- Outside Layer
+    ExteriorWallLayer;            !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
   Material:NoMass,
     RoofLayer,                    !- Name  Source: NREL PDF Table 19, p.36: roof U = 0.063 Btu/h-ft2-F; R = 1/U - films (0.1373 m2-K/W: interior 0.1074 + exterior 0.0299, 90.1-2004) = 2.6581 m2-K/W.
     MediumRough,                  !- Roughness  Not in the documents.
-    2.6581;                       !- Thermal Resistance {m2-K/W}
+    2.6581;                       !- Thermal Resistance {m2-K/W}  Source: NREL PDF, see the Name field of this object (the U value of the PDF, R = 1/U - films).
 
   Construction,
     Roof,                         !- Name
-    RoofLayer;                    !- Outside Layer
+    RoofLayer;                    !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
   Material:NoMass,
     GenericLayer,                 !- Name  Not in the documents: EnergyPlus needs a construction for the interior walls, floors and ceilings; the resistance 0.2 m2-K/W is assumed.
     MediumRough,                  !- Roughness  Not in the documents.
-    0.2;                          !- Thermal Resistance {m2-K/W}, round value; no thermal mass
+    0.2;                          !- Thermal Resistance {m2-K/W}, round value; no thermal mass  Not in the documents: assumed value, see the Name field of this object.
 
   Construction,
     GenericSurface,               !- Name
-    GenericLayer;                 !- Outside Layer
+    GenericLayer;                 !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
   WindowMaterial:SimpleGlazingSystem,
     Glazing,                      !- Name
@@ -22539,362 +22539,362 @@
 
   Construction,
     Window,                       !- Name
-    Glazing;                      !- Outside Layer
+    Glazing;                      !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
 ! Slab on grade: F-factor method; the PDF (Table 22, p.37) gives no insulation required (NR); F = 1.26363 W/m-K is the 90.1-2004 value of an uninsulated slab. Area and perimeter are computed from the polygons.
   Construction:FfactorGroundFloor,
     Floor1AnesthesiaSlab_Ffactor, !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    10.033528320000016,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Anesthesia Slab (10.033528 m2 = 108.000 ft2 from the vertex coordinates).
-    2.7432000000000087;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (481E71): 2.7432 = 2.7432 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    10.033528320000016,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Anesthesia Slab (10.033528 m2 = 108.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    2.7432000000000087;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (481E71): 2.7432 = 2.7432 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1BioHazSlab_Ffactor,     !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    5.202570240000114,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Bio Haz Slab (5.20257 m2 = 56.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    5.202570240000114,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Bio Haz Slab (5.20257 m2 = 56.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1CafeSlab_Ffactor,       !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    39.0192768,                   !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Cafe Slab (39.019277 m2 = 420.000 ft2 from the vertex coordinates).
-    6.096;                        !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (5F762C): 6.096 = 6.096 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    39.0192768,                   !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Cafe Slab (39.019277 m2 = 420.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    6.096;                        !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (5F762C): 6.096 = 6.096 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1CleanSlab_Ffactor,      !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    11.705783039999915,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Clean Slab (11.705783 m2 = 126.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    11.705783039999915,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Clean Slab (11.705783 m2 = 126.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1CleanWorkSlab_Ffactor,  !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    15.32900159999997,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Clean Work Slab (15.329002 m2 = 165.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    15.32900159999997,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Clean Work Slab (15.329002 m2 = 165.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1DictationSlab_Ffactor,  !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    11.705783039999915,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Dictation Slab (11.705783 m2 = 126.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    11.705783039999915,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Dictation Slab (11.705783 m2 = 126.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1DressingRoomSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    4.180636800000002,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Dressing Room Slab (4.180637 m2 = 45.000 ft2 from the vertex coordinates).
-    2.7432;                       !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (84FB73): 2.7432 = 2.7432 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    4.180636800000002,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Dressing Room Slab (4.180637 m2 = 45.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    2.7432;                       !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (84FB73): 2.7432 = 2.7432 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1ElectricalRoomSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    9.104497920000085,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Electrical Room Slab (9.104498 m2 = 98.000 ft2 from the vertex coordinates).
-    2.1336000000000013;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (7F5C82): 2.1336 = 2.1336 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    9.104497920000085,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Electrical Room Slab (9.104498 m2 = 98.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    2.1336000000000013;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (7F5C82): 2.1336 = 2.1336 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1ElevatorPumpRoomSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    8.45417664,                   !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Elevator Pump Room Slab (8.454177 m2 = 91.000 ft2 from the vertex coordinates).
-    6.096000000000005;            !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (C732B0, E02487): 3.9624 + 2.1336 = 6.096 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    8.45417664,                   !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Elevator Pump Room Slab (8.454177 m2 = 91.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    6.096000000000005;            !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (C732B0, E02487): 3.9624 + 2.1336 = 6.096 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1HumidSlab_Ffactor,      !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    5.016764160000093,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Humid Slab (5.016764 m2 = 54.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    5.016764160000093,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Humid Slab (5.016764 m2 = 54.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1ITHallSlab_Ffactor,     !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    13.00642559999983,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 IT Hall Slab (13.006426 m2 = 140.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    13.00642559999983,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 IT Hall Slab (13.006426 m2 = 140.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1ITRoomSlab_Ffactor,     !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    10.40514048,                  !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 IT Room Slab (10.40514 m2 = 112.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    10.40514048,                  !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 IT Room Slab (10.40514 m2 = 112.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1LobbySlab_Ffactor,      !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    57.78569088000006,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Lobby Slab (57.785691 m2 = 622.000 ft2 from the vertex coordinates).
-    6.7056000000000004;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (FE5A3C): 6.7056 = 6.7056 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    57.78569088000006,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Lobby Slab (57.785691 m2 = 622.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    6.7056000000000004;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (FE5A3C): 6.7056 = 6.7056 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1LobbyHallSlab_Ffactor,  !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    22.296729599999992,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Lobby Hall Slab (22.29673 m2 = 240.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    22.296729599999992,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Lobby Hall Slab (22.29673 m2 = 240.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1LobbyToiletSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    5.016764159999994,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Lobby Toilet Slab (5.016764 m2 = 54.000 ft2 from the vertex coordinates).
-    1.8288000000000046;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (9D87EC): 1.8288 = 1.8288 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    5.016764159999994,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Lobby Toilet Slab (5.016764 m2 = 54.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    1.8288000000000046;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (9D87EC): 1.8288 = 1.8288 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1LockerRoomSlab_Ffactor, !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    61.316006400000106,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Locker Room Slab (61.316006 m2 = 660.000 ft2 from the vertex coordinates).
-    6.7056000000000004;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (F629C1): 6.7056 = 6.7056 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    61.316006400000106,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Locker Room Slab (61.316006 m2 = 660.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    6.7056000000000004;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (F629C1): 6.7056 = 6.7056 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1LockerRoomHallSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    46.07990784000003,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Locker Room Hall Slab (46.079908 m2 = 496.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    46.07990784000003,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Locker Room Hall Slab (46.079908 m2 = 496.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1LoungeSlab_Ffactor,     !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    33.445094400000016,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Lounge Slab (33.445094 m2 = 360.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    33.445094400000016,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Lounge Slab (33.445094 m2 = 360.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1MedGasSlab_Ffactor,     !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    5.202570240000114,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Med Gas Slab (5.20257 m2 = 56.000 ft2 from the vertex coordinates).
-    4.57200000000001;             !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (E85BB5, 577FC1): 2.4384 + 2.1336 = 4.572 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    5.202570240000114,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Med Gas Slab (5.20257 m2 = 56.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    4.57200000000001;             !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (E85BB5, 577FC1): 2.4384 + 2.1336 = 4.572 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1MRIControlRoomSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    15.60771072,                  !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 MRI Control Room Slab (15.607711 m2 = 168.000 ft2 from the vertex coordinates).
-    1.524000000000001;            !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (C114C1): 1.524 = 1.524 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    15.60771072,                  !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 MRI Control Room Slab (15.607711 m2 = 168.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    1.524000000000001;            !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (C114C1): 1.524 = 1.524 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1MRIHallSlab_Ffactor,    !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    13.6567468799999,             !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 MRI Hall Slab (13.656747 m2 = 147.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    13.6567468799999,             !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 MRI Hall Slab (13.656747 m2 = 147.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1MRIRoomSlab_Ffactor,    !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    40.877337599999976,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 MRI Room Slab (40.877338 m2 = 440.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    40.877337599999976,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 MRI Room Slab (40.877338 m2 = 440.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1MRIToiletSlab_Ffactor,  !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    5.01676415999998,             !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 MRI Toilet Slab (5.016764 m2 = 54.000 ft2 from the vertex coordinates).
-    1.8287999999999993;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (ADB8D0): 1.8288 = 1.8288 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    5.01676415999998,             !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 MRI Toilet Slab (5.016764 m2 = 54.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    1.8287999999999993;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (ADB8D0): 1.8288 = 1.8288 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1NourishmentSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    16.90835328000003,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Nourishment Slab (16.908353 m2 = 182.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    16.90835328000003,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Nourishment Slab (16.908353 m2 = 182.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1NurseHallSlab_Ffactor,  !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    46.079907839999976,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Nurse Hall Slab (46.079908 m2 = 496.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    46.079907839999976,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Nurse Hall Slab (46.079908 m2 = 496.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1NurseJanitorSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    5.01676415999998,             !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Nurse Janitor Slab (5.016764 m2 = 54.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    5.01676415999998,             !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Nurse Janitor Slab (5.016764 m2 = 54.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1NurseStationSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    24.24769343999992,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Nurse Station Slab (24.247693 m2 = 261.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    24.24769343999992,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Nurse Station Slab (24.247693 m2 = 261.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1NurseToiletSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    5.016764159999866,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Nurse Toilet Slab (5.016764 m2 = 54.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    5.016764159999866,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Nurse Toilet Slab (5.016764 m2 = 54.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1OfficeSlab_Ffactor,     !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    44.872168320000014,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Office Slab (44.872168 m2 = 483.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    44.872168320000014,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Office Slab (44.872168 m2 = 483.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1OperatingRoom1Slab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    42.73539840000001,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Operating Room 1 Slab (42.735398 m2 = 460.000 ft2 from the vertex coordinates).
-    13.106400000000004;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (879583, E326E4): 6.096 + 7.0104 = 13.1064 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    42.73539840000001,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Operating Room 1 Slab (42.735398 m2 = 460.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    13.106400000000004;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (879583, E326E4): 6.096 + 7.0104 = 13.1064 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1OperatingRoom2Slab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    44.5934592000001,             !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Operating Room 2 Slab (44.593459 m2 = 480.000 ft2 from the vertex coordinates).
-    7.315200000000001;            !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (1D96D7): 7.3152 = 7.3152 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    44.5934592000001,             !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Operating Room 2 Slab (44.593459 m2 = 480.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    7.315200000000001;            !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (1D96D7): 7.3152 = 7.3152 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1OperatingRoom3Slab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    44.221847040000284,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Operating Room 3 Slab (44.221847 m2 = 476.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    44.221847040000284,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Operating Room 3 Slab (44.221847 m2 = 476.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1PACUSlab_Ffactor,       !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    10.033528320000016,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 PACU Slab (10.033528 m2 = 108.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    10.033528320000016,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 PACU Slab (10.033528 m2 = 108.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1Pre-OpHallSlab_Ffactor, !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    49.052805120000016,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Pre-Op Hall Slab (49.052805 m2 = 528.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    49.052805120000016,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Pre-Op Hall Slab (49.052805 m2 = 528.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1Pre-OpRoom1Slab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    17.558674559999986,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Pre-Op Room 1 Slab (17.558675 m2 = 189.000 ft2 from the vertex coordinates).
-    1.2191999999999998;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (84418A): 1.2192 = 1.2192 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    17.558674559999986,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Pre-Op Room 1 Slab (17.558675 m2 = 189.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    1.2191999999999998;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (84418A): 1.2192 = 1.2192 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1Pre-OpRoom2Slab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    31.40122752000002,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Pre-Op Room 2 Slab (31.401228 m2 = 338.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    31.40122752000002,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Pre-Op Room 2 Slab (31.401228 m2 = 338.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1Pre-OpToiletSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    5.0167641600000366,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Pre-Op Toilet Slab (5.016764 m2 = 54.000 ft2 from the vertex coordinates).
-    1.8288000000000006;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (1535AC): 1.8288 = 1.8288 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    5.0167641600000366,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Pre-Op Toilet Slab (5.016764 m2 = 54.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    1.8288000000000006;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (1535AC): 1.8288 = 1.8288 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1ProcedureRoomSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    26.477366399999937,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Procedure Room Slab (26.477366 m2 = 285.000 ft2 from the vertex coordinates).
-    5.7912;                       !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (6D2616): 5.7912 = 5.7912 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    26.477366399999937,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Procedure Room Slab (26.477366 m2 = 285.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    5.7912;                       !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (6D2616): 5.7912 = 5.7912 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1ReceptionSlab_Ffactor,  !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    47.28764735999994,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Reception Slab (47.287647 m2 = 509.000 ft2 from the vertex coordinates).
-    3.9624000000000006;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (A5A6A3): 3.9624 = 3.9624 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    47.28764735999994,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Reception Slab (47.287647 m2 = 509.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    3.9624000000000006;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (A5A6A3): 3.9624 = 3.9624 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1ReceptionHallSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    11.891589119999935,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Reception Hall Slab (11.891589 m2 = 128.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    11.891589119999935,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Reception Hall Slab (11.891589 m2 = 128.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1RecoveryRoomSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    50.167641599999996,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Recovery Room Slab (50.167642 m2 = 540.000 ft2 from the vertex coordinates).
-    13.716000000000001;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (28B002): 13.716 = 13.716 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    50.167641599999996,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Recovery Room Slab (50.167642 m2 = 540.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    13.716000000000001;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (28B002): 13.716 = 13.716 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1SchedulingSlab_Ffactor, !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    11.055461759999957,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Scheduling Slab (11.055462 m2 = 119.000 ft2 from the vertex coordinates).
-    2.1335999999999995;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (EA6DC8): 2.1336 = 2.1336 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    11.055461759999957,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Scheduling Slab (11.055462 m2 = 119.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    2.1335999999999995;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (EA6DC8): 2.1336 = 2.1336 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1ScrubSlab_Ffactor,      !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    7.803855360000057,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Scrub Slab (7.803855 m2 = 84.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    7.803855360000057,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Scrub Slab (7.803855 m2 = 84.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1SoilSlab_Ffactor,       !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    11.705783040000142,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Soil Slab (11.705783 m2 = 126.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    11.705783040000142,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Soil Slab (11.705783 m2 = 126.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1SoilHoldSlab_Ffactor,   !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    5.202570240000114,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Soil Hold Slab (5.20257 m2 = 56.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    5.202570240000114,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Soil Hold Slab (5.20257 m2 = 56.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1SoilWorkSlab_Ffactor,   !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    16.722547200000008,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Soil Work Slab (16.722547 m2 = 180.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    16.722547200000008,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Soil Work Slab (16.722547 m2 = 180.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1StepDownSlab_Ffactor,   !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    27.870912000000004,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Step Down Slab (27.870912 m2 = 300.000 ft2 from the vertex coordinates).
-    11.277600000000001;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (B40F89, 997723): 3.6576 + 7.62 = 11.2776 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    27.870912000000004,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Step Down Slab (27.870912 m2 = 300.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    11.277600000000001;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (B40F89, 997723): 3.6576 + 7.62 = 11.2776 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1SterileHallSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    57.228272640000114,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Sterile Hall Slab (57.228273 m2 = 616.000 ft2 from the vertex coordinates).
-    2.4384000000000086;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (CEC7BD): 2.4384 = 2.4384 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    57.228272640000114,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Sterile Hall Slab (57.228273 m2 = 616.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    2.4384000000000086;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (CEC7BD): 2.4384 = 2.4384 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1NurseStorageSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    36.78960383999993,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Nurse Storage Slab (36.789604 m2 = 396.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    36.78960383999993,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Nurse Storage Slab (36.789604 m2 = 396.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1StorageSlab_Ffactor,    !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    85.47079680000024,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Storage Slab (85.470797 m2 = 920.000 ft2 from the vertex coordinates).
-    19.202400000000008;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (8E5BB9, 859BC1): 7.0104 + 12.192 = 19.2024 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    85.47079680000024,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Storage Slab (85.470797 m2 = 920.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    19.202400000000008;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (8E5BB9, 859BC1): 7.0104 + 12.192 = 19.2024 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1Sub-SterileSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    18.208995840000057,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Sub-Sterile Slab (18.208996 m2 = 196.000 ft2 from the vertex coordinates).
-    4.2672;                       !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (61E610): 4.2672 = 4.2672 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    18.208995840000057,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Sub-Sterile Slab (18.208996 m2 = 196.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    4.2672;                       !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (61E610): 4.2672 = 4.2672 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1UtilityHallSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    23.78317823999987,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Utility Hall Slab (23.783178 m2 = 256.000 ft2 from the vertex coordinates).
-    4.876799999999999;            !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (529072): 4.8768 = 4.8768 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    23.78317823999987,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Utility Hall Slab (23.783178 m2 = 256.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    4.876799999999999;            !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (529072): 4.8768 = 4.8768 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1UtilityJanitorSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    3.901927680000199,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Utility Janitor Slab (3.901928 m2 = 42.000 ft2 from the vertex coordinates).
-    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    3.901927680000199,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Utility Janitor Slab (3.901928 m2 = 42.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    0;                            !- PerimeterExposed {m}  Derived from: the zone has no exterior wall, so no floor edge is exposed: 0 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1UtilityRoomSlab_Ffactor,!- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    33.445094400000016,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Utility Room Slab (33.445094 m2 = 360.000 ft2 from the vertex coordinates).
-    5.4864;                       !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (D95F04): 5.4864 = 5.4864 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    33.445094400000016,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Utility Room Slab (33.445094 m2 = 360.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    5.4864;                       !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (D95F04): 5.4864 = 5.4864 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Floor1VestibuleSlab_Ffactor,  !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    6.689018879999992,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Vestibule Slab (6.689019 m2 = 72.000 ft2 from the vertex coordinates).
-    2.4384000000000015;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (3330D8): 2.4384 = 2.4384 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    6.689018879999992,            !- Area {m2}  Derived from: the area of the floor polygon of the surface Floor 1 Vestibule Slab (6.689019 m2 = 72.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    2.4384000000000015;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 1 exterior wall that stand on the floor of the zone (3330D8): 2.4384 = 2.4384 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     NEStairSlab_Ffactor,          !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    15.607710719999886,           !- Area {m2}  Derived from: the area of the floor polygon of the surface NE Stair Slab (15.607711 m2 = 168.000 ft2 from the vertex coordinates).
-    10.668;                       !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 3 exterior walls that stand on the floor of the zone (DFC6F0, 88E360, E7B55F): 2.1336 + 7.3152 + 1.2192 = 10.668 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    15.607710719999886,           !- Area {m2}  Derived from: the area of the floor polygon of the surface NE Stair Slab (15.607711 m2 = 168.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    10.668;                       !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 3 exterior walls that stand on the floor of the zone (DFC6F0, 88E360, E7B55F): 2.1336 + 7.3152 + 1.2192 = 10.668 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     NWElevatorSlab_Ffactor,       !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    13.0064256,                   !- Area {m2}  Derived from: the area of the floor polygon of the surface NW Elevator Slab (13.006426 m2 = 140.000 ft2 from the vertex coordinates).
-    8.2296;                       !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (FB3814, FCD12D): 2.1336 + 6.096 = 8.2296 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    13.0064256,                   !- Area {m2}  Derived from: the area of the floor polygon of the surface NW Elevator Slab (13.006426 m2 = 140.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    8.2296;                       !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (FB3814, FCD12D): 2.1336 + 6.096 = 8.2296 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     NWStairSlab_Ffactor,          !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    17.837383680000016,           !- Area {m2}  Derived from: the area of the floor polygon of the surface NW Stair Slab (17.837384 m2 = 192.000 ft2 from the vertex coordinates).
-    12.192000000000002;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 3 exterior walls that stand on the floor of the zone (5507DC, 2E2D0C, AF0124): 2.4384 + 7.3152 + 2.4384 = 12.192 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    17.837383680000016,           !- Area {m2}  Derived from: the area of the floor polygon of the surface NW Stair Slab (17.837384 m2 = 192.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    12.192000000000002;           !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 3 exterior walls that stand on the floor of the zone (5507DC, 2E2D0C, AF0124): 2.4384 + 7.3152 + 2.4384 = 12.192 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     SWStairSlab_Ffactor,          !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    8.918691839999994,            !- Area {m2}  Derived from: the area of the floor polygon of the surface SW Stair Slab (8.918692 m2 = 96.000 ft2 from the vertex coordinates).
-    6.096;                        !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (850EA7, 270BCE): 3.6576 + 2.4384 = 6.096 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    8.918691839999994,            !- Area {m2}  Derived from: the area of the floor polygon of the surface SW Stair Slab (8.918692 m2 = 96.000 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    6.096;                        !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 2 exterior walls that stand on the floor of the zone (850EA7, 270BCE): 3.6576 + 2.4384 = 6.096 m. Not in the documents: computed from the surface polygons.
 
 ! Loads (xlsx raw_data): occupancy density m2/person (column M), lighting power density W/m2 (L), plug and process W/m2 (N), gas power W (O). The schedule of each zone is the one of its space type in the xlsx sheet Schedule Summary; where the xlsx gives no schedule for a load, the schedule AlwaysOn (the prototype schedule is constant 1) or AlwaysOff is written, because EnergyPlus needs one.
   People,

@@ -769,29 +769,29 @@
   Material:NoMass,
     ExteriorWallLayer,            !- Name  Source: NREL PDF Table 20, p.36: steel frame wall U = 0.084 Btu/h-ft2-F; R = 1/U - films (0.1496 m2-K/W: interior 0.1197 + exterior 0.0299, 90.1-2004) = 1.9469 m2-K/W.
     MediumRough,                  !- Roughness  Not in the documents.
-    1.9469;                       !- Thermal Resistance {m2-K/W}
+    1.9469;                       !- Thermal Resistance {m2-K/W}  Source: NREL PDF, see the Name field of this object (the U value of the PDF, R = 1/U - films).
 
   Construction,
     ExteriorWall,                 !- Name
-    ExteriorWallLayer;            !- Outside Layer
+    ExteriorWallLayer;            !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
   Material:NoMass,
     RoofCeilingLayer,             !- Name  Source: NREL PDF Table 19, p.36: roof U, attic and other = 0.034 Btu/h-ft2-F; R = 1/U - films (0.1373 m2-K/W: interior 0.1074 + exterior 0.0299, 90.1-2004) = 5.0424 m2-K/W.
     MediumRough,                  !- Roughness  Not in the documents.
-    5.0424;                       !- Thermal Resistance {m2-K/W}
+    5.0424;                       !- Thermal Resistance {m2-K/W}  Source: NREL PDF, see the Name field of this object (the U value of the PDF, R = 1/U - films).
 
   Construction,
     RoofCeiling,                  !- Name
-    RoofCeilingLayer;             !- Outside Layer
+    RoofCeilingLayer;             !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
   Material:NoMass,
     GenericLayer,                 !- Name  Not in the documents: EnergyPlus needs a construction for the interior wall and the attic roof planes; the resistance 0.2 m2-K/W is assumed.
     MediumRough,                  !- Roughness  Not in the documents.
-    0.2;                          !- Thermal Resistance {m2-K/W}, round value; no thermal mass
+    0.2;                          !- Thermal Resistance {m2-K/W}, round value; no thermal mass  Not in the documents: assumed value, see the Name field of this object.
 
   Construction,
     GenericSurface,               !- Name
-    GenericLayer;                 !- Outside Layer
+    GenericLayer;                 !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
   WindowMaterial:SimpleGlazingSystem,
     Glazing,                      !- Name
@@ -800,20 +800,20 @@
 
   Construction,
     Window,                       !- Name
-    Glazing;                      !- Outside Layer
+    Glazing;                      !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
 ! Slab on grade: F-factor method; the PDF (Table 22, p.37) gives no insulation required (NR); F = 1.26363 W/m-K is the 90.1-2004 value of an uninsulated slab. Area and perimeter are computed from the polygons.
   Construction:FfactorGroundFloor,
     Dining_Floor_Ffactor,         !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    371.74807149,                 !- Area {m2}  Derived from: the area of the floor polygon of the surface Dining_Floor (371.748071 m2 = 4001.463 ft2 from the vertex coordinates).
-    55.4941;                      !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 3 exterior walls that stand on the floor of the zone (Dining_Wall_East, Dining_Wall_South, Dining_Wall_West): 16.4427 + 22.6087 + 16.4427 = 55.4941 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    371.74807149,                 !- Area {m2}  Derived from: the area of the floor polygon of the surface Dining_Floor (371.748071 m2 = 4001.463 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    55.4941;                      !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 3 exterior walls that stand on the floor of the zone (Dining_Wall_East, Dining_Wall_South, Dining_Wall_West): 16.4427 + 22.6087 + 16.4427 = 55.4941 m. Not in the documents: computed from the surface polygons.
 
   Construction:FfactorGroundFloor,
     Kitchen_Floor_Ffactor,        !- Name
-    1.26363,                      !- F-Factor {W/m-K}
-    139.40524419999997,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Kitchen_Floor (139.405244 m2 = 1500.546 ft2 from the vertex coordinates).
-    34.9407;                      !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 3 exterior walls that stand on the floor of the zone (Kitchen_Wall_North, Kitchen_Wall_East, Kitchen_Wall_West): 22.6087 + 6.166 + 6.166 = 34.9407 m.
+    1.26363,                      !- F-Factor {W/m-K}  Not in the documents: the 90.1-2004 value of an uninsulated slab (the PDF Table 22 gives NR, no insulation required).
+    139.40524419999997,           !- Area {m2}  Derived from: the area of the floor polygon of the surface Kitchen_Floor (139.405244 m2 = 1500.546 ft2 from the vertex coordinates). Not in the documents: computed from the surface polygons.
+    34.9407;                      !- PerimeterExposed {m}  Derived from: the sum of the bottom edges of the 3 exterior walls that stand on the floor of the zone (Kitchen_Wall_North, Kitchen_Wall_East, Kitchen_Wall_West): 22.6087 + 6.166 + 6.166 = 34.9407 m. Not in the documents: computed from the surface polygons.
 
 ! Loads (xlsx raw_data): occupancy density m2/person (column M), lighting power density W/m2 (L), plug and process W/m2 (N), gas power W (O). The people count of a zone is its floor area divided by the density.
   People,

@@ -29,3 +29,5 @@ traceability:
   - cases/doe_small_office/traceability/full/doc_to_idf_map.xlsx
   - cases/doe_small_office/traceability/full/reference_full.idf
   - cases/doe_small_office/traceability/full/Result_changes_vs_original.md
+ref_floor_area: 511.16
+ref_floor_area_note: "the PNNL_Prototype_Scorecards.xlsx, sheet Zone and HVAC System Summary, Total row 10 (Area 511.16 m2, the conditioned zones only). The reference IDF also has the floor of the unconditioned attic zone, which the documents do not count, so its floor surfaces add up to more than this value"

@@ -200,27 +200,27 @@ WindowMaterial:SimpleGlazingSystem,
 ! Kept: layer list of the assembly of the same name (one layer: the xlsx gives the assembly R-value only).
 Construction,
     Exterior Wall,           !- Name
-    Wall Layer;              !- Outside Layer
+    Wall Layer;              !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 ! Kept: layer list of the assembly of the same name (one layer: the xlsx gives the assembly R-value only).
 Construction,
     Roof,                    !- Name
-    Roof Layer;              !- Outside Layer
+    Roof Layer;              !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 ! Kept: layer list of the assembly of the same name (one layer: the xlsx gives the assembly R-value only).
 Construction,
     Foundation Wall,         !- Name
-    Foundation Wall Layer;   !- Outside Layer
+    Foundation Wall Layer;   !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 ! Kept: layer list of the assembly of the same name (one layer: the xlsx gives the assembly R-value only).
 Construction,
     Slab,                    !- Name
-    Slab Layer;              !- Outside Layer
+    Slab Layer;              !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 ! Kept: layer list of the assembly of the same name (one layer: the xlsx gives the assembly R-value only).
 Construction,
     Door,                    !- Name
-    Door Layer;              !- Outside Layer
+    Door Layer;              !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 ! Kept: layer list of the assembly of the same name (one layer: the xlsx gives the assembly R-value only).
 Construction,
     Window,                  !- Name
-    Window Glazing;          !- Outside Layer
+    Window Glazing;          !- Outside Layer  Not in the documents: this names the layer; the U or R value of the layer is the documented value.
 
 ! ===========  ZONE AND SURFACES  ===========
 ! Source for Zone "Conditioned Zone": xlsx Sheet1 C32 Net Floor Area = 386 m2 (4165 ft2), C63 Floor-to-Floor Height = 2.7 m (9 ft), C139 / C157 / C175 Zone Count = 1, C36 / C37 Heated and Cooled Floor Area = all. One thermal zone for the whole house (the xlsx gives no zoning). Volume is not in the xlsx: left blank, EnergyPlus calculates it from the geometry.
