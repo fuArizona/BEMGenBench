@@ -1,0 +1,6 @@
+{
+  "db_path": "rag_db",
+  "collection": "local_knowledge_base",
+  "python": "python",
+  "script": "python/rag_query.py"
+}

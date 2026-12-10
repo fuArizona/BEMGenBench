@@ -1,0 +1,5 @@
+{
+  "examples_dir": "EDIT: full path of the ExampleFiles folder of your EnergyPlus installation",
+  "python": "python",
+  "script": "python/examples_query.py"
+}
