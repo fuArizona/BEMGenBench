@@ -1,0 +1,9 @@
+# Packages of the scripts in tools/ that call a model through an API or read the documents (run_api_llm.py, run_api_agent.py, run_claude_code.py).
+# The lowest versions are the ones the scripts were run with (2026-12); a newer version will probably work but was not tried.
+# Install:  pip install -r requirements-tools.txt
+anthropic>=0.104.1     # Claude models (key from the environment variable ANTHROPIC_API_KEY)
+openai>=1.75.0         # OpenAI models only (key from OPENAI_API_KEY)
+tiktoken>=0.7.0        # counting the tokens of a prompt (run_api_llm.py)
+requests>=2.34         # Ollama and OpenAI-compatible servers
+openpyxl>=3.1.5        # reading the spreadsheets of the cases
+pypdf>=5.1.0           # reading the PDF reports of the cases
