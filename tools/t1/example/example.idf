@@ -1,0 +1,278 @@
+  Version,
+    23.1;                         !- Version Identifier
+
+  Building,
+    Studio Annex,                 !- Name
+    0,                            !- North Axis
+    City;                         !- Terrain
+
+  SimulationControl,
+    No,                           !- Do Zone Sizing Calculation
+    No,                           !- Do System Sizing Calculation
+    No,                           !- Do Plant Sizing Calculation
+    No,                           !- Run Simulation for Sizing Periods
+    Yes;                          !- Run Simulation for Weather File Run Periods
+
+  Timestep,
+    4;                            !- Number of Timesteps per Hour
+
+  Site:Location,
+    Sample Town,                  !- Name
+    44.80,                        !- Latitude
+    -68.77,                       !- Longitude
+    -5,                           !- Time Zone
+    46;                           !- Elevation
+
+  RunPeriod,
+    Annual,                       !- Name
+    1,                            !- Begin Month
+    1,                            !- Begin Day of Month
+    2022,                         !- Begin Year
+    12,                           !- End Month
+    31,                           !- End Day of Month
+    2022;                         !- End Year
+
+  GlobalGeometryRules,
+    UpperLeftCorner,              !- Starting Vertex Position
+    Counterclockwise,             !- Vertex Entry Direction
+    Relative;                     !- Coordinate System
+
+  ScheduleTypeLimits,
+    Fraction,                     !- Name
+    0,                            !- Lower Limit Value
+    1,                            !- Upper Limit Value
+    Continuous;                   !- Numeric Type
+
+  ScheduleTypeLimits,
+    Any Number;                   !- Name
+
+  Schedule:Compact,
+    Lights Schedule,              !- Name
+    Fraction,                     !- Schedule Type Limits Name
+    Through: 12/31,               !- Field 1
+    For: Weekdays,                !- Field 2
+    Until: 07:00,                 !- Field 3
+    0,                            !- Field 4
+    Until: 19:00,                 !- Field 5
+    1,                            !- Field 6
+    Until: 24:00,                 !- Field 7
+    0,                            !- Field 8
+    For: AllOtherDays,            !- Field 9
+    Until: 24:00,                 !- Field 10
+    0;                            !- Field 11
+
+  Schedule:Constant,
+    Equipment Schedule,           !- Name
+    Fraction,                     !- Schedule Type Limits Name
+    1;                            !- Hourly Value
+
+  Schedule:Constant,
+    Heating Setpoint Schedule,    !- Name
+    Any Number,                   !- Schedule Type Limits Name
+    20;                           !- Hourly Value
+
+  Schedule:Constant,
+    Cooling Setpoint Schedule,    !- Name
+    Any Number,                   !- Schedule Type Limits Name
+    26;                           !- Hourly Value
+
+  Schedule:Constant,
+    Thermostat Control Type,      !- Name
+    Any Number,                   !- Schedule Type Limits Name
+    4;                            !- Hourly Value
+
+  Material,
+    Hollow Block 120mm,           !- Name
+    MediumRough,                  !- Roughness
+    0.12,                         !- Thickness
+    0.53,                         !- Conductivity
+    1380,                         !- Density
+    880;                          !- Specific Heat
+
+  Construction,
+    Envelope Construction,        !- Name
+    Hollow Block 120mm;           !- Outside Layer
+
+  Zone,
+    Studio,                       !- Name
+    0,                            !- Direction of Relative North
+    0,                            !- X Origin
+    0,                            !- Y Origin
+    0,                            !- Z Origin
+    1,                            !- Type
+    1,                            !- Multiplier
+    2.6;                          !- Ceiling Height
+
+  BuildingSurface:Detailed,
+    Floor,                        !- Name
+    Floor,                        !- Surface Type
+    Envelope Construction,        !- Construction Name
+    Studio,                       !- Zone Name
+    ,                             !- Space Name
+    Ground,                       !- Outside Boundary Condition
+    ,                             !- Outside Boundary Condition Object
+    NoSun,                        !- Sun Exposure
+    NoWind,                       !- Wind Exposure
+    AutoCalculate,                !- View Factor to Ground
+    4,                            !- Number of Vertices
+    0, 0, 0,                      !- Vertex 1
+    0, 6, 0,                      !- Vertex 2
+    8, 6, 0,                      !- Vertex 3
+    8, 0, 0;                      !- Vertex 4
+
+  BuildingSurface:Detailed,
+    Roof,                         !- Name
+    Roof,                         !- Surface Type
+    Envelope Construction,        !- Construction Name
+    Studio,                       !- Zone Name
+    ,                             !- Space Name
+    Outdoors,                     !- Outside Boundary Condition
+    ,                             !- Outside Boundary Condition Object
+    SunExposed,                   !- Sun Exposure
+    WindExposed,                  !- Wind Exposure
+    AutoCalculate,                !- View Factor to Ground
+    4,                            !- Number of Vertices
+    0, 0, 2.6,                    !- Vertex 1
+    8, 0, 2.6,                    !- Vertex 2
+    8, 6, 2.6,                    !- Vertex 3
+    0, 6, 2.6;                    !- Vertex 4
+
+  BuildingSurface:Detailed,
+    South Wall,                   !- Name
+    Wall,                         !- Surface Type
+    Envelope Construction,        !- Construction Name
+    Studio,                       !- Zone Name
+    ,                             !- Space Name
+    Outdoors,                     !- Outside Boundary Condition
+    ,                             !- Outside Boundary Condition Object
+    SunExposed,                   !- Sun Exposure
+    WindExposed,                  !- Wind Exposure
+    AutoCalculate,                !- View Factor to Ground
+    4,                            !- Number of Vertices
+    0, 0, 2.6,                    !- Vertex 1
+    0, 0, 0,                      !- Vertex 2
+    8, 0, 0,                      !- Vertex 3
+    8, 0, 2.6;                    !- Vertex 4
+
+  BuildingSurface:Detailed,
+    East Wall,                    !- Name
+    Wall,                         !- Surface Type
+    Envelope Construction,        !- Construction Name
+    Studio,                       !- Zone Name
+    ,                             !- Space Name
+    Outdoors,                     !- Outside Boundary Condition
+    ,                             !- Outside Boundary Condition Object
+    SunExposed,                   !- Sun Exposure
+    WindExposed,                  !- Wind Exposure
+    AutoCalculate,                !- View Factor to Ground
+    4,                            !- Number of Vertices
+    8, 0, 2.6,                    !- Vertex 1
+    8, 0, 0,                      !- Vertex 2
+    8, 6, 0,                      !- Vertex 3
+    8, 6, 2.6;                    !- Vertex 4
+
+  BuildingSurface:Detailed,
+    North Wall,                   !- Name
+    Wall,                         !- Surface Type
+    Envelope Construction,        !- Construction Name
+    Studio,                       !- Zone Name
+    ,                             !- Space Name
+    Outdoors,                     !- Outside Boundary Condition
+    ,                             !- Outside Boundary Condition Object
+    SunExposed,                   !- Sun Exposure
+    WindExposed,                  !- Wind Exposure
+    AutoCalculate,                !- View Factor to Ground
+    4,                            !- Number of Vertices
+    8, 6, 2.6,                    !- Vertex 1
+    8, 6, 0,                      !- Vertex 2
+    0, 6, 0,                      !- Vertex 3
+    0, 6, 2.6;                    !- Vertex 4
+
+  BuildingSurface:Detailed,
+    West Wall,                    !- Name
+    Wall,                         !- Surface Type
+    Envelope Construction,        !- Construction Name
+    Studio,                       !- Zone Name
+    ,                             !- Space Name
+    Outdoors,                     !- Outside Boundary Condition
+    ,                             !- Outside Boundary Condition Object
+    SunExposed,                   !- Sun Exposure
+    WindExposed,                  !- Wind Exposure
+    AutoCalculate,                !- View Factor to Ground
+    4,                            !- Number of Vertices
+    0, 6, 2.6,                    !- Vertex 1
+    0, 6, 0,                      !- Vertex 2
+    0, 0, 0,                      !- Vertex 3
+    0, 0, 2.6;                    !- Vertex 4
+
+  Lights,
+    Studio Lights,                !- Name
+    Studio,                       !- Zone or ZoneList Name
+    Lights Schedule,              !- Schedule Name
+    Watts/Area,                   !- Design Level Calculation Method
+    ,                             !- Lighting Level
+    7,                            !- Watts per Zone Floor Area
+    ,                             !- Watts per Person
+    0,                            !- Return Air Fraction
+    0.37,                         !- Fraction Radiant
+    0.21;                         !- Fraction Visible
+
+  ElectricEquipment,
+    Studio Equipment,             !- Name
+    Studio,                       !- Zone or ZoneList Name
+    Equipment Schedule,           !- Schedule Name
+    Watts/Area,                   !- Design Level Calculation Method
+    ,                             !- Design Level
+    5,                            !- Watts per Zone Floor Area
+    ,                             !- Watts per Person
+    0,                            !- Fraction Latent
+    0.28,                         !- Fraction Radiant
+    0;                            !- Fraction Lost
+
+  Schedule:Constant,
+    Always On,                    !- Name
+    Fraction,                     !- Schedule Type Limits Name
+    1;                            !- Hourly Value
+
+  ZoneInfiltration:DesignFlowRate,
+    Studio Infiltration,          !- Name
+    Studio,                       !- Zone or ZoneList Name
+    Always On,                    !- Schedule Name
+    AirChanges/Hour,              !- Design Flow Rate Calculation Method
+    ,                             !- Design Flow Rate
+    ,                             !- Flow Rate per Zone Floor Area
+    ,                             !- Flow Rate per Exterior Surface Area
+    0.35;                         !- Air Changes per Hour
+
+  ThermostatSetpoint:DualSetpoint,
+    Studio Setpoints,             !- Name
+    Heating Setpoint Schedule,    !- Heating Setpoint Temperature Schedule Name
+    Cooling Setpoint Schedule;    !- Cooling Setpoint Temperature Schedule Name
+
+  ZoneControl:Thermostat,
+    Studio Thermostat,            !- Name
+    Studio,                       !- Zone or ZoneList Name
+    Thermostat Control Type,      !- Control Type Schedule Name
+    ThermostatSetpoint:DualSetpoint, !- Control 1 Object Type
+    Studio Setpoints;             !- Control 1 Name
+
+  ZoneHVAC:IdealLoadsAirSystem,
+    Studio Ideal Loads,           !- Name
+    ,                             !- Availability Schedule Name
+    Studio Supply Node;           !- Zone Supply Air Node Name
+
+  ZoneHVAC:EquipmentList,
+    Studio Equipment List,        !- Name
+    SequentialLoad,               !- Load Distribution Scheme
+    ZoneHVAC:IdealLoadsAirSystem, !- Zone Equipment 1 Object Type
+    Studio Ideal Loads,           !- Zone Equipment 1 Name
+    1,                            !- Zone Equipment 1 Cooling Sequence
+    1;                            !- Zone Equipment 1 Heating or No-Load Sequence
+
+  ZoneHVAC:EquipmentConnections,
+    Studio,                       !- Zone Name
+    Studio Equipment List,        !- Zone Conditioning Equipment List Name
+    Studio Supply Node,           !- Zone Air Inlet Node or NodeList Name
+    ,                             !- Zone Air Exhaust Node or NodeList Name
+    Studio Zone Node,             !- Zone Air Node Name
+    Studio Return Node;           !- Zone Return Air Node or NodeList Name

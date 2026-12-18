@@ -1,0 +1,23 @@
+case,completed_successfully,severe,warnings,elapsed,energyplus_version,weather_file
+doe_full_service_restaurant,Yes,0,28664,00hr 00min  7.24sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+doe_high_rise_apartment,Yes,0,7707,00hr 02min  6.79sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+doe_hospital,Yes,0,58,00hr 02min 33.42sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+doe_large_hotel,Yes,0,35,00hr 01min 50.57sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+doe_large_office,Yes,0,112,00hr 03min 49.94sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+doe_medium_office,Yes,0,13,00hr 00min 45.74sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+doe_mid_rise_apartment,Yes,0,5676,00hr 00min 40.40sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+doe_outpatient_healthcare,Yes,0,51,00hr 03min 57.74sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+doe_primary_school,Yes,0,61128,00hr 01min 17.81sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+doe_quick_service_restaurant,Yes,0,14048,00hr 00min 20.50sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+doe_secondary_school,Yes,0,96123,00hr 04min  4.53sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+doe_small_hotel,Yes,0,1021524,00hr 03min 25.81sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+doe_small_office,Yes,0,63,00hr 00min 32.92sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+doe_stand_alone_retail,Yes,0,2723,00hr 00min 15.00sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+doe_strip_mall,Yes,0,1182,00hr 00min  9.36sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+doe_warehouse,Yes,0,19,00hr 00min 10.05sec,23.1.0-87ed9199d4,USA_NY_Buffalo.Niagara.Intl.AP.725280_TMY3.epw
+res_iunit,Yes,0,14,00hr 00min  6.23sec,23.1.0-87ed9199d4,USA_CO_Denver.Intl.AP.725650_TMY3.epw
+res_l100ac,Yes,0,1,00hr 00min  8.07sec,23.1.0-87ed9199d4,USA_CO_Colorado.Springs-Peterson.Field.724660_TMY3.epw
+res_l100al,Yes,0,1,00hr 00min  7.19sec,23.1.0-87ed9199d4,USA_NV_Las.Vegas-McCarran.Intl.AP.723860_TMY3.epw
+res_lupton_house,Yes,0,6,00hr 00min  5.44sec,23.1.0-87ed9199d4,USA_NM_Gallup.Muni.AP.723627_TMYx.2011-2025.epw
+res_nzertf,Yes,0,249537,00hr 00min 52.89sec,23.1.0-87ed9199d4,USA_MD_Gaithersburg-Montgomery.County.AP.720334_TMYx.2011-2025.epw
+res_simply_family_house,Yes,0,3,00hr 00min 18.82sec,23.1.0-87ed9199d4,USA_AZ_Tucson-Davis-Monthan.AFB.722745_TMYx.2011-2025.epw

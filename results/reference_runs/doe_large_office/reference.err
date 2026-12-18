@@ -1,0 +1,115 @@
+Program Version,EnergyPlus, Version 23.1.0-87ed9199d4, YMD=2026.12.17 09:41,
+   ** Warning ** Output:PreprocessorMessage="ExpandObjects" has the following Warning conditions:
+   **   ~~~   ** The value ConstantFlow is not a valid choice for object:
+   **   ~~~   ** HVACTemplate:Plant:ChilledWaterLoop with the name: Chilled Water Loop and
+   **   ~~~   ** field: Chilled Water Pump Configuration
+   ** Warning ** Output:PreprocessorMessage="ExpandObjects" has the following Warning conditions:
+   **   ~~~   ** In HVACTemplate:Plant:MixedWaterLoop "Mixed Water Loop" an
+   **   ~~~   ** HVACTemplate:Plant:HotWaterLoop is also present.  All boilers with blank
+   **   ~~~   ** Template Loop Type field will be connected to the Hot Water Loop.
+   ** Warning ** No Timestep object found.  Number of TimeSteps in Hour defaulted to 4.
+   ** Warning ** No reporting elements have been requested. No simulation results produced.
+   **   ~~~   ** ...Review requirements such as "Output:Table:SummaryReports", "Output:Table:Monthly", "Output:Variable", "Output:Meter" and others.
+   ************* Beginning Zone Sizing Calculations
+   ** Warning ** ProcessScheduleInput: Schedule:Compact="BLDG_OCC_SCH_WO_SB", Blank Schedule Type Limits Name input -- will not be validated.
+   ** Warning ** ProcessScheduleInput: Schedule:Compact="LTG_SCH_OFFICE", Blank Schedule Type Limits Name input -- will not be validated.
+   ** Warning ** ProcessScheduleInput: Schedule:Compact="BLDG_EQUIP_SCH", Blank Schedule Type Limits Name input -- will not be validated.
+   ** Warning ** ProcessScheduleInput: Schedule:Compact="INFIL_SCH_PNNL", Blank Schedule Type Limits Name input -- will not be validated.
+   ** Warning ** ProcessScheduleInput: Schedule:Compact="LTG_SCH_DATACENTER", Blank Schedule Type Limits Name input -- will not be validated.
+   ** Warning ** ProcessScheduleInput: Schedule:Compact="HTGSETP_SCH_YES_OPTIMUM", Blank Schedule Type Limits Name input -- will not be validated.
+   ** Warning ** ProcessScheduleInput: Schedule:Compact="CLGSETP_SCH_NO_SETBACK", Blank Schedule Type Limits Name input -- will not be validated.
+   ** Warning ** ProcessScheduleInput: Schedule:Compact="HVACOPERATIONSCHD", Blank Schedule Type Limits Name input -- will not be validated.
+   ** Warning ** ProcessScheduleInput: Schedule:Compact="BLDG_SWH_SCH", Blank Schedule Type Limits Name input -- will not be validated.
+   ** Warning ** ProcessScheduleInput: Schedule:Compact="BLDG_ELEVATORS", Blank Schedule Type Limits Name input -- will not be validated.
+   ** Warning ** ProcessScheduleInput: Schedule:Compact="ALWAYSON", Blank Schedule Type Limits Name input -- will not be validated.
+   ** Warning ** ProcessScheduleInput: Schedule:Compact="ALWAYSOFF", Blank Schedule Type Limits Name input -- will not be validated.
+   ** Warning ** ProcessScheduleInput: Schedule:Compact="ACTIVITY_SCH", Blank Schedule Type Limits Name input -- will not be validated.
+   ** Warning ** Calculated design heating load for zone=DATACENTER_BOT_ZN_6 is zero.
+   **   ~~~   ** Check Sizing:Zone and ZoneControl:Thermostat inputs.
+   ** Warning ** Calculated design heating load for zone=DATACENTER_MID_ZN_6 is zero.
+   **   ~~~   ** Check Sizing:Zone and ZoneControl:Thermostat inputs.
+   ** Warning ** Calculated design heating load for zone=DATACENTER_TOP_ZN_6 is zero.
+   **   ~~~   ** Check Sizing:Zone and ZoneControl:Thermostat inputs.
+   ** Warning ** Calculated design heating load for zone=DATACENTER_BASEMENT_ZN_6 is zero.
+   **   ~~~   ** Check Sizing:Zone and ZoneControl:Thermostat inputs.
+   ************* Beginning System Sizing Calculations
+   ************* Testing Individual Branch Integrity
+   ************* All Branches passed integrity testing
+   ************* Testing Individual Supply Air Path Integrity
+   ************* All Supply Air Paths passed integrity testing
+   ************* Testing Individual Return Air Path Integrity
+   ************* All Return Air Paths passed integrity testing
+   ************* No node connection errors were found.
+   ************* Beginning Simulation
+   ** Warning ** Inside surface heat balance did not converge with Max Temp Difference [C] =2.410E-003 vs Max Allowed Temp Diff [C] =2.000000E-003
+   **   ~~~   **  Environment=SUMMER, at Simulation time=07/19 14:15 - 14:18
+   ** Warning ** Inside surface heat balance did not converge with Max Temp Difference [C] =9.597E-003 vs Max Allowed Temp Diff [C] =2.000000E-003
+   **   ~~~   **  Environment=SUMMER, at Simulation time=07/19 14:30 - 14:33
+   ** Warning ** Inside surface heat balance did not converge with Max Temp Difference [C] =0.206 vs Max Allowed Temp Diff [C] =2.000000E-003
+   **   ~~~   **  Environment=SUMMER, at Simulation time=07/19 14:45 - 14:48
+   ** Warning ** Inside surface heat balance did not converge with Max Temp Difference [C] =6.041 vs Max Allowed Temp Diff [C] =2.000000E-003
+   **   ~~~   **  Environment=SUMMER, at Simulation time=07/19 15:00 - 15:03
+   ** Warning ** Inside surface heat balance did not converge with Max Temp Difference [C] =6.036 vs Max Allowed Temp Diff [C] =2.000000E-003
+   **   ~~~   **  Environment=SUMMER, at Simulation time=07/19 15:15 - 15:19
+   ** Warning ** Inside surface heat balance did not converge with Max Temp Difference [C] =6.519 vs Max Allowed Temp Diff [C] =2.000000E-003
+   **   ~~~   **  Environment=SUMMER, at Simulation time=07/19 15:30 - 15:38
+   ** Warning ** Inside surface heat balance did not converge with Max Temp Difference [C] =6.156 vs Max Allowed Temp Diff [C] =2.000000E-003
+   **   ~~~   **  Environment=SUMMER, at Simulation time=07/19 15:45 - 15:52
+   ** Warning ** Inside surface heat balance did not converge with Max Temp Difference [C] =7.211 vs Max Allowed Temp Diff [C] =2.000000E-003
+   **   ~~~   **  Environment=SUMMER, at Simulation time=07/19 16:00 - 16:08
+   ** Warning ** Inside surface heat balance did not converge with Max Temp Difference [C] =5.874 vs Max Allowed Temp Diff [C] =2.000000E-003
+   **   ~~~   **  Environment=SUMMER, at Simulation time=07/19 16:15 - 16:20
+   ** Warning ** Inside surface heat balance did not converge with Max Temp Difference [C] =6.998 vs Max Allowed Temp Diff [C] =2.000000E-003
+   **   ~~~   **  Environment=SUMMER, at Simulation time=07/19 16:30 - 16:34
+   ** Warning ** Inside surface heat balance did not converge with Max Temp Difference [C] =1.503 vs Max Allowed Temp Diff [C] =2.000000E-003
+   **   ~~~   **  Environment=SUMMER, at Simulation time=07/19 16:45 - 16:48
+   ** Warning ** Inside surface heat balance did not converge with Max Temp Difference [C] =6.263 vs Max Allowed Temp Diff [C] =2.000000E-003
+   **   ~~~   **  Environment=SUMMER, at Simulation time=07/19 17:00 - 17:03
+   ** Warning ** Inside surface heat balance did not converge with Max Temp Difference [C] =0.159 vs Max Allowed Temp Diff [C] =2.000000E-003
+   **   ~~~   **  Environment=SUMMER, at Simulation time=07/19 17:15 - 17:18
+   ** Warning ** Inside surface heat balance did not converge with Max Temp Difference [C] =5.538 vs Max Allowed Temp Diff [C] =2.000000E-003
+   **   ~~~   **  Environment=SUMMER, at Simulation time=07/19 17:30 - 17:34
+   ** Warning ** Inside surface heat balance did not converge with Max Temp Difference [C] =3.948E-002 vs Max Allowed Temp Diff [C] =2.000000E-003
+   **   ~~~   **  Environment=SUMMER, at Simulation time=07/19 17:45 - 17:49
+   ** Warning ** GetSpecificHeatGlycol: Temperature is out of range (too high) for fluid [WATER] specific heat **
+   **   ~~~   ** ..Called From:NodeReportingCalc:DATACENTER_TOP_ZN_6 WAHP HEATING WATER OUTLET NODE,Temperature=[141.68], supplied data range=[0.00,125.00]
+   **   ~~~   **  Environment=ANNUAL, at Simulation time=01/13 06:01 - 06:02
+   ** Warning ** GetDensityGlycol: Temperature is out of range (too high) for fluid [WATER] density **
+   **   ~~~   ** ..Called From:NodeReportingCalc:DATACENTER_TOP_ZN_6 WAHP HEATING WATER OUTLET NODE,Temperature=[141.68], supplied data range=[0.00,100.00]
+   **   ~~~   **  Environment=ANNUAL, at Simulation time=01/13 06:01 - 06:02
+   ************* Simulation Error Summary *************
+   ************* There are 2 unused schedules in input.
+   ************* Use Output:Diagnostics,DisplayUnusedSchedules; to see them.
+   *************
+   ************* ===== Recurring Error Summary =====
+   ************* The following recurring error messages occurred.
+   *************
+   *************  ** Warning ** Inside surface heat balance convergence problem continues
+   *************  **   ~~~   **   This error occurred 40 total times;
+   *************  **   ~~~   **   during Warmup 0 times;
+   *************  **   ~~~   **   during Sizing 0 times.
+   *************  **   ~~~   **   Max=7.642270 [C]  Min=0.002350 [C]
+   *************
+   *************  ** Warning ** GetSpecificHeatGlycol: Temperature out of range (too high) for fluid [WATER] specific heat **
+   *************  **   ~~~   **   This error occurred 15 total times;
+   *************  **   ~~~   **   during Warmup 0 times;
+   *************  **   ~~~   **   during Sizing 0 times.
+   *************  **   ~~~   **   Max=372.881542 {C}  Min=128.342246 {C}
+   *************
+   *************  ** Warning ** GetDensityGlycol: Temperature out of range (too high) for fluid [WATER] density **
+   *************  **   ~~~   **   This error occurred 21 total times;
+   *************  **   ~~~   **   during Warmup 0 times;
+   *************  **   ~~~   **   during Sizing 0 times.
+   *************  **   ~~~   **   Max=372.881542 {C}  Min=103.909119 {C}
+   *************
+   *************
+   ************* ===== Final Error Summary =====
+   ************* The following error categories occurred.  Consider correcting or noting.
+   ************* No Reporting Elements requested
+   ************* ..No Reporting elements have been requested. You will see no output values from your run.
+   ************* ..Add Output:Variable, Output:Meter, Output:Table:SummaryReports, Output:Table:Monthly, Output:Table:TimeBins
+   ************* ..objects to your input file to receive output values from the simulation.
+   *************
+   ************* EnergyPlus Warmup Error Summary. During Warmup: 0 Warning; 0 Severe Errors.
+   ************* EnergyPlus Sizing Error Summary. During Sizing: 17 Warning; 0 Severe Errors.
+   ************* EnergyPlus Completed Successfully-- 112 Warning; 0 Severe Errors; Elapsed Time=00hr 03min 49.94sec

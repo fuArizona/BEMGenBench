@@ -1,0 +1,544 @@
+  Version,
+    23.1; !- Version Identifier
+
+  Building,
+    Corner Shop, !- Name
+    0, !- North Axis
+    Suburbs; !- Terrain
+
+  SimulationControl,
+    No, !- Do Zone Sizing Calculation
+    No, !- Do System Sizing Calculation
+    No, !- Do Plant Sizing Calculation
+    No, !- Run Simulation for Sizing Periods
+    Yes; !- Run Simulation for Weather File Run Periods
+
+  Timestep,
+    4; !- Number of Timesteps per Hour
+
+  Site:Location,
+    Harbor City, !- Name
+    45.38, !- Latitude
+    -123.81, !- Longitude
+    -8, !- Time Zone
+    17.07; !- Elevation
+
+  RunPeriod,
+    Annual, !- Name
+    1, !- Begin Month
+    1, !- Begin Day of Month
+    2019, !- Begin Year
+    12, !- End Month
+    31, !- End Day of Month
+    2019; !- End Year
+
+  GlobalGeometryRules,
+    UpperLeftCorner, !- Starting Vertex Position
+    Counterclockwise, !- Vertex Entry Direction
+    Relative; !- Coordinate System
+
+  ScheduleTypeLimits,
+    Fraction, !- Name
+    0, !- Lower Limit Value
+    1, !- Upper Limit Value
+    Continuous; !- Numeric Type
+
+  ScheduleTypeLimits,
+    Any Number; !- Name
+
+  Schedule:Compact,
+    Occupancy Schedule, !- Name
+    Fraction, !- Schedule Type Limits Name
+    Through: 12/31, !- Field 1
+    For: Weekdays, !- Field 2
+    Until: 09:00, !- Field 3
+    0, !- Field 4
+    Until: 18:00, !- Field 5
+    1, !- Field 6
+    Until: 24:00, !- Field 7
+    0, !- Field 8
+    For: Saturday, !- Field 9
+    Until: 10:00, !- Field 10
+    0, !- Field 11
+    Until: 16:00, !- Field 12
+    0.6, !- Field 13
+    Until: 24:00, !- Field 14
+    0, !- Field 15
+    For: AllOtherDays, !- Field 16
+    Until: 24:00, !- Field 17
+    0; !- Field 18
+
+  Schedule:Compact,
+    Equipment Schedule, !- Name
+    Fraction, !- Schedule Type Limits Name
+    Through: 12/31, !- Field 1
+    For: Weekdays, !- Field 2
+    Until: 08:00, !- Field 3
+    0.3, !- Field 4
+    Until: 19:00, !- Field 5
+    1, !- Field 6
+    Until: 24:00, !- Field 7
+    0.3, !- Field 8
+    For: AllOtherDays, !- Field 9
+    Until: 24:00, !- Field 10
+    0.3; !- Field 11
+
+  Schedule:Constant,
+    Activity Level, !- Name
+    Any Number, !- Schedule Type Limits Name
+    117.23; !- Hourly Value
+
+  Schedule:Constant,
+    Always On, !- Name
+    Fraction, !- Schedule Type Limits Name
+    1; !- Hourly Value
+
+  Material,
+    Brick 3.75in, !- Name
+    MediumRough, !- Roughness
+    0.09525, !- Thickness
+    0.7788, !- Conductivity
+    1842, !- Density
+    879.2; !- Specific Heat
+
+  Material,
+    Gypsum 0.75in, !- Name
+    MediumSmooth, !- Roughness
+    0.01905, !- Thickness
+    0.1587, !- Conductivity
+    800.9, !- Density
+    1089; !- Specific Heat
+
+  Material,
+    Concrete 5in, !- Name
+    MediumRough, !- Roughness
+    0.127, !- Thickness
+    1.298, !- Conductivity
+    2002, !- Density
+    837.4; !- Specific Heat
+
+  Material,
+    Wood Door 1.375in, !- Name
+    MediumRough, !- Roughness
+    0.03492, !- Thickness
+    0.1442, !- Conductivity
+    608.7, !- Density
+    1382; !- Specific Heat
+
+  Material:NoMass,
+    Wall Insulation R13, !- Name
+    MediumRough, !- Roughness
+    2.289; !- Thermal Resistance
+
+  Material:NoMass,
+    Roof Insulation R22, !- Name
+    MediumRough, !- Roughness
+    3.874; !- Thermal Resistance
+
+  WindowMaterial:SimpleGlazingSystem,
+    Glazing U0.42, !- Name
+    2.385, !- U-Factor
+    0.37; !- Solar Heat Gain Coefficient
+
+  Construction,
+    Exterior Wall, !- Name
+    Brick 3.75in, !- Outside Layer
+    Wall Insulation R13, !- Layer 2
+    Gypsum 0.75in; !- Layer 3
+
+  Construction,
+    Flat Roof, !- Name
+    Roof Insulation R22, !- Outside Layer
+    Concrete 5in; !- Layer 2
+
+  Construction,
+    Slab Floor, !- Name
+    Concrete 5in; !- Outside Layer
+
+  Construction,
+    Partition, !- Name
+    Gypsum 0.75in; !- Outside Layer
+
+  Construction,
+    Exterior Door, !- Name
+    Wood Door 1.375in; !- Outside Layer
+
+  Construction,
+    Window Glazing, !- Name
+    Glazing U0.42; !- Outside Layer
+
+  Zone,
+    Shop, !- Name
+    0, !- Direction of Relative North
+    0, !- X Origin
+    0, !- Y Origin
+    0, !- Z Origin
+    1, !- Type
+    1, !- Multiplier
+    3.048; !- Ceiling Height
+
+  Zone,
+    Store, !- Name
+    0, !- Direction of Relative North
+    0, !- X Origin
+    0, !- Y Origin
+    0, !- Z Origin
+    1, !- Type
+    1, !- Multiplier
+    3.048; !- Ceiling Height
+
+  BuildingSurface:Detailed,
+    Shop Floor, !- Name
+    Floor, !- Surface Type
+    Slab Floor, !- Construction Name
+    Shop, !- Zone Name
+    , !- Space Name
+    Ground, !- Outside Boundary Condition
+    , !- Outside Boundary Condition Object
+    NoSun, !- Sun Exposure
+    NoWind, !- Wind Exposure
+    AutoCalculate, !- View Factor to Ground
+    4, !- Number of Vertices
+    0, 0, 0, !- Vertex 1
+    0, 6.096, 0, !- Vertex 2
+    9.144, 6.096, 0, !- Vertex 3
+    9.144, 0, 0; !- Vertex 4
+
+  BuildingSurface:Detailed,
+    Shop Roof, !- Name
+    Roof, !- Surface Type
+    Flat Roof, !- Construction Name
+    Shop, !- Zone Name
+    , !- Space Name
+    Outdoors, !- Outside Boundary Condition
+    , !- Outside Boundary Condition Object
+    SunExposed, !- Sun Exposure
+    WindExposed, !- Wind Exposure
+    AutoCalculate, !- View Factor to Ground
+    4, !- Number of Vertices
+    0, 0, 3.048, !- Vertex 1
+    9.144, 0, 3.048, !- Vertex 2
+    9.144, 6.096, 3.048, !- Vertex 3
+    0, 6.096, 3.048; !- Vertex 4
+
+  BuildingSurface:Detailed,
+    Shop South Wall, !- Name
+    Wall, !- Surface Type
+    Exterior Wall, !- Construction Name
+    Shop, !- Zone Name
+    , !- Space Name
+    Outdoors, !- Outside Boundary Condition
+    , !- Outside Boundary Condition Object
+    SunExposed, !- Sun Exposure
+    WindExposed, !- Wind Exposure
+    AutoCalculate, !- View Factor to Ground
+    4, !- Number of Vertices
+    0, 0, 3.048, !- Vertex 1
+    0, 0, 0, !- Vertex 2
+    9.144, 0, 0, !- Vertex 3
+    9.144, 0, 3.048; !- Vertex 4
+
+  BuildingSurface:Detailed,
+    Shop East Wall, !- Name
+    Wall, !- Surface Type
+    Partition, !- Construction Name
+    Shop, !- Zone Name
+    , !- Space Name
+    Surface, !- Outside Boundary Condition
+    Store West Wall, !- Outside Boundary Condition Object
+    NoSun, !- Sun Exposure
+    NoWind, !- Wind Exposure
+    AutoCalculate, !- View Factor to Ground
+    4, !- Number of Vertices
+    9.144, 0, 3.048, !- Vertex 1
+    9.144, 0, 0, !- Vertex 2
+    9.144, 6.096, 0, !- Vertex 3
+    9.144, 6.096, 3.048; !- Vertex 4
+
+  BuildingSurface:Detailed,
+    Shop North Wall, !- Name
+    Wall, !- Surface Type
+    Exterior Wall, !- Construction Name
+    Shop, !- Zone Name
+    , !- Space Name
+    Outdoors, !- Outside Boundary Condition
+    , !- Outside Boundary Condition Object
+    SunExposed, !- Sun Exposure
+    WindExposed, !- Wind Exposure
+    AutoCalculate, !- View Factor to Ground
+    4, !- Number of Vertices
+    9.144, 6.096, 3.048, !- Vertex 1
+    9.144, 6.096, 0, !- Vertex 2
+    0, 6.096, 0, !- Vertex 3
+    0, 6.096, 3.048; !- Vertex 4
+
+  BuildingSurface:Detailed,
+    Shop West Wall, !- Name
+    Wall, !- Surface Type
+    Exterior Wall, !- Construction Name
+    Shop, !- Zone Name
+    , !- Space Name
+    Outdoors, !- Outside Boundary Condition
+    , !- Outside Boundary Condition Object
+    SunExposed, !- Sun Exposure
+    WindExposed, !- Wind Exposure
+    AutoCalculate, !- View Factor to Ground
+    4, !- Number of Vertices
+    0, 6.096, 3.048, !- Vertex 1
+    0, 6.096, 0, !- Vertex 2
+    0, 0, 0, !- Vertex 3
+    0, 0, 3.048; !- Vertex 4
+
+  BuildingSurface:Detailed,
+    Store Floor, !- Name
+    Floor, !- Surface Type
+    Slab Floor, !- Construction Name
+    Store, !- Zone Name
+    , !- Space Name
+    Ground, !- Outside Boundary Condition
+    , !- Outside Boundary Condition Object
+    NoSun, !- Sun Exposure
+    NoWind, !- Wind Exposure
+    AutoCalculate, !- View Factor to Ground
+    4, !- Number of Vertices
+    9.144, 0, 0, !- Vertex 1
+    9.144, 6.096, 0, !- Vertex 2
+    12.8016, 6.096, 0, !- Vertex 3
+    12.8016, 0, 0; !- Vertex 4
+
+  BuildingSurface:Detailed,
+    Store Roof, !- Name
+    Roof, !- Surface Type
+    Flat Roof, !- Construction Name
+    Store, !- Zone Name
+    , !- Space Name
+    Outdoors, !- Outside Boundary Condition
+    , !- Outside Boundary Condition Object
+    SunExposed, !- Sun Exposure
+    WindExposed, !- Wind Exposure
+    AutoCalculate, !- View Factor to Ground
+    4, !- Number of Vertices
+    9.144, 0, 3.048, !- Vertex 1
+    12.8016, 0, 3.048, !- Vertex 2
+    12.8016, 6.096, 3.048, !- Vertex 3
+    9.144, 6.096, 3.048; !- Vertex 4
+
+  BuildingSurface:Detailed,
+    Store South Wall, !- Name
+    Wall, !- Surface Type
+    Exterior Wall, !- Construction Name
+    Store, !- Zone Name
+    , !- Space Name
+    Outdoors, !- Outside Boundary Condition
+    , !- Outside Boundary Condition Object
+    SunExposed, !- Sun Exposure
+    WindExposed, !- Wind Exposure
+    AutoCalculate, !- View Factor to Ground
+    4, !- Number of Vertices
+    9.144, 0, 3.048, !- Vertex 1
+    9.144, 0, 0, !- Vertex 2
+    12.8016, 0, 0, !- Vertex 3
+    12.8016, 0, 3.048; !- Vertex 4
+
+  BuildingSurface:Detailed,
+    Store East Wall, !- Name
+    Wall, !- Surface Type
+    Exterior Wall, !- Construction Name
+    Store, !- Zone Name
+    , !- Space Name
+    Outdoors, !- Outside Boundary Condition
+    , !- Outside Boundary Condition Object
+    SunExposed, !- Sun Exposure
+    WindExposed, !- Wind Exposure
+    AutoCalculate, !- View Factor to Ground
+    4, !- Number of Vertices
+    12.8016, 0, 3.048, !- Vertex 1
+    12.8016, 0, 0, !- Vertex 2
+    12.8016, 6.096, 0, !- Vertex 3
+    12.8016, 6.096, 3.048; !- Vertex 4
+
+  BuildingSurface:Detailed,
+    Store North Wall, !- Name
+    Wall, !- Surface Type
+    Exterior Wall, !- Construction Name
+    Store, !- Zone Name
+    , !- Space Name
+    Outdoors, !- Outside Boundary Condition
+    , !- Outside Boundary Condition Object
+    SunExposed, !- Sun Exposure
+    WindExposed, !- Wind Exposure
+    AutoCalculate, !- View Factor to Ground
+    4, !- Number of Vertices
+    12.8016, 6.096, 3.048, !- Vertex 1
+    12.8016, 6.096, 0, !- Vertex 2
+    9.144, 6.096, 0, !- Vertex 3
+    9.144, 6.096, 3.048; !- Vertex 4
+
+  BuildingSurface:Detailed,
+    Store West Wall, !- Name
+    Wall, !- Surface Type
+    Partition, !- Construction Name
+    Store, !- Zone Name
+    , !- Space Name
+    Surface, !- Outside Boundary Condition
+    Shop East Wall, !- Outside Boundary Condition Object
+    NoSun, !- Sun Exposure
+    NoWind, !- Wind Exposure
+    AutoCalculate, !- View Factor to Ground
+    4, !- Number of Vertices
+    9.144, 6.096, 3.048, !- Vertex 1
+    9.144, 6.096, 0, !- Vertex 2
+    9.144, 0, 0, !- Vertex 3
+    9.144, 0, 3.048; !- Vertex 4
+
+  FenestrationSurface:Detailed,
+    Shop South Window, !- Name
+    Window, !- Surface Type
+    Window Glazing, !- Construction Name
+    Shop South Wall, !- Building Surface Name
+    , !- Outside Boundary Condition Object
+    AutoCalculate, !- View Factor to Ground
+    , !- Frame and Divider Name
+    1, !- Multiplier
+    4, !- Number of Vertices
+    3.048, 0, 2.286, !- Vertex 1
+    3.048, 0, 0.762, !- Vertex 2
+    6.096, 0, 0.762, !- Vertex 3
+    6.096, 0, 2.286; !- Vertex 4
+
+  FenestrationSurface:Detailed,
+    Shop North Window, !- Name
+    Window, !- Surface Type
+    Window Glazing, !- Construction Name
+    Shop North Wall, !- Building Surface Name
+    , !- Outside Boundary Condition Object
+    AutoCalculate, !- View Factor to Ground
+    , !- Frame and Divider Name
+    1, !- Multiplier
+    4, !- Number of Vertices
+    5.1816, 6.096, 2.1336, !- Vertex 1
+    5.1816, 6.096, 1.2192, !- Vertex 2
+    3.9624, 6.096, 1.2192, !- Vertex 3
+    3.9624, 6.096, 2.1336; !- Vertex 4
+
+  FenestrationSurface:Detailed,
+    Shop West Door, !- Name
+    Door, !- Surface Type
+    Exterior Door, !- Construction Name
+    Shop West Wall, !- Building Surface Name
+    , !- Outside Boundary Condition Object
+    AutoCalculate, !- View Factor to Ground
+    , !- Frame and Divider Name
+    1, !- Multiplier
+    4, !- Number of Vertices
+    0, 3.3528, 2.1336, !- Vertex 1
+    0, 3.3528, 0, !- Vertex 2
+    0, 2.4384, 0, !- Vertex 3
+    0, 2.4384, 2.1336; !- Vertex 4
+
+  People,
+    Shop People, !- Name
+    Shop, !- Zone or ZoneList Name
+    Occupancy Schedule, !- Number of People Schedule Name
+    People, !- Number of People Calculation Method
+    12, !- Number of People
+    , !- People per Floor Area
+    , !- Floor Area per Person
+    0.31, !- Fraction Radiant
+    AutoCalculate, !- Sensible Heat Fraction
+    Activity Level; !- Activity Level Schedule Name
+
+  Lights,
+    Shop Lights, !- Name
+    Shop, !- Zone or ZoneList Name
+    Occupancy Schedule, !- Schedule Name
+    Watts/Area, !- Design Level Calculation Method
+    , !- Lighting Level
+    14.531, !- Watts per Zone Floor Area
+    , !- Watts per Person
+    0, !- Return Air Fraction
+    0.33, !- Fraction Radiant
+    0.19; !- Fraction Visible
+
+  ElectricEquipment,
+    Shop Equipment, !- Name
+    Shop, !- Zone or ZoneList Name
+    Equipment Schedule, !- Schedule Name
+    Watts/Area, !- Design Level Calculation Method
+    , !- Design Level
+    7.5347, !- Watts per Zone Floor Area
+    , !- Watts per Person
+    0, !- Fraction Latent
+    0.27, !- Fraction Radiant
+    0; !- Fraction Lost
+
+  ZoneInfiltration:DesignFlowRate,
+    Shop Infiltration, !- Name
+    Shop, !- Zone or ZoneList Name
+    Always On, !- Schedule Name
+    AirChanges/Hour, !- Design Flow Rate Calculation Method
+    , !- Design Flow Rate
+    , !- Flow Rate per Floor Area
+    , !- Flow Rate per Exterior Surface Area
+    0.55; !- Air Changes per Hour
+
+  People,
+    Store People, !- Name
+    Store, !- Zone or ZoneList Name
+    Occupancy Schedule, !- Number of People Schedule Name
+    People, !- Number of People Calculation Method
+    1, !- Number of People
+    , !- People per Floor Area
+    , !- Floor Area per Person
+    0.31, !- Fraction Radiant
+    AutoCalculate, !- Sensible Heat Fraction
+    Activity Level; !- Activity Level Schedule Name
+
+  Lights,
+    Store Lights, !- Name
+    Store, !- Zone or ZoneList Name
+    Occupancy Schedule, !- Schedule Name
+    Watts/Area, !- Design Level Calculation Method
+    , !- Lighting Level
+    6.4583, !- Watts per Zone Floor Area
+    , !- Watts per Person
+    0, !- Return Air Fraction
+    0.33, !- Fraction Radiant
+    0.19; !- Fraction Visible
+
+  ElectricEquipment,
+    Store Equipment, !- Name
+    Store, !- Zone or ZoneList Name
+    Equipment Schedule, !- Schedule Name
+    Watts/Area, !- Design Level Calculation Method
+    , !- Design Level
+    4.3056, !- Watts per Zone Floor Area
+    , !- Watts per Person
+    0, !- Fraction Latent
+    0.27, !- Fraction Radiant
+    0; !- Fraction Lost
+
+  ZoneInfiltration:DesignFlowRate,
+    Store Infiltration, !- Name
+    Store, !- Zone or ZoneList Name
+    Always On, !- Schedule Name
+    AirChanges/Hour, !- Design Flow Rate Calculation Method
+    , !- Design Flow Rate
+    , !- Flow Rate per Floor Area
+    , !- Flow Rate per Exterior Surface Area
+    0.2; !- Air Changes per Hour
+
+  HVACTemplate:Thermostat,
+    Shop Thermostat, !- Name
+    , !- Heating Setpoint Schedule Name
+    18.89, !- Constant Heating Setpoint
+    , !- Cooling Setpoint Schedule Name
+    25; !- Constant Cooling Setpoint
+
+  HVACTemplate:Zone:IdealLoadsAirSystem,
+    Shop, !- Zone Name
+    Shop Thermostat; !- Template Thermostat Name
+
+  HVACTemplate:Zone:IdealLoadsAirSystem,
+    Store, !- Zone Name
+    Shop Thermostat; !- Template Thermostat Name
