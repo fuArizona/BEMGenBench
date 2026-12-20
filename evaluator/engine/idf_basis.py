@@ -78,6 +78,7 @@ def classify_note(note):
 
 
 def load_decisions(path):
+    """Read the decision rules of a JSON file (a list, or a dict with `rules`): each rule gives a class and field pattern, the basis `doc` or `nodoc`, the file it applies to and a reason, for fields whose comment says nothing. An empty `path` gives no rules; a rule with another basis raises ValueError."""
     if not path:
         return []
     d = json.load(open(path, encoding="utf8"))

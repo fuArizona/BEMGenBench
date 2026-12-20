@@ -70,6 +70,7 @@ def _parsed(text):
 
 
 def overlay(documented_text, reference_text):
+    """Put the structure of the reference under documented_only.idf: add every object of `reference_text` that `documented_text` lacks, and give a blank field of an object that both have the value and comment of the reference. Returns (text, report) with the counts of added objects and filled fields."""
     doc = split_objects(documented_text)
     ref = split_objects(reference_text)
     pdoc, pref = _parsed(documented_text), _parsed(reference_text)

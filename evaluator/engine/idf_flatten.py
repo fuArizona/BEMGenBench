@@ -87,6 +87,7 @@ def _fields_of(info, values, notes, cls):
 
 
 def flatten(text, schema):
+    """Flatten IDF `text` into key-value form by the schema: one object per IDF object with its class, identity, named fields (flat keys; extensible items as `name[i]/field`), values, and the comment of each field. Classes that the schema does not know keep `field_1`, `field_2`, ... and are listed in the notes. Returns a `Flat`."""
     flat = Flat()
     raw = parse_idf_comments(text)
     objs = []

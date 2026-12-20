@@ -20,10 +20,12 @@ _NUM = re.compile(r"^\s*[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?\s*$")
 
 
 def is_blank(x):
+    """True when `x` is None or only white space."""
     return x is None or str(x).strip() == ""
 
 
 def base_field(info, key):
+    """The schema field of a flat key: `vertices[2]/vertex_y_coordinate` gives `vertex_y_coordinate`; an extensible list item `data[3]` gives the first extensible field of the class (or the list name)."""
     m = re.match(r"^(\w+)\[\d+\]/(\w+)$", key)
     if m:
         return m.group(2)
@@ -34,6 +36,7 @@ def base_field(info, key):
 
 
 def field_prop(info, key):
+    """The schema property of the field behind flat key `key` for the class described by `info`; an empty dict when the class is unknown."""
     if not info:
         return {}
     return info["props"].get(base_field(info, key)) or {}
@@ -44,6 +47,7 @@ def _alts(prop):
 
 
 def kind_of(info, key):
+    """Kind of a field: "ref" (holds the name of another object), "node" (a node or node list name) or "val" (anything else)."""
     if not info:
         return "val"
     prop = field_prop(info, key)
@@ -56,6 +60,7 @@ def kind_of(info, key):
 
 
 def default_of(prop):
+    """The default value that the schema gives for a field (also looked up in the alternatives of `anyOf`), or None."""
     for a in [prop] + _alts(prop):
         if "default" in a:
             return a["default"]
@@ -63,6 +68,7 @@ def default_of(prop):
 
 
 def unit_of(prop):
+    """The unit that the schema gives for a field (also looked up in the alternatives), or None."""
     for a in [prop] + _alts(prop):
         if a.get("units"):
             return a["units"]
@@ -70,10 +76,12 @@ def unit_of(prop):
 
 
 def norm_text(x):
+    """Text for comparison: white space collapsed to single blanks, lower case."""
     return " ".join(str(x).split()).lower()
 
 
 def as_number(x):
+    """`x` as a float when its text is a plain number, otherwise None."""
     s = str(x)
     if _NUM.match(s):
         return float(s)
@@ -137,6 +145,7 @@ ENUM_EQUIV = {("building", "terrain"): [{"city", "urban"}]}
 
 
 def enum_equal(cls, field, a, b):
+    """True when `a` and `b` are two accepted writings of one choice of an enumerated field, according to the table `ENUM_EQUIV` for this class and field."""
     for s in ENUM_EQUIV.get((str(cls).lower(), str(field).lower()), []):
         if norm_text(a) in s and norm_text(b) in s:
             return True

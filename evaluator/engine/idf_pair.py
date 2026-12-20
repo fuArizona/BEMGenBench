@@ -53,6 +53,7 @@ def polygon(o):
 
 
 def poly_tol(p, tol):
+    """Tolerance for comparing two polygons: `tol` times the diagonal of the bounding box of polygon `p` (a list of (x, y, z) vertices), at least 1e-3."""
     xs, ys, zs = zip(*p)
     diag = math.sqrt((max(xs) - min(xs)) ** 2 + (max(ys) - min(ys)) ** 2 + (max(zs) - min(zs)) ** 2)
     return max(1e-3, tol * diag)
@@ -104,6 +105,7 @@ def same_polygon(p, q, t):
 
 
 def normal(p):
+    """Normal vector of polygon `p` (a list of (x, y, z) vertices) by Newell's method; its length is twice the area and its sign gives the winding."""
     nx = ny = nz = 0.0
     for i, (x1, y1, z1) in enumerate(p):
         x2, y2, z2 = p[(i + 1) % len(p)]
@@ -127,6 +129,7 @@ def _split_cases(ref_objs, cand_objs, tol):
     """Surfaces that one file has as one polygon and the other as several coplanar pieces (same normal, pieces inside the box of the whole, the pieces' areas add up to the whole within 1 %).
     Informational: [{cls, whole_side ('reference'|'candidate'), whole, area, pieces: [names], pieces_area}]."""
     def info(objs):
+        """Describe the objects of one side that have a usable polygon: for each, its polygon, plane (unit normal `u`, offset `d`), area and bounding box (`lo`, `hi`). Objects without a polygon or plane are left out."""
         out = []
         for o in objs:
             p = polygon(o)
@@ -158,6 +161,7 @@ def split_merged(ref_objs, cand_objs, tol):
 
 
 def reversed_winding(p, q):
+    """True when polygons `p` and `q` are wound in opposite directions (their normals point against each other)."""
     a, b = normal(p), normal(q)
     return sum(x * y for x, y in zip(a, b)) < 0
 
@@ -195,6 +199,7 @@ class Pairing:
 
     # ------------------------------------------------------------------ helpers
     def link(self, r, c, method):
+        """Pair reference object `r` with candidate object `c` by `method`, and remember the pairing of their names."""
         self.pr[r["uid"]] = c["uid"]
         self.pc[c["uid"]] = r["uid"]
         self.method[r["uid"]] = method
@@ -202,6 +207,7 @@ class Pairing:
             self.name_map.setdefault(r["name"].lower(), set()).add(c["name"].lower())
 
     def free(self, side):
+        """The objects of one side (`side` is "r" for the reference, "c" for the candidate) that are not paired yet, grouped by lower-case class name."""
         objs, used = (self.ref, self.pr) if side == "r" else (self.cand, self.pc)
         by = {}
         for o in objs:
@@ -214,11 +220,13 @@ class Pairing:
         return self.name_map.get(str(value).strip().lower())
 
     def sched_index(self, side):
+        """The schedule index of one side (the lookup that `idf_sched` builds from the objects), made once and cached."""
         if side not in self._sched_idx:
             self._sched_idx[side] = idf_sched.make_index(self.ref if side == "r" else self.cand)
         return self._sched_idx[side]
 
     def profile(self, side, o):
+        """The schedule profile of object `o` on `side` (hourly values by day type), computed once and cached; None when the object is not a schedule."""
         k = (side, o["uid"])
         if k not in self._sched:
             self._sched[k] = idf_sched.profile(o, self.base.get(side), self.sched_index(side))
@@ -236,6 +244,7 @@ class Pairing:
         return V.values_equal(rv, cv, prop, self.tol)
 
     def content_equal(self, r, c):
+        """True when reference object `r` and candidate object `c` have the same value in every field that the reference holds (reference fields and sub-objects excluded; schedules by their profiles). A blank candidate field equals the default of the field. Used to pair objects by content."""
         n = 0
         pr, pc = self.profile("r", r), self.profile("c", c)
         for k, v in leaves(r):
@@ -274,6 +283,7 @@ class Pairing:
 
     # ------------------------------------------------------------------ stages
     def stage_unique(self):
+        """Pairing stage: pair the classes that can occur only once in a file (Building, SimulationControl, ...) when each side has exactly one object of the class."""
         fr, fc = self.free("r"), self.free("c")
         for cls, rs in fr.items():
             cs = fc.get(cls)
@@ -288,6 +298,7 @@ class Pairing:
         return out
 
     def stage_geometry(self):
+        """Pairing stage: pair surfaces and similar geometry objects by their polygons (same polygon within the tolerance, any winding). Objects whose polygon fits several partners are kept in `self.amb` for the zone stage to decide."""
         self.amb = {}
         fr, fc = self.free("r"), self.free("c")
         for cls in sorted(self._geometry_classes()):
@@ -313,6 +324,7 @@ class Pairing:
                     self.amb[r["uid"]] = [c for c in lst]
 
     def stage_zones(self):
+        """Pairing stage: pair zones by the surfaces that were already paired (each pair of surfaces votes for the pair of zones they belong to), then settle the ambiguous surfaces by the zone of the partner and by the order of the file."""
         votes = {}
         for ru, cu in list(self.pr.items()):
             r, c = self.ref[ru], self.cand[cu]
@@ -392,6 +404,7 @@ class Pairing:
         return n
 
     def stage_name(self):
+        """Pairing stage: pair the objects of the same class that have the same identity (name). Returns the number of new pairs."""
         n0 = len(self.pr)
         fr, fc = self.free("r"), self.free("c")
         for cls, rs in fr.items():
@@ -407,6 +420,7 @@ class Pairing:
         return len(self.pr) - n0
 
     def stage_content(self):
+        """Pairing stage: pair the objects of the same class whose content is equal (`content_equal`). When several candidates are equal, the first in the file is taken if the reference has as many equal twins. Returns the number of new pairs."""
         n0 = len(self.pr)
         fr, fc = self.free("r"), self.free("c")
         for cls, rs in fr.items():
@@ -440,6 +454,7 @@ class Pairing:
         return a
 
     def stage_anchor(self):
+        """Pairing stage: pair an object with the candidate of the same class that has the same value in the fields that anchor it (the names of objects it refers to that are already paired). A pair is made only when exactly one candidate fits. Returns the number of new pairs."""
         n0 = len(self.pr)
         fr, fc = self.free("r"), self.free("c")
         for cls, rs in fr.items():
@@ -617,6 +632,7 @@ class Pairing:
         return len(self.split)
 
     def stage_single(self):
+        """Pairing stage: when one object of a class is left on each side, pair them unless fewer than `SINGLE_MIN` of their fields are equal (then a note is added to `self.weak`)."""
         fr, fc = self.free("r"), self.free("c")
         for cls, rs in fr.items():
             cs = fc.get(cls, [])
@@ -627,6 +643,7 @@ class Pairing:
                 self.link(rs[0], cs[0], "single")
 
     def stage_similarity(self, threshold=0.5):
+        """Last pairing stage: for each class pair the remaining objects by the share of equal fields, best first, down to `threshold` (default 0.5)."""
         fr, fc = self.free("r"), self.free("c")
         for cls, rs in fr.items():
             cs = fc.get(cls, [])
@@ -641,13 +658,16 @@ class Pairing:
 
     # ------------------------------------------------------------------ results
     def pairs(self):
+        """The pairs found, as (reference object, candidate object, method) triples: the one-to-one pairs sorted by reference, then the shared objects."""
         return [(self.ref[r], self.cand[c], self.method[r]) for r, c in sorted(self.pr.items())] + [(self.ref[r], self.cand[c], "shared") for r, c in sorted(self.shared.items())] + [(self.ref[r], self.cand[c], "split") for r, c in sorted(self.split.items())]
 
     def unpaired(self):
+        """The objects that no stage paired: (reference objects, candidate objects). Shared and split objects are not counted as unpaired."""
         return ([o for o in self.ref if o["uid"] not in self.pr and o["uid"] not in self.shared and o["uid"] not in self.split], [o for o in self.cand if o["uid"] not in self.pc])
 
 
 def pair(ref, cand, tol=0.01, base_dirs=None, doc_only=False):
+    """Pair the objects of the reference `ref` and the candidate `cand` (lists of flat objects) in stages (unique classes, geometry, zones, names, content, anchors, schedules, single, similarity, shared and split objects) and return the `Pairing`. `tol` is the relative tolerance of numbers; `base_dirs` holds the folders of the two files under "r" and "c" (a Schedule:File names its CSV relative to them); `doc_only` makes the shared-object test look at the fields with a documentary basis only (used by idf_doc_compare)."""
     p = Pairing(ref, cand, tol)
     p.doc_only = doc_only
     if base_dirs:

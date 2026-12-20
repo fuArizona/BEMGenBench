@@ -18,10 +18,12 @@ WEEKDAY = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "
 
 
 def is_leap(year):
+    """True when `year` is a leap year."""
     return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
 
 
 def hours_in_year(year):
+    """The number of hours of `year`: 8,784 in a leap year, 8,760 otherwise."""
     return 8784 if is_leap(year) else 8760
 
 
@@ -49,10 +51,12 @@ def expand(profile, year):
 
 
 def uncovered_hours(series):
+    """The number of hours of an hourly `series` that no clause of the schedule covers (NaN values)."""
     return sum(1 for v in series if isinstance(v, float) and math.isnan(v))
 
 
 def expand_object(obj, year, base_dir=None, index=None):
+    """The hourly series of the year `year` of a schedule object, or None when the object has no readable profile. `base_dir` is the folder of the file (for a Schedule:File), `index` the schedule index."""
     import idf_sched
     pr = idf_sched.profile(obj, base_dir, index)
     return expand(pr, year) if pr else None
@@ -110,6 +114,7 @@ class YearHourly:
         self.cand_year = int(cand_year) if cand_year else self.run_year
 
     def compare(self, P, pairs, cal_pairs=(), tolerance=0.01):
+        """Expand the schedule pairs that the day-type comparison found different (`pairs`) and the pairs that a different calendar calls for (`cal_pairs`) to the hourly values of the documented year, and compare them hour by hour within `tolerance`. Returns a dict with the status, the hours compared, one row per pair, and the schedules rescued or demoted by the result."""
         import idf_sched
         res = dict(status="done", reason="", hours=None, rows=[], expanded=len(pairs), expanded_calendar=len(cal_pairs), tolerance=tolerance, method="python (schedule_year.py)",
                    reference_year=self.run_year, candidate_year=self.cand_year, applied=True, rescued=[], demoted=[])

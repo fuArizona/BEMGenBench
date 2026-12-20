@@ -18,6 +18,7 @@ HVAC_PREFIXES = (
 
 
 def is_hvac_class(cls):
+    """True when class name `cls` belongs to the HVAC (templates, air loops, zone equipment, coils, fans, plant, controls, sizing and the like)."""
     c = cls.lower()
     return c.startswith(HVAC_PREFIXES)
 
@@ -51,6 +52,7 @@ def tags(objects):
     found = {}
 
     def add(tag, o):
+        """Record object `o` under system type `tag`: its class, and whether any of its fields has a documentary basis."""
         d = found.setdefault(tag, dict(doc=False, classes=[]))
         if o["cls"] not in d["classes"]:
             d["classes"].append(o["cls"])

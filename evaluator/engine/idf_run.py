@@ -16,6 +16,7 @@ import time
 
 
 def exe_of(root):
+    """The path of the `energyplus` program in installation folder `root`, or None."""
     for n in ("energyplus.exe", "energyplus"):
         p = os.path.join(root, n)
         if os.path.isfile(p):
@@ -24,6 +25,7 @@ def exe_of(root):
 
 
 def count_err(err_text):
+    """Count the messages of an EnergyPlus error file: returns (severe, fatal, warning counts, whether it ended with "EnergyPlus Completed Successfully")."""
     severe = len(re.findall(r"\*\*\s*Severe\s*\*\*", err_text))
     fatal = len(re.findall(r"\*\*\s*Fatal\s*\*\*", err_text))
     warn = len(re.findall(r"\*\*\s*Warning\s*\*\*", err_text))
@@ -32,6 +34,7 @@ def count_err(err_text):
 
 
 def run_candidate(idf_path, weather_path, root, timeout=1800, keep_err_to=None, installed_version=None, idf_version=None):
+    """Run the candidate IDF once in EnergyPlus (`energyplus -x`) with a weather file, in a temporary folder, and return a dict with the status, whether it runs, the counts of Severe, Fatal and Warning messages, the seconds and the reason when it was not run (no program, no weather file, another version than the installed one). The file itself is only read."""
     res = dict(requested=True, status="not_run", runs=None, completed=None, severe=None, fatal=None, warnings=None, seconds=None,
                weather=os.path.basename(weather_path) if weather_path else None, reason="", version=installed_version)
     exe = exe_of(root) if root else None

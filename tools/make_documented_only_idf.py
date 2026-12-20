@@ -42,6 +42,7 @@ import idf_values as V  # noqa: E402
 
 
 def read_text(path):
+    """The text of the file at `path`: UTF-8, or Latin-1 when it is not valid UTF-8."""
     raw = open(path, "rb").read()
     try:
         return raw.decode("utf8")
@@ -130,10 +131,12 @@ def strip_idf(text, schema, rules=(), keep_undet=True):
 
 
 def case_ids():
+    """The ids of all cases that have a `case.yaml`, sorted."""
     return sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(ROOT, "cases", "*", "case.yaml")))
 
 
 def main(argv=None):
+    """Command-line entry point: write `documented_only.idf` for one case (`--case`, an id or a case folder) or for all (`--all`) from the notes of its reference IDF, and print what was kept and removed. `argv` is the argument list (default: `sys.argv`); see `--help`."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--case", help="case id, e.g. doe_small_office, or the folder of a case, e.g. evaluator/tests/fixtures/mini_room")
     ap.add_argument("--all", action="store_true")

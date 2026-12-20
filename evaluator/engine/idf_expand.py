@@ -17,6 +17,7 @@ import tempfile
 
 
 def exe_of(root):
+    """The path of the `ExpandObjects` program in installation folder `root`, or None."""
     for n in ("ExpandObjects.exe", "ExpandObjects"):
         p = os.path.join(root, n)
         if os.path.isfile(p):
@@ -36,6 +37,7 @@ def parse_messages(err_text):
 
 
 def expand(text, root, timeout=180):
+    """Expand the HVACTemplate objects of IDF `text` with the `ExpandObjects` program of installation `root` (in a temporary folder; `timeout` in seconds). Returns a dict with `ran`, the expanded text (`expanded`), the messages of the program and the reason when it did not run."""
     res = dict(ran=False, expanded=None, messages=[], stdout="", exit=None, reason="")
     exe = exe_of(root)
     if exe is None:

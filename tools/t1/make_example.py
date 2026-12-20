@@ -69,6 +69,7 @@ def strip_remark(line):
 
 
 def main():
+    """Make the first worked example of the T1 tiers from the reference IDF of the test fixture `mini_room`: remove the `Source` remarks and the header comments, change the place, year, room size, material, loads and set points so that no value is shared with any case, and write `example_documents.txt` and `example.idf` (both frozen: their SHA-256 goes into `metadata.json`)."""
     if not os.path.isfile(SRC):
         sys.exit("evaluator/tests/fixtures/mini_room/output/reference.idf not found")
     lines = [l.rstrip("\n") for l in open(SRC, encoding="utf-8")]

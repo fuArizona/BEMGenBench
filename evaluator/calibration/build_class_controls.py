@@ -22,22 +22,27 @@ CATS = {
 
 
 def mat(name, t, k, rho, cp):
+    """The IDF text of a `Material` with name, thickness, conductivity, density and specific heat given."""
     return "Material,\n  %s,\n  MediumSmooth,\n  %s,\n  %s,\n  %s,\n  %s;\n" % (name, t, k, rho, cp)
 
 
 def nomass(name, r):
+    """The IDF text of a `Material:NoMass` with thermal resistance `r`."""
     return "Material:NoMass,\n  %s,\n  MediumSmooth,\n  %s;\n" % (name, r)
 
 
 def glass(name):
+    """The IDF text of a `WindowMaterial:Glazing` (3 mm clear glass) with the given name."""
     return "WindowMaterial:Glazing,\n  %s,\n  SpectralAverage,\n  ,\n  0.003,\n  0.837,\n  0.075,\n  0.075,\n  0.898,\n  0.081,\n  0.081,\n  0,\n  0.84,\n  0.84,\n  0.9;\n" % name
 
 
 def gas(name):
+    """The IDF text of a `WindowMaterial:Gas` (13 mm of air) with the given name."""
     return "WindowMaterial:Gas,\n  %s,\n  Air,\n  0.013;\n" % name
 
 
 def con(name, layers):
+    """The IDF text of a `Construction` with the given layer names."""
     return "Construction,\n  %s,\n  %s;\n" % (name, ",\n  ".join(layers))
 
 
@@ -66,6 +71,7 @@ ITEMS = [
 
 
 def main():
+    """Write the control set (`requests.json` and `truth.json`) of hand-made items for the judge of `belongs_to_class` requests, to the folder given by `--out`."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(HERE, "class_controls_v1"))
     a = ap.parse_args()

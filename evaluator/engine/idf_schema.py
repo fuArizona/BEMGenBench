@@ -29,6 +29,7 @@ class SchemaError(ValueError):
 
 
 def energyplus_root(explicit=None):
+    """Find the EnergyPlus installation folder: the folder given, `ENERGYPLUS_DIR` or `ENERGYPLUS`, the folder of `energyplus` on the PATH, then the default install folders; returns the first that holds the schema, or None."""
     cands = []
     if explicit:
         cands.append(explicit)
@@ -96,15 +97,18 @@ class Schema:
         self._info = {}
 
     def canonical(self, cls):
+        """The schema spelling of class name `cls` (case-insensitive); raises `SchemaError` for an unknown class."""
         k = self._low.get(str(cls).strip().lower())
         if k is None:
             raise SchemaError("unknown class %r" % cls)
         return k
 
     def known(self, cls):
+        """True when the schema has class `cls` (case-insensitive)."""
         return str(cls).strip().lower() in self._low
 
     def info(self, cls):
+        """The description of class `cls` that the comparison needs: its group, the ordered fields, the extensible group, the properties of each field (the items of an extensible group by their own names), and whether it is a unique object. Cached."""
         cls = self.canonical(cls)
         if cls in self._info:
             return self._info[cls]

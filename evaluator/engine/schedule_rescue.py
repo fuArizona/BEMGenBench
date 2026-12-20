@@ -18,6 +18,7 @@ def _text(objs):
 
 
 def rescue(cand_text, ref_text, rows):
+    """For the schedule pairs in `rows` that the hour-by-hour comparison found the same, replace the candidate schedule in `cand_text` by a copy of the reference schedule under the candidate's name, for a second run of the engine. Returns (new candidate text, number replaced); the file of the user is not touched."""
     same = {(r["reference"].strip().lower(), r["candidate"].strip().lower()) for r in rows if r.get("same")}
     if not same:
         return cand_text, 0

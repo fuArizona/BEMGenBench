@@ -22,6 +22,7 @@ ENABLED = True        # idf_compare --schedule-files off sets it to False
 
 
 def is_data_key(k):
+    """True when flat key `k` holds data of a schedule (the `data[...]` fields, `hourly_value` or a file key) rather than its identity."""
     return k.startswith("data[") or k == "hourly_value" or k in FILE_KEYS
 
 
@@ -173,6 +174,7 @@ _FILE_CACHE = {}
 def _file_profile(v, base_dir):
     """Schedule:File (values in the order of the IDD: name, limits, file name, column, rows to skip, hours, separator, interpolate, minutes per item, daylight saving) -> a profile, or None."""
     def g(i, default=""):
+        """Field `i` of the Schedule:File line, or `default` when it is missing or blank."""
         x = v[i] if len(v) > i else ""
         return x if x != "" else default
     name = g(2)
@@ -345,6 +347,7 @@ DOC_DAYS_ONLY = False      # idf_doc_compare sets it: two schedules are the same
 
 
 def profiles_equal(p, q, tol=0.01, abs_tol=1e-6):
+    """True when the two schedule profiles `p` and `q` (lists of clauses with hourly values by day type) end on the same dates and have the same hourly values on every day type, numbers within the relative tolerance `tol` or the absolute tolerance `abs_tol`."""
     if p is None or q is None or len(p) != len(q):
         return False
     for a, b in zip(p, q):

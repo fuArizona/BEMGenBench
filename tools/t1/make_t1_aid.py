@@ -30,6 +30,7 @@ MAX_WORD = 28                                   # allowed words longer than this
 
 
 def find_schema(arg):
+    """The path of the EnergyPlus schema: the given `arg`, or `Energy+.schema.epJSON` in the folder of `EPLUS_DIR` or of the `energyplus` program on the PATH."""
     if arg:
         return arg
     d = os.environ.get("EPLUS_DIR")
@@ -69,6 +70,7 @@ def describe(prop):
 
 
 def memo_text(name, obj):
+    """The memo of class `name` of the schema as one line: the whole memo for the classes in `FULL_MEMO`, otherwise its first sentence."""
     memo = obj.get("memo")
     if not memo:
         return ""
@@ -80,6 +82,7 @@ def memo_text(name, obj):
 
 
 def class_block(name, obj):
+    """The text block of class `name` for the schema excerpt: its memo as a comment, then the class name and each fixed field numbered in order with its name (a star when it is required) and a short description of its type, units, default and limits; an extensible group is listed once with a note that it repeats."""
     legacy = obj["legacy_idd"]
     pat = next(iter(obj["patternProperties"].values()))
     props = pat["properties"]
@@ -95,6 +98,7 @@ def class_block(name, obj):
     idx = 0
 
     def label(key):
+        """The field name of a schema key, as the IDD writes it."""
         return info.get(key, {}).get("field_name", key.replace("_", " "))
 
     for key in fixed:
@@ -114,6 +118,7 @@ def class_block(name, obj):
 
 
 def main():
+    """Write the schema excerpt of the T1 tiers (`t1_schema_excerpt.txt`): the blocks of the classes listed in `classes.txt`, from the EnergyPlus schema."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--schema")
     ap.add_argument("--classes", default=os.path.join(HERE, "classes.txt"))

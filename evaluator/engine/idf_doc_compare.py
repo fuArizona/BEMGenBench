@@ -39,6 +39,7 @@ VERSION = "1.0"
 
 
 def free_path(path):
+    """`path` if no file is there, otherwise the first free name of the form `<base>.v2<ext>`, `.v3`, ... (a result is never overwritten)."""
     if not os.path.exists(path):
         return path
     b, ext = os.path.splitext(path)
@@ -49,6 +50,7 @@ def free_path(path):
 
 
 def sha256(path):
+    """The SHA-256 of the file at `path`, as hexadecimal text."""
     h = hashlib.sha256()
     with open(path, "rb") as f:
         for blk in iter(lambda: f.read(1 << 20), b""):
@@ -57,6 +59,7 @@ def sha256(path):
 
 
 def read_text(path):
+    """The text of the file at `path`: decoded as UTF-8 (with or without a BOM), then Windows-1252, then Latin-1."""
     raw = open(path, "rb").read()
     for enc in ("utf-8-sig", "cp1252"):
         try:
@@ -67,10 +70,12 @@ def read_text(path):
 
 
 def pct(c, n):
+    """`c` of `n` as a percentage with one decimal and a percent sign; "-" when `n` is 0."""
     return "%.1f %%" % (100.0 * c / n) if n else "-"
 
 
 def main(argv=None):
+    """Command-line entry point: compare the candidate IDF with the reference IDF on the fields that have a documentary basis, write the reports (JSON and Markdown) and print the score. `argv` is the argument list (default: `sys.argv`); the options are described by `--help`."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--reference", required=True)
     ap.add_argument("--candidate", required=True)

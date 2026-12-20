@@ -90,4 +90,4 @@ Make `documented_only.idf` first (section 3): the self-check scores the referenc
 
 ## 7. Document
 
-Add the sources and the license status of every new file to `docs/sources_and_licenses.md`, the case to the table of `README.md`, and an entry to `CHANGELOG.md`.
+Add the sources and the license status of every new file to `docs/sources_and_licenses.md`, the case to the table of `README.md`.

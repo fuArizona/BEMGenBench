@@ -17,6 +17,7 @@ import run_local_llm_t1 as t1
 
 
 def main():
+    """Check that the prompts of a T1 run (folder given first) begin with exactly the prompts of the T0 run (folder given second) of the same model, followed by the material of the tier: counts the cases that are the same, different or missing, and prints them."""
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     t1_dir, t0_dir = sys.argv[1], sys.argv[2]

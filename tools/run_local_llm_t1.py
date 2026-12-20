@@ -71,10 +71,12 @@ def files_used(tier):
 
 
 def read(name):
+    """The text of the material file `name` of the tier, without the final line break."""
     return open(FILES[name], encoding="utf-8").read().rstrip("\n")
 
 
 def sha(name):
+    """The SHA-256 of the material file `name`."""
     return hashlib.sha256(open(FILES[name], "rb").read()).hexdigest()
 
 
@@ -103,6 +105,7 @@ def material(tier):
 
 
 def main():
+    """Command-line entry point of the T1 tiers: run_local_llm with reference material added after the instructions (tiers T1a to T1d). Checks the size first (`--probe` measures the real token count of the material); the other options are those of run_local_llm."""
     ap = argparse.ArgumentParser(add_help=False)
     ap.add_argument("--tier", choices=TIERS, default="T1c")
     ap.add_argument("--chars-per-token", type=float, default=2.1, help="size check: characters per token for a text with no better figure")
@@ -150,10 +153,12 @@ def main():
     original = t0.fill_prompt
 
     def fill(tpl, case, doc_names):
+        """Fill the prompt as run_local_llm does and add the tier material."""
         current["case"] = case["id"]
         return original(tpl, case, doc_names) + "\n\n" + text
 
     def estimate(prompt):
+        """The token estimate of a prompt: the real count of the T0 run plus that of the material when known, otherwise by characters per token."""
         cid = current.get("case")
         if cid in t0_tokens:
             return t0_tokens[cid] + material_tokens

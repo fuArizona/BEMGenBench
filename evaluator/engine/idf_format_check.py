@@ -27,6 +27,7 @@ MAX_LINE = 500      # EnergyPlus cuts an IDF line at about this many characters 
 
 
 def check(text):
+    """Look for signs that the IDF text is cut or has a broken object boundary: a last object without a closing semicolon, a class name after a field value on the next line (a missing semicolon), a line longer than 500 characters, no Zone, surfaces without the Space Name field of 23.1. Returns {status: "ok" or "warning", truncated, issues}; the text is never changed."""
     clean = "\n".join(l.split("!")[0] for l in text.splitlines())
     issues = []
     body = clean.rstrip()

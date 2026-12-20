@@ -60,6 +60,7 @@ def actual_year(bm, bd, by, start_weekday):
 
 
 def effective(flat):
+    """The calendar that a flat IDF simulates, from its first RunPeriod: period, begin and end year, weekday of the start day, leap year, hours, holidays and daylight saving use; None when there is no RunPeriod."""
     rps = [o for o in flat.objects if o["cls"].lower() == "runperiod"]
     if not rps:
         return None
@@ -125,6 +126,7 @@ def calls_for_8760(cal):
 
 
 def calendar_check(fr, fc):
+    """Compare the calendar of the reference `fr` and the candidate `fc`. Returns a dict with the status (`same`, `differs` or `unknown`), both calendars, the differences and notes."""
     r, c = effective(fr), effective(fc)
     if r is None or c is None:
         return dict(status="unknown", reference=r, candidate=c, differences=[], notes=["a file has no RunPeriod object: the calendar cannot be compared"])

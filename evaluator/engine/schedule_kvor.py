@@ -55,6 +55,7 @@ def _score(pr, pc):
 
 
 def schedule_kvor(P, res_doc, hourly=None, calendar_differs=False, tolerance=0.01):
+    """Count the schedules as schedules, next to the key score and not part of it: one unit per documented schedule of the reference, the same when its partner has the same hourly values on every day type (`rate`), and the share of equal hourly values (`rate_hours`). `res_doc` is the result of kvor_doc, `hourly` the year-hour result, `calendar_differs` whether the calendars differ."""
     rs = {o["name"].lower(): o for o in P.ref if o["cls"].lower() in SCHED and o.get("name")}
     cs = {o["name"].lower(): o for o in P.cand if o["cls"].lower() in SCHED and o.get("name")}
     units = [n for n, o in rs.items() if _documentary(o)]

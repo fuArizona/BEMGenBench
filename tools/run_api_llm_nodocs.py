@@ -28,6 +28,7 @@ import run_api_llm as A
 
 
 def value_of(argv, flag):
+    """The value that follows option `flag` in the argument list `argv`, or None."""
     for i, x in enumerate(argv[:-1]):
         if x == flag:
             return argv[i + 1]

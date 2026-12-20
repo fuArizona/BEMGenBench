@@ -50,6 +50,7 @@ def _run_period(ref_objs, own_objs):
 
 
 def build_idf(ref_objs, own_objs, base_dir):
+    """Make a small IDF that holds a run period and the given schedule objects, to have EnergyPlus write their hourly values. Returns its text, or None when there is no run period to take."""
     rp = _run_period(ref_objs, own_objs)
     if rp is None:
         return None
@@ -115,6 +116,7 @@ class Hourly:
             shutil.rmtree(tmp, ignore_errors=True)
 
     def compare(self, P, pairs, cal_pairs=(), tolerance=0.01):
+        """Compare the schedule pairs `pairs` (and the pairs `cal_pairs` that a different calendar calls for) hour by hour for the year, through a run of EnergyPlus, within `tolerance`. Returns a dict with the status, one row per pair, and the schedules rescued or demoted. The older method; the default is schedule_year.py, which needs no EnergyPlus."""
         res = self._compare(P, pairs, cal_pairs, tolerance)
         if res["status"] == "done":
             res["applied"] = True

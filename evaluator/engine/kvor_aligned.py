@@ -24,6 +24,7 @@ _VERT = re.compile(r"^(vertices\[\d+\]/.+|vertex_\d+_[xyz]_coordinate)$")
 
 
 def kvor_aligned(ref, cand, P):
+    """The aligned KVOR of candidate `cand` against reference `ref` (flat objects) with pairing `P`: every non-blank field of every reference object is a key and is the same or not by the value rules. Returns a dict with the score, the losses, the counts per class and the findings."""
     tol = P.tol
     per, losses, per_obj, node_pending, votes = {}, [], {}, [], {}
     findings = dict(reversed_winding=[], ambiguous=list(P.notes), node_conflicts=[], shared=P.shared_objects(), weak_single=list(P.weak),

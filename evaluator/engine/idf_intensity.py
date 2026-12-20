@@ -45,6 +45,7 @@ def _area(poly):
 
 
 def zone_areas(objects):
+    """The floor area of each zone (lower-case name), summed from the Floor surfaces of `BuildingSurface:Detailed` objects."""
     out = {}
     for o in objects:
         if o["cls"].lower() != "buildingsurface:detailed" or (o["fields"].get("surface_type") or "").strip().lower() != "floor":
@@ -57,6 +58,7 @@ def zone_areas(objects):
 
 
 def unit(o, areas):
+    """Reduce a load or infiltration object to one intensity per square metre of floor of its zone. Returns ([field used], [other fields it ignored or the method], value), or None when the class is not reduced, no value is usable or the zone has no floor area. The calculation method of the object says which of its value fields EnergyPlus uses."""
     spec = CLASSES.get(o["cls"].lower())
     if spec is None:
         return None
@@ -95,6 +97,7 @@ SCHEDULE_KEY = {"people": "number_of_people_schedule_name"}      # the other loa
 
 
 def schedule_key(cls):
+    """The field that names the schedule of a load class: the number-of-people schedule for People, `schedule_name` for the others."""
     return SCHEDULE_KEY.get(cls.lower(), "schedule_name")
 
 

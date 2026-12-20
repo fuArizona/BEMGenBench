@@ -22,6 +22,7 @@ import idf_schema
 
 
 def tuple_of(v):
+    """A version text such as "22.1.0" as the tuple (22, 1); None if it is not one."""
     m = re.match(r"\s*(\d+)\.(\d+)", str(v or ""))
     return (int(m.group(1)), int(m.group(2))) if m else None
 
@@ -57,6 +58,7 @@ def available_steps():
 
 
 def plan(v_from, v_to):
+    """The chain of transition programs that takes an IDF from version `v_from` to `v_to` (a list of (version, step)), or None when the installations have no such chain."""
     st = available_steps()
     chain, cur = [], v_from
     while cur != v_to:
@@ -78,6 +80,7 @@ def choose_target(vr, vc):
 
 
 def upgrade(text, v_from, v_to):
+    """Upgrade IDF `text` from version `v_from` to `v_to` with the transition programs of the local EnergyPlus installations, one step at a time in a temporary folder. Returns a dict with the new `text` (None on failure), the `steps` taken and the `reason` of a failure."""
     res = dict(text=None, steps=[], reason=None)
     ch = plan(v_from, v_to)
     if ch is None:

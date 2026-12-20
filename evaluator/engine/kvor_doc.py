@@ -49,6 +49,7 @@ def _clause_units(r, c, P, universe, tol):
     units, handled = [], set()
 
     def covered(clauses, o, end, days):
+        """True when the clauses `clauses` of schedule object `o` that end on `end` and have a documentary basis cover all the day types in `days`."""
         got = set()
         for cl in clauses:
             if cl["end"] == end and _clause_doc(o, cl):
@@ -56,6 +57,7 @@ def _clause_units(r, c, P, universe, tol):
         return all(d in got for d in days)
 
     def same(hours, other, end, days):
+        """True when schedule `other` has, for every day type in `days` up to `end`, the same 24 hourly values `hours` within the tolerance."""
         for d in days:
             h2 = idf_sched.hours_at(other, end, d)
             if h2 is None or any(abs(u - w) > max(1e-6, tol * max(abs(u), abs(w))) for u, w in zip(hours, h2)):
@@ -241,12 +243,14 @@ def _load_units(cl, zone, ritems, citems, P, universe, tol, counted):
 
 
 def kvor_doc(ref, cand, P, universe="union", ignore=(), hvac_by_type=True):
+    """Compute the documentary KVOR of a candidate against a reference. `ref` and `cand` are the flat objects of the two files, `P` is the `Pairing` of idf_pair. `universe` is "union" (every key with a documentary basis in either file) or "intersection" (only keys documented in both); `ignore` is a list of classes whose keys are left out; `hvac_by_type` compares the HVAC by system type instead of by field. Returns a dict with the key score (`keys`, `correct`, `rate`), the losses, the counts by class, the findings, the unpaired objects and the Object KVOR (`object_kvor`)."""
     tol = P.tol
     per, losses, per_obj, node_pending, votes = {}, [], {}, [], {}
     gobjs = {}            # Object KVOR: unit of a group of loads ("g", class, zone) -> the reference objects of the group (their references are the sub-objects of the group)
     objstat = {}          # Object KVOR (added 2026-11-20, does not change the key score): unit -> [class, name, keys, same keys]; an object is the same when all its keys of the universe are the same
 
     def obk(unit, cls, name, n, ok):
+        """Add `n` keys, of which `ok` are the same, to the Object KVOR record of `unit` (an object, or the loads of one zone and class)."""
         e = objstat.setdefault(unit, [cls, name, 0, 0])
         e[2] += n
         e[3] += ok
@@ -269,6 +273,7 @@ def kvor_doc(ref, cand, P, universe="union", ignore=(), hvac_by_type=True):
     partner_of_cand = set(P.pc) | set(P.shared.values()) | set(P.split.values())
 
     def counted(br, bc):
+        """True when a key with the documentary basis `br` in the reference and `bc` in the candidate belongs to the universe of the score."""
         if universe == "intersection":
             return br == "doc" and bc == "doc"
         return br == "doc" or bc == "doc"
@@ -571,6 +576,7 @@ def kvor_doc(ref, cand, P, universe="union", ignore=(), hvac_by_type=True):
             by_name.setdefault(o["name"].strip().lower(), []).append(o)
 
     def children(unit):
+        """The units of the objects that the object or group `unit` names in its reference fields (sub-objects, such as the Materials of a Construction); classes that are only places or bookkeeping are left out."""
         objs = [ref_by_uid[unit[1]]] if unit[0] == "o" and unit[1] in ref_by_uid else gobjs.get(unit, [])
         out = []
         for o in objs:
@@ -590,6 +596,7 @@ def kvor_doc(ref, cand, P, universe="union", ignore=(), hvac_by_type=True):
     memo, sub_bad = {}, {}
 
     def is_same(u, stack=()):
+        """True when unit `u` is the same for the Object KVOR: all its keys are the same and so is every sub-object. Results are memoised; a cycle counts as the same."""
         if u in memo:
             return memo[u]
         if u in stack:
