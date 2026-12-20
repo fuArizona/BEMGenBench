@@ -14,7 +14,7 @@ import os
 import re
 
 ROOT = os.getcwd()
-DATE_PUBLISHED = ""   # set at the release (YYYY-MM-DD), together with the DOI in CITATION.cff; an empty value leaves the property out
+DATE_PUBLISHED = ""   # YYYY-MM-DD; an empty value takes `date-released` of CITATION.cff; if that is missing too, the property is left out
 CLIMATE_ZONES = {"Buffalo": "5A", "Denver": "5B", "Colorado Springs": "5B", "Las Vegas": "3B",
                  "Lupton": "5B", "Gaithersburg": "4A", "Tucson": "2B"}   # ASHRAE zone of the location of the weather file
 FIELDS = ["case_id", "title", "family", "tier", "split", "building_type", "building_use", "location",
@@ -158,6 +158,22 @@ def croissant():
     }
 
 
+def cff_value(key):
+    """The value of the top-level key `key` of CITATION.cff (quotes removed), or an empty text when the file or the key is missing; a commented line is not read."""
+    try:
+        text = open("CITATION.cff", encoding="utf-8").read()
+    except OSError:
+        return ""
+    m = re.search(r"^%s:[ \t]*(.*?)[ \t]*$" % re.escape(key), text, re.M)
+    return m.group(1).strip("\"'") if m else ""
+
+
+def doi_url():
+    """The DOI of CITATION.cff (`doi:`) as an https://doi.org/ address, or an empty text when none is given (a DOI written as an address or with `doi:` in front is accepted)."""
+    d = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:)", "", cff_value("doi"), flags=re.I).strip()
+    return "https://doi.org/" + d if d else ""
+
+
 def main():
     """Write `data/cases.csv` and `croissant.json` for the 22 cases."""
     rows = read_cases()
@@ -167,12 +183,17 @@ def main():
         w.writeheader()
         w.writerows(rows)
     meta = croissant()
-    if DATE_PUBLISHED:
-        meta["datePublished"] = DATE_PUBLISHED
+    date = DATE_PUBLISHED or cff_value("date-released")
+    if date:
+        meta["datePublished"] = date
+    doi = doi_url()
+    if doi:
+        meta["identifier"] = doi
+        meta["citeAs"] += " " + doi
     with open("croissant.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(meta, f, indent=2, ensure_ascii=False)
         f.write("\n")
-    print("wrote data/cases.csv (%d cases) and croissant.json" % len(rows))
+    print("wrote data/cases.csv (%d cases) and croissant.json%s%s" % (len(rows), "; datePublished " + date if date else "; no datePublished", "; identifier " + doi if doi else "; no DOI (set `doi:` in CITATION.cff)"))
 
 
 if __name__ == "__main__":
