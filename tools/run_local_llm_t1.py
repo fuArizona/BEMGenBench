@@ -173,6 +173,7 @@ def main():
     ap2.add_argument("--model")
     ap2.add_argument("--name")
     ap2.add_argument("--out")
+    ap2.add_argument("--prompt-file")
     ap2.add_argument("--dry-run", action="store_true")
     known, _ = ap2.parse_known_args(rest)
     if not known.out and not known.name and known.model:
@@ -189,7 +190,7 @@ def main():
     if not known.dry_run and os.path.isfile(meta_path):
         meta = json.load(open(meta_path, encoding="utf-8"))
         meta["tier"] = mine.tier
-        meta["prompt"] = "docs/task_prompt.md (filled) + the T1 material (tools/run_local_llm_t1.py, tier %s)" % mine.tier
+        meta["prompt"] = "%s (filled) + the T1 material (tools/run_local_llm_t1.py, tier %s)" % (known.prompt_file or "docs/task_prompt.md", mine.tier)
         used = files_used(mine.tier)
         meta["t1_material"] = {"size_check": ("T0 prompt_tokens + %d material tokens" % material_tokens) if t0_tokens else "%.1f characters per token" % mine.chars_per_token,
                                "material_tokens_measured": mine.material_tokens, "files_sha256": {k: sha(k) for k in used}}
