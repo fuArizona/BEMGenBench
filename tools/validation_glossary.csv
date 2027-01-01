@@ -1,0 +1,51 @@
+class,field,en,zh
+Building,north_axis,Rotation of the building from true north.,建筑相对正北方向转了多少度。
+Building,solar_distribution,How the program spreads the sunlight that enters a room over its surfaces (an option of the calculation).,程序怎样把照进房间的阳光分配到各个表面（计算选项）。
+Building,terrain,"Kind of surroundings, which changes the wind speed (Country, Suburbs, City, Urban ...).",周围环境的类型，影响风速（乡村、郊区、城市等）。
+Construction,outside_layer,"The outermost layer of a wall, roof, floor or window. The value is the name of a material; the columns ""What the name stands for"" show that material.",墙、屋顶、地面或窗的最外层。值是材料的名称；“这个名称指什么”两列列出该材料的内容。
+Construction,layer_*,"One layer of a wall, roof or floor, counted from the outside (layer 2 is the second one). The value is the name of a material; the columns ""What the name stands for"" show that material.",墙、屋顶或地面的某一层，从外往里数（layer 2 是第二层）。值是材料的名称；“这个名称指什么”两列列出该材料的内容。
+InternalMass,construction_name,The construction of furniture or inner walls that store heat. The value is a name.,能蓄热的家具或内墙用的构造。值是名称。
+InternalMass,surface_area,Surface area of furniture or inner walls that store heat.,能蓄热的家具或内墙的表面积。
+InternalMass,zone_or_zonelist_name,The room (zone) that holds the furniture or inner walls. The value is a name.,这些家具或内墙所在的房间（热区）。值是名称。
+Material,conductivity,How well the material conducts heat: a lower value insulates better.,材料的导热能力：数值越小，保温越好。
+*,roughness,"How rough the surface is, in six steps: VeryRough, Rough, MediumRough, MediumSmooth, Smooth, VerySmooth.",表面粗糙程度，共六档：VeryRough（很粗糙）、Rough（粗糙）、MediumRough（较粗糙）、MediumSmooth（较光滑）、Smooth（光滑）、VerySmooth（很光滑）。
+*,solar_absorptance,Share of the sunlight that the surface absorbs (0 to 1).,表面吸收的太阳辐射比例（0 到 1）。
+*,thermal_absorptance,Share of the heat radiation that the surface absorbs (0 to 1).,表面吸收的热辐射比例（0 到 1）。
+*,visible_absorptance,Share of the visible light that the surface absorbs (0 to 1).,表面吸收的可见光比例（0 到 1）。
+Material,thickness,Thickness of the layer.,这一层的厚度。
+Material:NoMass,thermal_resistance,How much the layer resists heat flow (R-value): a higher value insulates better.,这一层阻挡热量的能力（热阻，R 值）：数值越大，保温越好。
+RunPeriod,begin_day_of_month,Day of the month on which the simulated period begins.,模拟时段开始的日期（几号）。
+RunPeriod,begin_month,Month in which the simulated period begins.,模拟时段开始的月份。
+RunPeriod,begin_year,Year in which the simulated period begins.,模拟时段开始的年份。
+RunPeriod,day_of_week_for_start_day,Day of the week of the first simulated day.,模拟第一天是星期几。
+RunPeriod,end_day_of_month,Day of the month on which the simulated period ends.,模拟时段结束的日期（几号）。
+RunPeriod,end_month,Month in which the simulated period ends.,模拟时段结束的月份。
+RunPeriod,end_year,Year in which the simulated period ends.,模拟时段结束的年份。
+RunPeriod,use_weather_file_daylight_saving_period,Whether the daylight saving time of the weather file is used (Yes or No).,是否采用天气文件里的夏令时（Yes 是，No 否）。
+RunPeriodControl:DaylightSavingTime,end_date,Date on which daylight saving time ends.,夏令时结束的日期。
+RunPeriodControl:DaylightSavingTime,start_date,Date on which daylight saving time starts.,夏令时开始的日期。
+Schedule:Constant,hourly_value,"A value that holds for every hour of the year, for example a room temperature setting in degrees C.",全年每小时都不变的一个值，例如室温设定值（摄氏度）。
+SimulationControl,do_zone_sizing_calculation,Whether the program calculates the size of the heating and cooling equipment of each room (Yes or No).,程序是否计算每个房间的供暖和制冷设备大小（Yes 是，No 否）。
+Site:Location,elevation,Height of the site above sea level.,场地的海拔高度。
+Site:Location,latitude,Latitude of the site (north is positive).,场地的纬度（北纬为正）。
+Site:Location,longitude,Longitude of the site (west is negative).,场地的经度（西经为负）。
+Site:Location,time_zone,Time zone: hours from Greenwich time (west is negative).,时区：与格林尼治时间相差的小时数（西为负）。
+Timestep,number_of_timesteps_per_hour,Number of calculation steps in one hour.,每小时计算多少步。
+WindowMaterial:SimpleGlazingSystem,solar_heat_gain_coefficient,"Share of the sun's heat that passes through the window (SHGC, 0 to 1).",透过窗户的太阳热量比例（SHGC，0 到 1）。
+WindowMaterial:SimpleGlazingSystem,u_factor,How easily heat passes through the window: a lower value insulates better.,热量透过窗户的难易程度（U 值）：数值越小，保温越好。
+WindowMaterial:SimpleGlazingSystem,visible_transmittance,Share of the visible light that passes through the window (0 to 1).,透过窗户的可见光比例（0 到 1）。
+Zone,ceiling_height,"Height of the room. ""Autocalculate"" means that the program works the value out from the shape of the room.",房间高度。“Autocalculate” 表示由程序按房间形状算出。
+Zone,floor_area,"Floor area of the room. ""Autocalculate"" means that the program works the value out from the shape of the room.",房间地面面积。“Autocalculate” 表示由程序按房间形状算出。
+Zone,volume,"Volume of the room. ""Autocalculate"" means that the program works the value out from the shape of the room.",房间体积。“Autocalculate” 表示由程序按房间形状算出。
+ZoneCapacitanceMultiplier:ResearchSpecial,temperature_capacity_multiplier,Factor on the heat that the room air (with the furniture in it) can store.,室内空气（连同家具）蓄热能力的倍数。
+ZoneInfiltration:DesignFlowRate,air_changes_per_hour,How many times per hour the air of the room is replaced by outdoor air that leaks in.,每小时渗入的室外空气把房间空气更换多少次。
+ZoneInfiltration:DesignFlowRate,design_flow_rate_calculation_method,"In which form the air leakage is given: for the room, per floor area, per outside wall area, or as air changes per hour.",渗风量用什么形式给出：整个房间、每平方米地面、每平方米外墙，或每小时换气次数。
+ZoneVentilation:DesignFlowRate,design_flow_rate_calculation_method,"In which form the fresh air supply is given: for the room, per floor area, per person, or as air changes per hour.",新风量用什么形式给出：整个房间、每平方米地面、每人，或每小时换气次数。
+ZoneVentilation:DesignFlowRate,fan_pressure_rise,Pressure that the ventilation fan has to produce.,通风风机产生的压力。
+ZoneVentilation:DesignFlowRate,ventilation_type,"Kind of ventilation: Natural (no fan), Intake (fan blows air in), Exhaust (fan takes air out) or Balanced (both).",通风方式：Natural（自然通风，无风机）、Intake（风机送风）、Exhaust（风机排风）、Balanced（送排平衡）。
+ZoneVentilation:DesignFlowRate,zone_or_zonelist_or_space_or_spacelist_name,The room (zone) that is ventilated. The value is a name.,通风的房间（热区）。值是名称。
+Schedule:Compact,*,"A daily profile: the value for each hour of one kind of day. Most are shares from 0 to 1 (for example the share of the lights that are on); temperature settings are in degrees C. ""0-6 h: 0.05"" means 0.05 from midnight to 6 o'clock.",一天的变化曲线：某类日子里每个小时的值。大多是 0 到 1 的比例（例如开灯的比例）；温度设定值的单位是摄氏度。“0-6 h: 0.05” 表示从零点到 6 点为 0.05。
+people,*,Number of people in the room per m2 of floor.,房间里每平方米地面的人数。
+lights,*,Electric power of the lights in the room per m2 of floor (W).,房间里每平方米地面的照明功率（瓦）。
+equipment,*,"Power of the devices in the room (computers, kitchen ...) per m2 of floor (W).",房间里每平方米地面的设备功率（瓦），例如电脑、厨房设备。
+zoneinfiltration:designflowrate,*,Outdoor air that leaks into the room: the flow for the room and the same flow per m2 of outside wall and of floor.,渗入房间的室外空气量：整个房间的流量，以及同一流量按每平方米外墙和每平方米地面折算的值。
